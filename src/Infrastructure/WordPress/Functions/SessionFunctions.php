@@ -6,6 +6,7 @@ namespace Yeremi\Ingresso\Infrastructure\WordPress\Functions;
 
 use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Infrastructure\WordPress\FilterName;
+use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RouteParameter;
 
 class SessionFunctions
 {
@@ -14,7 +15,11 @@ class SessionFunctions
     public static function getSessionEventPartnership(): array
     {
         if (has_filter(self::FILTER_SESSION_BY_EVENT_PARTNERSHIP)) {
-            $eventId = (string) get_query_var('film_id');
+            $eventId = get_query_var('film_id');
+            if (!RouteParameter::isValidId($eventId)) {
+                return [];
+            }
+
             /** @var ShowTimeByMovie[] $response */
             $response = apply_filters(self::FILTER_SESSION_BY_EVENT_PARTNERSHIP, $eventId);
             return $response;

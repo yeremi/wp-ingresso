@@ -9,6 +9,7 @@ use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\ImageType;
 use Yeremi\Ingresso\Domain\ValueObject\Trailer;
 use Yeremi\Ingresso\Infrastructure\WordPress\FilterName;
+use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RouteParameter;
 
 class EventFunctions
 {
@@ -51,7 +52,10 @@ class EventFunctions
     public static function getOne(): Event
     {
         if (has_filter(self::FILTER_EVENT_GET_ONE)) {
-            $eventId = (string) get_query_var('film_id');
+            $eventId = get_query_var('film_id');
+            if (!RouteParameter::isValidId($eventId)) {
+                return new Event();
+            }
 
             /** @var Event $response */
             $response = apply_filters(self::FILTER_EVENT_GET_ONE, $eventId);

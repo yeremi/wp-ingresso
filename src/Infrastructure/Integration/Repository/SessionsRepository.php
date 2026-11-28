@@ -29,7 +29,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
         }
 
         /** @var GenericSession $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, GenericSession::class);
+        $result = $this->normalize($response, GenericSession::class);
         return $result;
     }
 
@@ -49,7 +49,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
         }
 
         /** @var ShowtimeByTheater $return */
-        $return = $this->apiSchemaNormalizer->normalize($response, ShowtimeByTheater::class);
+        $return = $this->normalize($response, ShowtimeByTheater::class);
         return $return;
     }
 
@@ -108,7 +108,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
         }
 
         /** @var ShowtimeDates $return */
-        $return = $this->apiSchemaNormalizer->normalize($response, ShowtimeDates::class);
+        $return = $this->normalize($response, ShowtimeDates::class);
         return $return;
     }
 
@@ -126,7 +126,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
         }
 
         /** @var Exists $return */
-        $return = $this->apiSchemaNormalizer->normalize($response, Exists::class);
+        $return = $this->normalize($response, Exists::class);
         return $return;
     }
 }

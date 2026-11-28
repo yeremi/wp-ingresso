@@ -12,6 +12,7 @@ use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\RouteMapper\Attribute\ApiRoute;
 use Yeremi\RouteMapper\Registry\RouteRegistry;
 use Yeremi\RouteMapper\Resolver\RouteResolver;
+use Yeremi\SchemaMapper\Exceptions\InvalidMappingException;
 use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
 use Yeremi\Ingresso\Presentation\Admin\SettingsManagerInterface;
 
@@ -63,11 +64,25 @@ abstract class AbstractRepository
         }
 
         return array_map(
-            fn (array $data): object => $this->apiSchemaNormalizer->normalize(
+            fn (array $data): object => $this->normalize(
                 $data,
                 $targetClass
             ),
             $response
         );
+    }
+
+    /**
+     * Map one decoded API object onto a value object.
+     *
+     * @param array $data A JSON object decoded with `json_decode(..., true)`.
+     *
+     * @throws ReflectionException
+     * @throws InvalidMappingException When a field has an unexpected type.
+     */
+    protected function normalize(array $data, string $targetClass): object
+    {
+        /** @var array<string, mixed> $data JSON objects decode to string-keyed arrays. */
+        return $this->apiSchemaNormalizer->normalize($data, $targetClass);
     }
 }

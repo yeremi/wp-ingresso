@@ -21,4 +21,13 @@ class RewriteRule
     {
         return $this->queryVar;
     }
+
+    /**
+     * The regex registered with `add_rewrite_rule()`.
+     * WordPress reports it as `WP::$matched_rule` when the request matches.
+     */
+    public function getRegex(): string
+    {
+        return sprintf('^%s/?$', $this->pattern);
+    }
 }
