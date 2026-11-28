@@ -8,8 +8,10 @@ use TypeError;
 use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Infrastructure\API\ApiFailure;
 use Yeremi\Ingresso\Infrastructure\API\ApiResponse;
+use Yeremi\Ingresso\Infrastructure\API\ApiShape;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\EventsRepository;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\SessionsRepository;
+use Yeremi\Ingresso\Infrastructure\Integration\Repository\TemplatesRepository;
 use Yeremi\SchemaMapper\Exceptions\InvalidMappingException;
 
 /**
@@ -140,6 +142,47 @@ class RepositoryFailuresTest extends RepositoryTestCase
             ['SessionsRepository::fetchByEventAndPartnership: Ingresso API request failed: client error.'],
             $this->loggedMessages()
         );
+    }
+
+    /**
+     * Visitor input must never reach the cache: random ids would fill it (ING-13).
+     *
+     * @dataProvider cacheability
+     */
+    public function testOnlySettingsOnlyEndpointsMayBeCached(string $class, string $method, array $arguments, ?ApiShape $cacheAs): void
+    {
+        $repository = $this->createRepository($class, []);
+
+        $repository->{$method}(...$arguments);
+
+        self::assertSame([$cacheAs], $this->cacheableRequests);
+    }
+
+    public static function cacheability(): array
+    {
+        return [
+            'all events' => [EventsRepository::class, 'fetchAllAvailable', [], ApiShape::Object],
+            'events by city' => [EventsRepository::class, 'fetchAllByCity', [], ApiShape::Object],
+            'coming soon' => [EventsRepository::class, 'fetchComingSoon', [], ApiShape::Object],
+            'now playing' => [TemplatesRepository::class, 'getNowPlayingByCityAndPartnership', [], ApiShape::Object],
+            'soon' => [TemplatesRepository::class, 'getSoon', [], ApiShape::Object],
+            'highlights' => [TemplatesRepository::class, 'getHighlightsByCityAndPartnership', [], ApiShape::List],
+            'sessions by theater' => [SessionsRepository::class, 'fetchByCityAndTheater', [], ApiShape::Object],
+            'one event' => [EventsRepository::class, 'fetchOne', ['24521'], null],
+            'one session' => [SessionsRepository::class, 'fetchOne', ['1'], null],
+            'sessions by event' => [SessionsRepository::class, 'fetchByEventAndPartnership', ['24521'], null],
+            'sessions by city and event' => [SessionsRepository::class, 'fetchByCityAndEvent', ['24521'], null],
+            'session dates' => [SessionsRepository::class, 'fetchDatedByEvent', ['24521'], null],
+            'session exists' => [SessionsRepository::class, 'fetchSessionExists', ['url-key'], null],
+        ];
+    }
+
+    public function testNoContentIsAnEmptyAnswerAndNotLogged(): void
+    {
+        $repository = $this->createRepository(EventsRepository::class, [], [], ApiResponse::failure(ApiFailure::Empty, 204));
+
+        self::assertNull($repository->fetchAllAvailable());
+        self::assertSame([], $this->loggedMessages());
     }
 
     private function sessions(array $response): SessionsRepository

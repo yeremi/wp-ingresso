@@ -5,16 +5,21 @@ declare(strict_types=1);
 namespace Yeremi\Ingresso\Presentation\Admin;
 
 use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
+use Yeremi\Ingresso\Infrastructure\API\ApiCache;
 use Yeremi\Ingresso\Exception\InvalidArgumentException;
 
 use function Yeremi\Ingresso\getPluginDirPath;
 
 class SettingsPage
 {
+    /** Its own field name, so the page doesn't have two elements with id="_wpnonce". */
+    public const CLEAR_CACHE_NONCE = 'wp-ingresso-cache-nonce';
+
     public function __construct(
         private readonly TemplateRendererFactory $templateRendererFactory,
         private readonly SettingsManagerInterface $settingsManager,
-        private readonly SettingsEntity $settingsEntity
+        private readonly SettingsEntity $settingsEntity,
+        private readonly ApiCache $apiCache,
     ) {
     }
 
@@ -59,7 +64,13 @@ class SettingsPage
     private function isSavingSettings(): bool
     {
         return $this->requestString(INPUT_SERVER, 'REQUEST_METHOD') === 'POST'
-            && $this->requestString(INPUT_GET, 'page') === 'wp_ingresso_settings';
+            && $this->requestString(INPUT_GET, 'page') === 'wp_ingresso_settings'
+            && !$this->isClearingCache();
+    }
+
+    private function isClearingCache(): bool
+    {
+        return $this->requestString(INPUT_POST, 'wp-ingresso-action') === 'clear-cache';
     }
 
     /**
@@ -133,10 +144,19 @@ class SettingsPage
 
         $errors = [];
         $success = false;
+        $cacheCleared = false;
 
-        if ($requestMethod === 'POST') {
+        if ($requestMethod === 'POST' && $this->isClearingCache()) {
+            $cacheNonce = $this->requestString(INPUT_POST, self::CLEAR_CACHE_NONCE);
+            if ($cacheNonce === null || $cacheNonce === '' || !wp_verify_nonce($cacheNonce, 'wp_ingresso_clear_cache')) {
+                wp_die(esc_html__('Security failure. Invalid nonce.', 'wp-ingresso'));
+            }
+
+            $this->apiCache->clear();
+            $cacheCleared = true;
+        } elseif ($requestMethod === 'POST') {
             if (!is_string($nonce) || empty($nonce) || !wp_verify_nonce($nonce, 'wp_ingresso_nonce')) {
-                wp_die('Security failure. Invalid nonce.');
+                wp_die(esc_html__('Security failure. Invalid nonce.', 'wp-ingresso'));
             }
 
             $fields = $this->postedSettings();
@@ -150,6 +170,7 @@ class SettingsPage
                     $this->settingsEntity->setTheaterId($fields['theaterId']);
                     $this->settingsEntity->setPartnership($fields['partnership']);
 
+                    // No cache clear: cached endpoints contain the settings, so new settings use new keys.
                     $this->settingsManager->save($this->settingsEntity);
                     $success = true;
                 } catch (InvalidArgumentException $exception) {
@@ -163,6 +184,7 @@ class SettingsPage
             [
                 'onErrors' => $errors,
                 'onSuccess' => $success,
+                'onCacheCleared' => $cacheCleared,
                 'settings' => $this->settingsManager->getAll(),
             ]
         );

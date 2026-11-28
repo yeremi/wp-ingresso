@@ -110,8 +110,9 @@ class DataFetcherTest extends TestCase
             'scalar zero' => [200, '0', ApiFailure::InvalidBody],
             'null' => [200, 'null', ApiFailure::InvalidBody],
             'invalid json' => [200, '{"id":', ApiFailure::InvalidBody],
-            'empty body' => [200, '', ApiFailure::InvalidBody],
-            'no content' => [204, '', ApiFailure::InvalidBody],
+            'empty body' => [200, '', ApiFailure::Empty],
+            'whitespace body' => [200, " \n", ApiFailure::Empty],
+            'no content' => [204, '', ApiFailure::Empty],
         ];
     }
 

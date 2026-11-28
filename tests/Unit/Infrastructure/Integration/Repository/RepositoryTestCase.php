@@ -8,6 +8,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
 use Yeremi\Ingresso\Infrastructure\API\ApiResponse;
+use Yeremi\Ingresso\Infrastructure\API\ApiShape;
 use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\AbstractRepository;
 use Yeremi\Ingresso\Tests\Doubles\RecordingLogger;
@@ -29,6 +30,9 @@ abstract class RepositoryTestCase extends TestCase
     /** @var list<string> */
     protected array $requestedEndpoints = [];
 
+    /** @var list<ApiShape|null> The shape each request may be cached as; null = not cacheable. */
+    protected array $cacheableRequests = [];
+
     protected ApiSchemaNormalizer&MockObject $normalizer;
 
     /** Records what the repository logs. */
@@ -38,6 +42,7 @@ abstract class RepositoryTestCase extends TestCase
     {
         parent::setUp();
         $this->requestedEndpoints = [];
+        $this->cacheableRequests = [];
         $this->normalizer = $this->createMock(ApiSchemaNormalizer::class);
         $this->logger = new RecordingLogger();
     }
@@ -62,20 +67,22 @@ abstract class RepositoryTestCase extends TestCase
 
         // A non-empty response is a 2xx with that body; [] is a 2xx with no data.
         $sendResponse ??= ApiResponse::success($response, 200);
-        $dataHandler = new class ($response, $sendResponse, $this->requestedEndpoints) implements DataHandlerInterface {
+        $dataHandler = new class ($response, $sendResponse, $this->requestedEndpoints, $this->cacheableRequests) implements DataHandlerInterface {
             /**
              * @param list<string> $endpoints
              */
             public function __construct(
                 private readonly array $response,
                 private readonly ApiResponse $sendResponse,
-                private array &$endpoints
+                private array &$endpoints,
+                private array &$cacheable
             ) {
             }
 
-            public function send(string $endpoint): ApiResponse
+            public function send(string $endpoint, ?ApiShape $cacheAs = null): ApiResponse
             {
                 $this->endpoints[] = $endpoint;
+                $this->cacheable[] = $cacheAs;
                 return $this->sendResponse;
             }
         };

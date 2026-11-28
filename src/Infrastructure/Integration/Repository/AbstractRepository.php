@@ -11,6 +11,7 @@ use TypeError;
 use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
 use Yeremi\Ingresso\Infrastructure\API\ApiFailure;
 use Yeremi\Ingresso\Infrastructure\API\ApiResponse;
+use Yeremi\Ingresso\Infrastructure\API\ApiShape;
 use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\Ingresso\Infrastructure\Logging\LoggerInterface;
 use Yeremi\Ingresso\Presentation\Admin\SettingsManagerInterface;
@@ -50,19 +51,20 @@ abstract class AbstractRepository
      * @template T of object
      * @param array<string, string> $parameters
      * @param class-string<T> $targetClass
-     * @param bool $logNotFound False when a parameter comes from the visitor (e.g. an event id),
-     *                          so a 404 just means "unknown id"; true when only settings are
-     *                          involved, so a 404 points to a wrong setting.
+     * @param bool $settingsOnly True when the endpoint is built from the plugin's settings only:
+     *                           it may be cached, and a 404 points to a wrong setting, so it is
+     *                           logged. False when a parameter comes from the visitor (e.g. an
+     *                           event id): never cached, and a 404 just means "unknown id".
      * @return T|null
      */
     protected function fetchObject(
         string $methodName,
         array $parameters,
         string $targetClass,
-        bool $logNotFound = true
+        bool $settingsOnly = true
     ): ?object {
 
-        $response = $this->fetch($methodName, $parameters, $logNotFound);
+        $response = $this->fetch($methodName, $parameters, $settingsOnly, ApiShape::Object);
         if ($response === []) {
             return null;
         }
@@ -84,17 +86,17 @@ abstract class AbstractRepository
      * @template T of object
      * @param array<string, string> $parameters
      * @param class-string<T> $targetClass
-     * @param bool $logNotFound See {@see self::fetchObject()}.
+     * @param bool $settingsOnly See {@see self::fetchObject()}.
      * @return list<T>
      */
     protected function fetchList(
         string $methodName,
         array $parameters,
         string $targetClass,
-        bool $logNotFound = true
+        bool $settingsOnly = true
     ): array {
 
-        $response = $this->fetch($methodName, $parameters, $logNotFound);
+        $response = $this->fetch($methodName, $parameters, $settingsOnly, ApiShape::List);
         if ($response !== [] && !array_is_list($response)) {
             // e.g. an error object such as {"message": "…"} with a 2xx status.
             $this->logger->error(
@@ -154,20 +156,21 @@ abstract class AbstractRepository
      * @param array<string, string> $parameters
      * @return array<array-key, mixed>
      */
-    private function fetch(string $methodName, array $parameters, bool $logNotFound): array
+    private function fetch(string $methodName, array $parameters, bool $settingsOnly, ApiShape $shape): array
     {
         $route = $this->route($methodName, $parameters);
         if ($route === null) {
             return [];
         }
 
-        $response = $this->dataHandler->send($route);
+        $response = $this->dataHandler->send($route, $settingsOnly ? $shape : null);
         $failure = $response->getFailure();
         if ($failure === null) {
             return $response->getData();
         }
 
-        if ($failure !== ApiFailure::NotFound || $logNotFound) {
+        // No content is a valid empty answer; a 404 matters only when settings built the route.
+        if ($failure !== ApiFailure::Empty && ($failure !== ApiFailure::NotFound || $settingsOnly)) {
             $this->logRequestFailure($methodName, $route, $response);
         }
 

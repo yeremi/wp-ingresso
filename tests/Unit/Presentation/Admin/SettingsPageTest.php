@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Yeremi\Ingresso\Tests\Unit\Presentation\Admin;
 
 use Mockery;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
+use Yeremi\Ingresso\Infrastructure\API\ApiCache;
 use Yeremi\Ingresso\Presentation\Admin\AdminRendererInterface;
 use Yeremi\Ingresso\Presentation\Admin\SettingsManagerInterface;
 use Yeremi\Ingresso\Presentation\Admin\SettingsPage;
@@ -21,6 +23,8 @@ use function Brain\Monkey\tearDown;
 
 class SettingsPageTest extends TestCase
 {
+    private ApiCache&MockObject $cache;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -28,6 +32,7 @@ class SettingsPageTest extends TestCase
         stubEscapeFunctions();
         stubTranslationFunctions();
         when('admin_url')->returnArg();
+        $this->cache = $this->createMock(ApiCache::class);
         when('add_action')->justReturn(true);
         when('register_deactivation_hook')->justReturn(null);
         when('plugin_dir_path')->justReturn('/plugin/');
@@ -86,6 +91,40 @@ class SettingsPageTest extends TestCase
         self::assertSame('', $this->capture($page->renderInvalidSettingsNotice(...)));
     }
 
+    public function testTheClearCacheButtonClearsTheCacheAndSavesNothing(): void
+    {
+        expect('wp_verify_nonce')->once()->with('nonce', 'wp_ingresso_clear_cache')->andReturn(1);
+        $this->cache->expects(self::once())->method('clear');
+        $settingsManager = $this->createMock(SettingsManagerInterface::class);
+        $settingsManager->method('getAll')->willReturn(new SettingsEntity());
+        $settingsManager->expects(self::never())->method('save');
+        $rendered = [];
+        $renderer = $this->createMock(AdminRendererInterface::class);
+        $renderer->method('render')->willReturnCallback(
+            static function (string $template, array $data) use (&$rendered): void {
+                $rendered = $data;
+            }
+        );
+
+        $this->pageWith($settingsManager, new TemplateRendererFactory($renderer), [
+            INPUT_SERVER => ['REQUEST_METHOD' => 'POST'],
+            INPUT_POST => ['wp-ingresso-cache-nonce' => 'nonce', 'wp-ingresso-action' => 'clear-cache'],
+        ])->renderSettingsPage();
+
+        self::assertTrue($rendered['onCacheCleared'] ?? false);
+    }
+
+    public function testSavingTheSettingsKeepsTheCache(): void
+    {
+        // Cached endpoints contain the settings, so new settings already use new keys.
+        $this->cache->expects(self::never())->method('clear');
+        $saved = null;
+
+        $this->postSettings(['cityId' => '1', 'theaterId' => '42', 'partnership' => 'p'], $saved, $errors);
+
+        self::assertNotNull($saved);
+    }
+
     public function testSavesValidPostedSettings(): void
     {
         $saved = null;
@@ -102,6 +141,7 @@ class SettingsPageTest extends TestCase
      */
     public function testAMalformedPostSavesNothingAndReportsAnError(mixed $posted): void
     {
+        $this->cache->expects(self::never())->method('clear');
         $saved = null;
         $this->postSettings($posted, $saved, $errors);
 
@@ -168,7 +208,7 @@ class SettingsPageTest extends TestCase
         array $request
     ): SettingsPage {
 
-        return new class ($rendererFactory, $settingsManager, new SettingsEntity(), $request) extends SettingsPage {
+        return new class ($rendererFactory, $settingsManager, new SettingsEntity(), $this->cache, $request) extends SettingsPage {
             /**
              * @param array<int, array<string, mixed>> $request
              */
@@ -176,10 +216,11 @@ class SettingsPageTest extends TestCase
                 TemplateRendererFactory $rendererFactory,
                 SettingsManagerInterface $settingsManager,
                 SettingsEntity $settingsEntity,
+                ApiCache $cache,
                 private readonly array $request
             ) {
 
-                parent::__construct($rendererFactory, $settingsManager, $settingsEntity);
+                parent::__construct($rendererFactory, $settingsManager, $settingsEntity, $cache);
             }
 
             protected function requestString(int $type, string $name): ?string
@@ -212,7 +253,8 @@ class SettingsPageTest extends TestCase
         $page = new SettingsPage(
             $this->createMock(TemplateRendererFactory::class),
             $settingsManager,
-            new SettingsEntity()
+            new SettingsEntity(),
+            $this->cache
         );
 
         ob_start();

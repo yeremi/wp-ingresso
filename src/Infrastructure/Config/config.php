@@ -12,7 +12,8 @@ use Yeremi\Ingresso\Domain\Repositories\EventsRepositoryInterface;
 use Yeremi\Ingresso\Domain\Repositories\PassportPromotionRepositoryInterface;
 use Yeremi\Ingresso\Domain\Repositories\SessionsRepositoryInterface;
 use Yeremi\Ingresso\Domain\Repositories\TemplatesRepositoryInterface;
-use Yeremi\Ingresso\Infrastructure\API\DataHandler;
+use Yeremi\Ingresso\Infrastructure\API\ApiCache;
+use Yeremi\Ingresso\Infrastructure\API\CachedDataHandler;
 use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\Ingresso\Infrastructure\API\IngressoCom\DataFetcher;
 use Yeremi\Ingresso\Infrastructure\Logging\ErrorLogLogger;
@@ -47,7 +48,8 @@ use function DI\factory;
 
 return [
     DataFetcher::class => autowire(DataFetcher::class),
-    DataHandlerInterface::class => autowire(DataHandler::class),
+    // Requests go through the cache; DataHandler does the HTTP request itself.
+    DataHandlerInterface::class => autowire(CachedDataHandler::class),
     LoggerInterface::class => autowire(ErrorLogLogger::class),
     RewriteRuleHandler::class => autowire(RewriteRuleHandler::class),
     TemplateLoader::class => autowire(),
@@ -92,7 +94,9 @@ return [
         /** @var SettingsManagerInterface $settingsManager */
         $settingsManager = $container->get(SettingsManagerInterface::class);
         $settingsEntity = new SettingsEntity();
-        $adminPage = new SettingsPage($renderer, $settingsManager, $settingsEntity);
+        /** @var ApiCache $cache */
+        $cache = $container->get(ApiCache::class);
+        $adminPage = new SettingsPage($renderer, $settingsManager, $settingsEntity, $cache);
         $adminPage->init();
         return $adminPage;
     }),
