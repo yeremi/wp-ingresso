@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7b3a787ca18763422015bfb133eaf48e",
+    "content-hash": "3f99d5bfc2eb2870230927d3cdebffa1",
     "packages": [
         {
             "name": "laravel/serializable-closure",
@@ -251,16 +251,16 @@
         },
         {
             "name": "yeremi/route-mapper",
-            "version": "v1.0.2",
+            "version": "v1.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yeremi/route-mapper.git",
-                "reference": "b0ca506871d281e4ef361ab8ec0e1da2a3aced88"
+                "reference": "fffc5aed0797b0ac2c0ea448f220b35ccb3dde9d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yeremi/route-mapper/zipball/b0ca506871d281e4ef361ab8ec0e1da2a3aced88",
-                "reference": "b0ca506871d281e4ef361ab8ec0e1da2a3aced88",
+                "url": "https://api.github.com/repos/yeremi/route-mapper/zipball/fffc5aed0797b0ac2c0ea448f220b35ccb3dde9d",
+                "reference": "fffc5aed0797b0ac2c0ea448f220b35ccb3dde9d",
                 "shasum": ""
             },
             "require": {
@@ -296,7 +296,7 @@
             ],
             "support": {
                 "issues": "https://github.com/yeremi/route-mapper/issues",
-                "source": "https://github.com/yeremi/route-mapper/tree/v1.0.2"
+                "source": "https://github.com/yeremi/route-mapper/tree/v1.0.3"
             },
             "funding": [
                 {
@@ -308,26 +308,29 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-27T19:38:28+00:00"
+            "time": "2026-11-28T12:05:26+00:00"
         },
         {
             "name": "yeremi/schema-mapper",
-            "version": "v1.0.2",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yeremi/schema-mapper.git",
-                "reference": "aad23ba721e7af4729039356d2e782bfe3e28f06"
+                "reference": "08716f85c35492764f2fde7731fe956996b898d3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yeremi/schema-mapper/zipball/aad23ba721e7af4729039356d2e782bfe3e28f06",
-                "reference": "aad23ba721e7af4729039356d2e782bfe3e28f06",
+                "url": "https://api.github.com/repos/yeremi/schema-mapper/zipball/08716f85c35492764f2fde7731fe956996b898d3",
+                "reference": "08716f85c35492764f2fde7731fe956996b898d3",
                 "shasum": ""
+            },
+            "require": {
+                "php": "^8.2"
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.65.0",
                 "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^9.5",
+                "phpunit/phpunit": "^11.5",
                 "rector/rector": "^2@dev"
             },
             "type": "library",
@@ -354,7 +357,7 @@
             ],
             "support": {
                 "issues": "https://github.com/yeremi/schema-mapper/issues",
-                "source": "https://github.com/yeremi/schema-mapper/tree/v1.0.2"
+                "source": "https://github.com/yeremi/schema-mapper/tree/v2.0.0"
             },
             "funding": [
                 {
@@ -366,7 +369,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-27T19:37:10+00:00"
+            "time": "2026-11-28T11:59:34+00:00"
         }
     ],
     "packages-dev": [
