@@ -40,7 +40,7 @@ composer require wpackagist-plugin/wp-ingresso
 
 = How do I customize the frontend output? =
 
-Copy the files, example `template/template-ingresso-event.php` and paste it into your theme like `my-custom-theme/wp-ingresso/template-ingresso-evento.php` folder, then you can customize the HTML as needed.
+Copy the files, example `template/template-ingresso-event.php` and paste it into your theme like `my-custom-theme/wp-ingresso/template-ingresso-evento.php` folder, then you can customize the HTML as needed. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter.
 
 = Can I use this plugin on multisite installations? =
 

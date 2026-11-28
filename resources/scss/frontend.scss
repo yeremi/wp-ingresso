@@ -1,4 +1,35 @@
 @tailwind base;
+
+/*
+ * The parts of Tailwind's preflight the plugin's templates rely on, scoped to the
+ * .wp-ingresso wrapper so the theme's styles stay untouched elsewhere. :where() keeps
+ * them at element specificity, like preflight, so every utility class still wins.
+ */
+:where(.wp-ingresso),
+:where(.wp-ingresso) *,
+:where(.wp-ingresso) ::before,
+:where(.wp-ingresso) ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb; /* theme('borderColor.DEFAULT'), as preflight */
+}
+
+:where(.wp-ingresso) :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+:where(.wp-ingresso) :is(blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre) {
+    margin: 0;
+}
+
+:where(.wp-ingresso) :is(img, video) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
 @tailwind components;
 @tailwind utilities;
 @import "video-player";

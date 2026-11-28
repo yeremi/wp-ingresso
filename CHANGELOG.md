@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: the plugin's stylesheet no longer resets the theme on every page. Tailwind's preflight (which set every `h1`–`h6` to `font-size: inherit` and reset images and lists site-wide) is off; the few resets the templates need are scoped to a `.wp-ingresso` wrapper. The stylesheet is only enqueued on the plugin's pages; themes can request it with the `ingresso_enqueue_styles` filter. **Theme overrides** copied from an earlier version must wrap their markup in `<div class="wp-ingresso">` to keep the base styles (ING-36).
 - Fix: API errors are no longer printed to visitors (before the page's `<!doctype html>`, with internal error text). They are logged, at most once every 10 minutes per kind, and pages show a translated empty state (ING-14).
 - Fix: only 2xx responses with a JSON object or array are treated as data. 403 (geo-blocked), 429, 5xx, timeouts and invalid bodies no longer reach the normalizer, which crashed list pages with a TypeError and made `sessionExists()` return true. Requests have a 5 s timeout and a 5 MB response limit, and `sslverify` is a request option again, not a header. Route and mapping errors are logged instead of fataling the page. `sessionExists()` is decided by the HTTP status (ING-15).
 - Fix: a boot failure (an exception or error while building the plugin, a missing `vendor/` folder, or a broken one that throws while autoloading) no longer takes the site down. It is logged and shown as an admin notice to users who can activate plugins (ING-11).
