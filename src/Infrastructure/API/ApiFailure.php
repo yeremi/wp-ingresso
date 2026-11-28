@@ -19,7 +19,9 @@ enum ApiFailure: string
     case Transport = 'transport error';
     /** A status that is neither 2xx nor an error, e.g. a redirect WordPress didn't follow. */
     case UnexpectedStatus = 'unexpected status';
-    /** A 2xx response whose body isn't a JSON object or array. */
+    /** A 2xx response with an empty body, e.g. 204 No Content. */
+    case Empty = 'empty body';
+    /** A 2xx response whose body isn't a JSON object or array (also a body cut off by the size limit). */
     case InvalidBody = 'invalid body';
 
     public static function fromStatus(int $status): self

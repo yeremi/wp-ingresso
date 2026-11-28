@@ -47,6 +47,10 @@ class DataFetcher
             return ApiResponse::failure(ApiFailure::fromStatus($status), $status, $this->excerpt($body));
         }
 
+        if (trim($body) === '') {
+            return ApiResponse::failure(ApiFailure::Empty, $status);
+        }
+
         // Only a JSON object or array is data; a scalar, `null` or invalid JSON is not.
         $data = json_decode($body, true);
         if (!is_array($data)) {

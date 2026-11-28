@@ -48,7 +48,7 @@ Yes, this plugin is compatible with WordPress multisite.
 
 = Does it support caching? =
 
-No, caching is not built-in. We suggest to address this topic with your hosting provider.
+Yes. The movie lists (the endpoints built from your settings) are cached for 10 minutes (change it with the `ingresso_cache_ttl` filter, in seconds, up to 12 hours; 0 turns it off), and a cached copy is shown while the Ingresso API is unavailable. Pages for a single movie and its showtimes are always fetched live. Use Settings → Ingresso → Clear cache to fetch fresh data right away.
 
 = Can I extend the plugin for more external APIs? =
 

@@ -40,7 +40,7 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchObject(__FUNCTION__, $parameters, Event::class, logNotFound: false);
+        return $this->fetchObject(__FUNCTION__, $parameters, Event::class, settingsOnly: false);
     }
 
     #[ApiRoute('/events/coming-soon/partnership/{partnership}')]

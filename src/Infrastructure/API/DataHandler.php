@@ -13,7 +13,7 @@ class DataHandler implements DataHandlerInterface
     ) {
     }
 
-    public function send(string $endpoint): ApiResponse
+    public function send(string $endpoint, ?ApiShape $cacheAs = null): ApiResponse
     {
         return $this->dataFetcher->fetchData('', $endpoint);
     }

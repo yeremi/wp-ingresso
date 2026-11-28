@@ -150,7 +150,8 @@ class SessionsRepositoryTest extends RepositoryTestCase
     {
         return [
             'found with a body' => [ApiResponse::success(['exists' => true], 200), true, 0],
-            'found with an empty or scalar body' => [ApiResponse::failure(ApiFailure::InvalidBody, 204), true, 0],
+            'found with no content' => [ApiResponse::failure(ApiFailure::Empty, 204), true, 0],
+            'found with a scalar body' => [ApiResponse::failure(ApiFailure::InvalidBody, 200), true, 0],
             'not found' => [ApiResponse::failure(ApiFailure::NotFound, 404), false, 0],
             'geo-blocked' => [ApiResponse::failure(ApiFailure::ClientError, 403), false, 1],
             'timeout' => [ApiResponse::failure(ApiFailure::Transport), false, 1],

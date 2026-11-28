@@ -22,7 +22,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchObject(__FUNCTION__, $parameters, GenericSession::class, logNotFound: false);
+        return $this->fetchObject(__FUNCTION__, $parameters, GenericSession::class, settingsOnly: false);
     }
 
     #[ApiRoute('/sessions/city/{cityId}/theater/{theaterId}/partnership/{partnership}')]
@@ -46,7 +46,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, logNotFound: false);
+        return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, settingsOnly: false);
     }
 
     #[ApiRoute('/sessions/event/{eventId}/partnership/{partnership}')]
@@ -57,7 +57,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, logNotFound: false);
+        return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, settingsOnly: false);
     }
 
     #[ApiRoute('/sessions/city/{cityId}/event/{eventId}/dates/partnership/{partnership}')]
@@ -69,7 +69,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchObject(__FUNCTION__, $parameters, ShowtimeDates::class, logNotFound: false);
+        return $this->fetchObject(__FUNCTION__, $parameters, ShowtimeDates::class, settingsOnly: false);
     }
 
     /**

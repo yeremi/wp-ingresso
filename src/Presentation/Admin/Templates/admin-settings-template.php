@@ -10,6 +10,7 @@ use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
  * @var SettingsEntity $settings
  * @var string[] $onErrors
  * @var bool $onSuccess
+ * @var bool $onCacheCleared
  */
 
 if ($onErrors) {
@@ -28,6 +29,12 @@ if ($onSuccess) { ?>
                 'wp-ingresso'
             ); ?>
         </p>
+    </div>
+<?php } ?>
+
+<?php if ($onCacheCleared) { ?>
+    <div class="updated">
+        <p><?php echo esc_html__('The cache was cleared.', 'wp-ingresso'); ?></p>
     </div>
 <?php } ?>
 
@@ -78,5 +85,19 @@ if ($onSuccess) { ?>
             </tbody>
         </table>
         <?php submit_button(); ?>
+    </form>
+
+    <h2><?php echo esc_html__('Cache', 'wp-ingresso'); ?></h2>
+    <p>
+        <?php echo esc_html__(
+            'The movie lists from the Ingresso API are cached for a few minutes, and a cached copy is shown while the API is unavailable. Clear the cache to fetch fresh data now; the previous copy is still used if the API is down.',
+            'wp-ingresso'
+        ); ?>
+    </p>
+    <form method="post"
+            action="<?php echo esc_url(admin_url('options-general.php?page=wp_ingresso_settings')); ?>">
+        <?php wp_nonce_field('wp_ingresso_clear_cache', \Yeremi\Ingresso\Presentation\Admin\SettingsPage::CLEAR_CACHE_NONCE); ?>
+        <input type="hidden" name="wp-ingresso-action" value="clear-cache"/>
+        <?php submit_button(__('Clear cache', 'wp-ingresso'), 'secondary', 'wp-ingresso-clear-cache'); ?>
     </form>
 </div>
