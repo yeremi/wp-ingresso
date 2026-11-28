@@ -14,22 +14,64 @@ class SettingsEntity
 
     private string $partnership = '';
 
-    public static function loadFromOptions(array $options): self
+    /**
+     * Name reported when the stored option isn't an array at all.
+     */
+    public const WHOLE_OPTION = 'wp_ingresso_settings';
+
+    /**
+     * Keys whose stored value was ignored because it wasn't a string or an integer.
+     *
+     * @var list<string>
+     */
+    private array $invalidOptions = [];
+
+    /**
+     * Builds the settings from the stored option. Values can come from anywhere
+     * (`wp option update --format=json`, a migration, another plugin), so anything but
+     * a string or an integer falls back to the default and is listed in
+     * {@see self::getInvalidOptions()} instead of throwing a TypeError on every request.
+     * A stored option that isn't an array is reported as {@see self::WHOLE_OPTION}.
+     */
+    public static function loadFromOptions(mixed $options): self
     {
         $instance = new self();
+        if (!is_array($options)) {
+            $instance->invalidOptions[] = self::WHOLE_OPTION;
+            return $instance;
+        }
 
-        /**
-         * @var array{
-         *     cityId: string,
-         *     theaterId: string,
-         *     partnership:string
-         * } $options
-         */
-        $instance->setCityId($options['cityId'] ?? '');
-        $instance->setTheaterId($options['theaterId'] ?? '');
-        $instance->setPartnership($options['partnership'] ?? '');
+        $instance->setCityId($instance->readString($options, 'cityId'));
+        $instance->setTheaterId($instance->readString($options, 'theaterId'));
+        $instance->setPartnership($instance->readString($options, 'partnership'));
 
         return $instance;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getInvalidOptions(): array
+    {
+        return $this->invalidOptions;
+    }
+
+    private function readString(array $options, string $key): string
+    {
+        if (!isset($options[$key])) {
+            return '';
+        }
+
+        if (is_string($options[$key])) {
+            return $options[$key];
+        }
+
+        if (is_int($options[$key])) {
+            return (string) $options[$key];
+        }
+
+        $this->invalidOptions[] = $key;
+        return '';
     }
 
     public function toArray(): array

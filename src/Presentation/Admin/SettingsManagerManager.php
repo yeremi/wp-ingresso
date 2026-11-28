@@ -12,8 +12,7 @@ class SettingsManagerManager implements SettingsManagerInterface
 
     public function getAll(): SettingsEntity
     {
-        $options = (array) get_option($this->optionKey, []);
-        return SettingsEntity::loadFromOptions($options);
+        return SettingsEntity::loadFromOptions(get_option($this->optionKey, []));
     }
 
     public function save(SettingsEntity $settingsEntity): void
