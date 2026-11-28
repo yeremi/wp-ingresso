@@ -32,7 +32,7 @@ class EventsPageControllerTest extends ControllerTestCase
     {
         return new EventsPageController(
             new RewriteRuleHandler(),
-            new RewriteRule('cinema', 'cinema_page'),
+            new RewriteRule('cinema', 'cinema_page', 'true'),
             $this->templateLoader
         );
     }

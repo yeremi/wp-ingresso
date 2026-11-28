@@ -99,7 +99,7 @@ return [
     StylesRegistration::class => autowire(StylesRegistration::class),
     ScriptsRegistration::class => autowire(ScriptsRegistration::class),
     RewriteRule::class . 'Film' => factory(static fn (): RewriteRule => new RewriteRule('cinema/([a-zA-Z0-9-]+)', 'film_id')),
-    RewriteRule::class . 'Cinema' => factory(static fn (): RewriteRule => new RewriteRule('cinema', 'cinema_page')),
+    RewriteRule::class . 'Cinema' => factory(static fn (): RewriteRule => new RewriteRule('cinema', 'cinema_page', 'true')),
     EventsPageController::class => factory(static function (ContainerInterface $container): EventsPageController {
         /** @var RewriteRuleHandler $rewriteRuleHandler */
         $rewriteRuleHandler = $container->get(RewriteRuleHandler::class);
