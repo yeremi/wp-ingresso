@@ -39,6 +39,7 @@ $comingSoon = array_slice((array) TemplatesFunctions::getSoon(), 0, 36);
 
 get_header();
 ?>
+<div class="wp-ingresso">
 <?php if (is_array($highlights) && $highlights !== []) { ?>
 <div class="wp-ingresso-px-20 wp-ingresso-py-32 wp-ingresso-bg-gray-900">
     <div class="wp-ingresso-block">
@@ -161,4 +162,5 @@ get_header();
     <p><?php echo esc_html__('No movies are available right now. Please try again later.', 'wp-ingresso'); ?></p>
 </div>
 <?php } ?>
+</div>
 <?php get_footer(); ?>

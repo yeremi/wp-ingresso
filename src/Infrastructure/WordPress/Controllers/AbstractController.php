@@ -9,6 +9,7 @@ use WP_Query;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRule;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRuleHandler;
 use Yeremi\Ingresso\Infrastructure\WordPress\Templates\TemplateLoader;
+use Yeremi\Ingresso\Presentation\Frontend\StylesRegistration;
 
 abstract class AbstractController
 {
@@ -40,6 +41,13 @@ abstract class AbstractController
         $value = get_query_var($this->rewriteRule->getQueryVar());
         if (!is_string($value) || $value === '' || !$this->isValidQueryValue($value)) {
             return $this->notFound($template);
+        }
+
+        // template_include normally runs before wp_head, where the styles are enqueued.
+        add_filter(StylesRegistration::FILTER_ENQUEUE, '__return_true');
+        if (did_action('wp_enqueue_scripts') > 0) {
+            // Something fired wp_enqueue_scripts early: enqueue now (printed in the footer).
+            wp_enqueue_style(StylesRegistration::HANDLE);
         }
 
         $locatedTemplate = $this->templateLoader->loadTemplate($this->templateName);

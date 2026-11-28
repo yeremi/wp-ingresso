@@ -23,6 +23,7 @@ $ratingBorderColor = sprintf("wp-ingresso-border-%s", Helper::ratingColor($rateV
 $ratingBgColor = sprintf("wp-ingresso-bg-%s", Helper::ratingColor($rateValue));
 $trailers = $event->getTrailers();
 ?>
+<div class="wp-ingresso">
 <?php if ($event->getId()) { ?>
 <div class="wp-ingresso-bg-cover wp-ingresso-bg-center"
     style="background-image: url(<?php echo esc_attr($posterLandscape); ?>)">
@@ -174,4 +175,5 @@ $trailers = $event->getTrailers();
     <p><?php echo esc_html__('This movie is not available right now.', 'wp-ingresso'); ?></p>
 </div>
 <?php } ?>
+</div>
 <?php get_footer(); ?>

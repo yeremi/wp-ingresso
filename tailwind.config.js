@@ -1,5 +1,10 @@
 module.exports = {
     prefix: 'wp-ingresso-',
+    // Preflight resets every h1-h6, img and list on the site, and its rules can't be
+    // prefixed. A reset scoped to the plugin's wrapper is in resources/scss/frontend.scss.
+    corePlugins: {
+        preflight: false,
+    },
     content: [
         './templates/*.php',
         './wp-ingresso/*.php',

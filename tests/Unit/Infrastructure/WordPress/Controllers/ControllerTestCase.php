@@ -9,7 +9,9 @@ use PHPUnit\Framework\TestCase;
 use WP;
 use WP_Query;
 use Yeremi\Ingresso\Infrastructure\WordPress\Templates\TemplateLoader;
+use Yeremi\Ingresso\Presentation\Frontend\StylesRegistration;
 
+use function Brain\Monkey\Filters\expectAdded;
 use function Brain\Monkey\Functions\expect;
 use function Brain\Monkey\Functions\when;
 use function Brain\Monkey\setUp;
@@ -50,6 +52,7 @@ abstract class ControllerTestCase extends TestCase
         $GLOBALS['wp_query'] = $this->wpQuery;
 
         when('get_404_template')->justReturn(self::NOT_FOUND_TEMPLATE);
+        when('did_action')->justReturn(0);
     }
 
     protected function tearDown(): void
@@ -66,6 +69,8 @@ abstract class ControllerTestCase extends TestCase
 
     protected function expectPluginTemplate(string $name): void
     {
+        // The plugin's pages ask for its stylesheet; other pages don't (ING-36).
+        expectAdded(StylesRegistration::FILTER_ENQUEUE)->once()->with('__return_true');
         $this->templateLoader->expects(self::once())
             ->method('loadTemplate')
             ->with($name)
@@ -75,12 +80,14 @@ abstract class ControllerTestCase extends TestCase
 
     protected function expectThemeTemplateUntouched(): void
     {
+        expectAdded(StylesRegistration::FILTER_ENQUEUE)->never();
         $this->templateLoader->expects(self::never())->method('loadTemplate');
         expect('status_header')->never();
     }
 
     protected function expectNotFound(): void
     {
+        expectAdded(StylesRegistration::FILTER_ENQUEUE)->never();
         $this->templateLoader->expects(self::never())->method('loadTemplate');
         expect('status_header')->once()->with(404);
         expect('nocache_headers')->once();

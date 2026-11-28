@@ -8,6 +8,9 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Controllers\EventPageController;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRule;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRuleHandler;
 
+use function Brain\Monkey\Functions\expect;
+use function Brain\Monkey\Functions\when;
+
 class EventPageControllerTest extends ControllerTestCase
 {
     private RewriteRule $rewriteRule;
@@ -25,6 +28,17 @@ class EventPageControllerTest extends ControllerTestCase
         $this->expectPluginTemplate('template-ingresso-event.php');
 
         self::assertSame(self::PLUGIN_TEMPLATE, $this->controller()->handleTemplate(self::THEME_TEMPLATE));
+    }
+
+    public function testEnqueuesTheStylesDirectlyWhenWpEnqueueScriptsAlreadyRan(): void
+    {
+        $this->wp->matched_rule = $this->rewriteRule->getRegex();
+        $this->queryVar('film_id', '24521');
+        $this->expectPluginTemplate('template-ingresso-event.php');
+        when('did_action')->justReturn(1);
+        expect('wp_enqueue_style')->once()->with('wp-ingresso-styles');
+
+        $this->controller()->handleTemplate(self::THEME_TEMPLATE);
     }
 
     public function testIgnoresTheQueryVarOnAnyOtherUrl(): void
