@@ -6,5 +6,8 @@ namespace Yeremi\Ingresso\Infrastructure\API;
 
 interface DataHandlerInterface
 {
-    public function request(string $endpoint): array;
+    /**
+     * Requests the endpoint. Never throws; callers decide what a failure means and log it.
+     */
+    public function send(string $endpoint): ApiResponse;
 }

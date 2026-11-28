@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Yeremi\Ingresso\Infrastructure\Integration\Repository;
 
 use Yeremi\Ingresso\Domain\Repositories\SessionsRepositoryInterface;
-use Yeremi\Ingresso\Domain\ValueObject\Exists;
+use Yeremi\Ingresso\Infrastructure\API\ApiFailure;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSession;
 use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Domain\ValueObject\ShowtimeByTheater;
@@ -22,15 +22,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var GenericSession $result */
-        $result = $this->normalize($response, GenericSession::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, GenericSession::class, logNotFound: false);
     }
 
     #[ApiRoute('/sessions/city/{cityId}/theater/{theaterId}/partnership/{partnership}')]
@@ -42,15 +34,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var ShowtimeByTheater $return */
-        $return = $this->normalize($response, ShowtimeByTheater::class);
-        return $return;
+        return $this->fetchObject(__FUNCTION__, $parameters, ShowtimeByTheater::class);
     }
 
     #[ApiRoute('/sessions/city/{cityId}/event/{eventId}/partnership/{partnership}')]
@@ -62,15 +46,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return [];
-        }
-
-        /** @var ShowTimeByMovie[] $return */
-        $return = $this->handleRequest($response, ShowTimeByMovie::class);
-        return $return;
+        return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, logNotFound: false);
     }
 
     #[ApiRoute('/sessions/event/{eventId}/partnership/{partnership}')]
@@ -81,15 +57,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return [];
-        }
-
-        /** @var ShowTimeByMovie[] $return */
-        $return = $this->handleRequest($response, ShowTimeByMovie::class);
-        return $return;
+        return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, logNotFound: false);
     }
 
     #[ApiRoute('/sessions/city/{cityId}/event/{eventId}/dates/partnership/{partnership}')]
@@ -101,32 +69,32 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var ShowtimeDates $return */
-        $return = $this->normalize($response, ShowtimeDates::class);
-        return $return;
+        return $this->fetchObject(__FUNCTION__, $parameters, ShowtimeDates::class, logNotFound: false);
     }
 
+    /**
+     * Decided by the status alone: 2xx means it exists (whatever the body), 404 means it
+     * doesn't. Any other failure (geo-block, rate limit, timeout) is logged and also returns
+     * false, so false means "not confirmed", not "known not to exist".
+     */
     #[ApiRoute('/sessions/url-key/{urlKey}/exists')]
-    public function fetchSessionExists(string $urlKey): ?Exists
+    public function fetchSessionExists(string $urlKey): bool
     {
-        $parameters = [
-            'urlKey' => $urlKey,
-        ];
-
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
+        $route = $this->route(__FUNCTION__, ['urlKey' => $urlKey]);
+        if ($route === null) {
+            return false;
         }
 
-        /** @var Exists $return */
-        $return = $this->normalize($response, Exists::class);
-        return $return;
+        $response = $this->dataHandler->send($route);
+        $status = $response->getStatus();
+        if ($status >= 200 && $status <= 299) {
+            return true;
+        }
+
+        if ($response->getFailure() !== ApiFailure::NotFound) {
+            $this->logRequestFailure(__FUNCTION__, $route, $response);
+        }
+
+        return false;
     }
 }

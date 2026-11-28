@@ -77,11 +77,6 @@ class FetchSessionsUseCase
 
     public function getSessionExists(string $urlKey): bool
     {
-        $result = $this->sessionsRepository->fetchSessionExists($urlKey);
-        if (is_null($result)) {
-            return false;
-        }
-
-        return ($result->getStatus() === 404) ? false : true;
+        return $this->sessionsRepository->fetchSessionExists($urlKey);
     }
 }

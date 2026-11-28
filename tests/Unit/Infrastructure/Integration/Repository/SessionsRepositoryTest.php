@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\Integration\Repository;
 
-use Yeremi\Ingresso\Domain\ValueObject\Exists;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSession;
 use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Domain\ValueObject\ShowtimeByTheater;
 use Yeremi\Ingresso\Domain\ValueObject\ShowtimeDates;
+use Yeremi\Ingresso\Infrastructure\API\ApiFailure;
+use Yeremi\Ingresso\Infrastructure\API\ApiResponse;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\SessionsRepository;
 
 /**
@@ -65,12 +66,6 @@ class SessionsRepositoryTest extends RepositoryTestCase
                 ShowtimeDates::class,
                 '/sessions/city/' . self::CITY_ID . '/event/event-1/dates/partnership/'
                 . self::PARTNERSHIP,
-            ],
-            'session exists' => [
-                'fetchSessionExists',
-                ['my-url-key'],
-                Exists::class,
-                '/sessions/url-key/my-url-key/exists',
             ],
         ];
     }
@@ -133,7 +128,32 @@ class SessionsRepositoryTest extends RepositoryTestCase
             'by city and event' => ['fetchByCityAndEvent', ['event-1'], []],
             'by event and partnership' => ['fetchByEventAndPartnership', ['event-1'], []],
             'dated by event' => ['fetchDatedByEvent', ['event-1'], null],
-            'session exists' => ['fetchSessionExists', ['my-url-key'], null],
+        ];
+    }
+
+    /**
+     * @dataProvider sessionExistsResponses
+     */
+    public function testSessionExistsIsDecidedByTheStatus(ApiResponse $response, bool $exists, int $logged): void
+    {
+        $repository = $this->createRepository(SessionsRepository::class, [], [], $response);
+
+        self::assertSame($exists, $repository->fetchSessionExists('my-url-key'));
+        $this->assertRequestedEndpoint('/sessions/url-key/my-url-key/exists');
+        self::assertCount($logged, $this->loggedMessages());
+    }
+
+    /**
+     * @return array<string, array{ApiResponse, bool, int}>
+     */
+    public static function sessionExistsResponses(): array
+    {
+        return [
+            'found with a body' => [ApiResponse::success(['exists' => true], 200), true, 0],
+            'found with an empty or scalar body' => [ApiResponse::failure(ApiFailure::InvalidBody, 204), true, 0],
+            'not found' => [ApiResponse::failure(ApiFailure::NotFound, 404), false, 0],
+            'geo-blocked' => [ApiResponse::failure(ApiFailure::ClientError, 403), false, 1],
+            'timeout' => [ApiResponse::failure(ApiFailure::Transport), false, 1],
         ];
     }
 }

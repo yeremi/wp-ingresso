@@ -7,7 +7,6 @@ namespace Yeremi\Ingresso\Tests\Unit\Application\UseCases;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Application\UseCases\FetchSessionsUseCase;
 use Yeremi\Ingresso\Domain\Repositories\SessionsRepositoryInterface;
-use Yeremi\Ingresso\Domain\ValueObject\Exists;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSession;
 use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Domain\ValueObject\ShowtimeByTheater;
@@ -149,7 +148,7 @@ class FetchSessionsUseCaseTest extends TestCase
     /**
      * @dataProvider sessionExistsProvider
      */
-    public function testGetSessionExists(?Exists $exists, bool $expected): void
+    public function testGetSessionExists(bool $exists): void
     {
         $repository = $this->createMock(SessionsRepositoryInterface::class);
         $repository->expects($this->once())
@@ -159,18 +158,14 @@ class FetchSessionsUseCaseTest extends TestCase
 
         $useCase = new FetchSessionsUseCase($repository);
 
-        $this->assertSame($expected, $useCase->getSessionExists('url-key'));
+        $this->assertSame($exists, $useCase->getSessionExists('url-key'));
     }
 
     /**
-     * @return array<string, array{?Exists, bool}>
+     * @return array<string, array{bool}>
      */
     public static function sessionExistsProvider(): array
     {
-        return [
-            'no response' => [null, false],
-            'not found' => [new Exists(status: 404), false],
-            'found' => [new Exists(status: 200), true],
-        ];
+        return ['found' => [true], 'not found' => [false]];
     }
 }

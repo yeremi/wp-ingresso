@@ -19,15 +19,7 @@ class TemplatesRepository extends AbstractRepository implements TemplatesReposit
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var EventList $result */
-        $result = $this->normalize($response, EventList::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, EventList::class);
     }
 
     #[ApiRoute('/templates/nowplaying/{cityId}/partnership/{partnership}')]
@@ -39,15 +31,7 @@ class TemplatesRepository extends AbstractRepository implements TemplatesReposit
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var EventList $result */
-        $result = $this->normalize($response, EventList::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, EventList::class);
     }
 
     #[ApiRoute('/templates/highlights/{cityId}/partnership/{partnership}?theatersIds={theatersIds}')]
@@ -60,12 +44,6 @@ class TemplatesRepository extends AbstractRepository implements TemplatesReposit
             'theatersIds' => $this->settingsEntity->getTheaterId(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return [];
-        }
-
-        return (array) $this->handleRequest($response, Highlight::class);
+        return $this->fetchList(__FUNCTION__, $parameters, Highlight::class);
     }
 }
