@@ -26,7 +26,7 @@ class TemplatesRepository extends AbstractRepository implements TemplatesReposit
         }
 
         /** @var EventList $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, EventList::class);
+        $result = $this->normalize($response, EventList::class);
         return $result;
     }
 
@@ -46,7 +46,7 @@ class TemplatesRepository extends AbstractRepository implements TemplatesReposit
         }
 
         /** @var EventList $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, EventList::class);
+        $result = $this->normalize($response, EventList::class);
         return $result;
     }
 

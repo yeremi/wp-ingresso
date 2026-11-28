@@ -29,7 +29,7 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
         }
 
         /** @var EventList $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, EventList::class);
+        $result = $this->normalize($response, EventList::class);
         return $result;
     }
 
@@ -51,7 +51,7 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
         }
 
         /** @var EventList $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, EventList::class);
+        $result = $this->normalize($response, EventList::class);
         return $result;
     }
 
@@ -73,7 +73,7 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
         }
 
         /** @var Event $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, Event::class);
+        $result = $this->normalize($response, Event::class);
         return $result;
     }
 
@@ -94,7 +94,7 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
         }
 
         /** @var EventList $result */
-        $result = $this->apiSchemaNormalizer->normalize($response, EventList::class);
+        $result = $this->normalize($response, EventList::class);
         return $result;
     }
 }

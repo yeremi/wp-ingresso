@@ -31,16 +31,16 @@ class RewriteRuleHandler
         foreach ($this->rules as $rule) {
             if ($rule->getPattern() === 'cinema') {
                 add_rewrite_rule(
-                    '^cinema/?$',
+                    $rule->getRegex(),
                     'index.php?cinema_page=true',
                     'top'
                 );
 
-                return;
+                continue;
             }
 
             add_rewrite_rule(
-                sprintf('^%s/?$', $rule->getPattern()),
+                $rule->getRegex(),
                 sprintf('index.php?%s=$matches[1]', $rule->getQueryVar()),
                 'top'
             );
