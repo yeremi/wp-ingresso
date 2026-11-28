@@ -15,6 +15,8 @@ use Yeremi\Ingresso\Domain\Repositories\TemplatesRepositoryInterface;
 use Yeremi\Ingresso\Infrastructure\API\DataHandler;
 use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\Ingresso\Infrastructure\API\IngressoCom\DataFetcher;
+use Yeremi\Ingresso\Infrastructure\Logging\ErrorLogLogger;
+use Yeremi\Ingresso\Infrastructure\Logging\LoggerInterface;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\EventsRepository;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\PassportPromotionRepository;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\SessionsRepository;
@@ -46,6 +48,7 @@ use function DI\factory;
 return [
     DataFetcher::class => autowire(DataFetcher::class),
     DataHandlerInterface::class => autowire(DataHandler::class),
+    LoggerInterface::class => autowire(ErrorLogLogger::class),
     RewriteRuleHandler::class => autowire(RewriteRuleHandler::class),
     TemplateLoader::class => autowire(),
     TemplateLocator::class => autowire(),

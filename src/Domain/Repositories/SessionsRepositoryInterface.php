@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Domain\Repositories;
 
-use Yeremi\Ingresso\Domain\ValueObject\Exists;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSession;
 use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Domain\ValueObject\ShowtimeByTheater;
@@ -24,5 +23,5 @@ interface SessionsRepositoryInterface
 
     public function fetchDatedByEvent(string $eventId): ?ShowtimeDates;
 
-    public function fetchSessionExists(string $urlKey): ?Exists;
+    public function fetchSessionExists(string $urlKey): bool;
 }

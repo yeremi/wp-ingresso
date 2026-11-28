@@ -7,6 +7,8 @@ namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\DependencyInjection;
 use ReflectionClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use Yeremi\Ingresso\Infrastructure\API\DataHandler;
+use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\Ingresso\Infrastructure\DependencyInjection\ContainerManager;
 
 /**
@@ -100,5 +102,12 @@ class ContainerManagerTest extends TestCase
         $reflectionProperty->setAccessible(true);
 
         return $reflectionProperty->getValue();
+    }
+
+    public function testTheApiClientResolvesWithItsLogger(): void
+    {
+        $dataHandler = ContainerManager::getInstance()->get(DataHandlerInterface::class);
+
+        $this->assertInstanceOf(DataHandler::class, $dataHandler);
     }
 }

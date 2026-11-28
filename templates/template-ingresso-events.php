@@ -15,6 +15,14 @@ $currentUrl = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['
  * Highlights
  */
 $highlights = TemplatesFunctions::getHighlightsByCityAndPartnership();
+if (is_array($highlights)) {
+    // A highlight without an event (partial API data) has nothing to show.
+    $highlights = array_values(array_filter(
+        $highlights,
+        static fn (mixed $highlight): bool => $highlight instanceof Highlight
+            && $highlight->getEvent() instanceof Event
+    ));
+}
 if (is_array($highlights) and count($highlights) > 0) {
     mt_srand((int) microtime(true));
     shuffle($highlights);
@@ -31,7 +39,7 @@ $comingSoon = array_slice((array) TemplatesFunctions::getSoon(), 0, 36);
 
 get_header();
 ?>
-<?php if (is_array($highlights)) { ?>
+<?php if (is_array($highlights) && $highlights !== []) { ?>
 <div class="wp-ingresso-px-20 wp-ingresso-py-32 wp-ingresso-bg-gray-900">
     <div class="wp-ingresso-block">
         <h2 class="wp-ingresso-text-gray-100 wp-ingresso-mt-0 wp-ingresso-mb-28 wp-ingresso-text-center">
@@ -41,8 +49,11 @@ get_header();
             <?php
             /** @var Highlight[] $highlights */
             foreach ($highlights as $highlight) {
-                /** @var Event $event */
                 $event = $highlight->getEvent();
+                if (!$event instanceof Event) {
+                    continue;
+                }
+
                 $posterPortrait = EventFunctions::getPoster($event, Helper::getPosterPortrait()); ?>
                 <div class="wp-ingresso-rounded-lg wp-ingresso-overflow-hidden">
                     <figure>
@@ -143,6 +154,11 @@ get_header();
             </div>
         </div>
     </div>
+</div>
+<?php } ?>
+<?php if ((!is_array($highlights) || $highlights === []) && !$nowPlaying && !$comingSoon) { ?>
+<div class="wp-ingresso-px-20 wp-ingresso-py-28 wp-ingresso-text-center" role="status">
+    <p><?php echo esc_html__('No movies are available right now. Please try again later.', 'wp-ingresso'); ?></p>
 </div>
 <?php } ?>
 <?php get_footer(); ?>

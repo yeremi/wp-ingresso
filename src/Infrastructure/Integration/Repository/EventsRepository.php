@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Infrastructure\Integration\Repository;
 
-use ReflectionException;
 use Yeremi\Ingresso\Domain\Repositories\EventsRepositoryInterface;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
@@ -12,9 +11,6 @@ use Yeremi\RouteMapper\Attribute\ApiRoute;
 
 class EventsRepository extends AbstractRepository implements EventsRepositoryInterface
 {
-    /**
-     * @throws ReflectionException
-     */
     #[ApiRoute('/events/partnership/{partnership}')]
     public function fetchAllAvailable(): ?EventList
     {
@@ -22,20 +18,9 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var EventList $result */
-        $result = $this->normalize($response, EventList::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, EventList::class);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     #[ApiRoute('/events/city/{cityId}/partnership/{partnership}')]
     public function fetchAllByCity(): ?EventList
     {
@@ -44,20 +29,9 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var EventList $result */
-        $result = $this->normalize($response, EventList::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, EventList::class);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     #[ApiRoute('/events/{id}/partnership/{partnership}')]
     public function fetchOne(string $id): ?Event
     {
@@ -66,20 +40,9 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var Event $result */
-        $result = $this->normalize($response, Event::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, Event::class, logNotFound: false);
     }
 
-    /**
-     * @throws ReflectionException
-     */
     #[ApiRoute('/events/coming-soon/partnership/{partnership}')]
     public function fetchComingSoon(): ?EventList
     {
@@ -87,14 +50,6 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        $route = $this->resolveRoute(__FUNCTION__, $parameters);
-        $response = $this->dataHandler->request($route);
-        if (!$response) {
-            return null;
-        }
-
-        /** @var EventList $result */
-        $result = $this->normalize($response, EventList::class);
-        return $result;
+        return $this->fetchObject(__FUNCTION__, $parameters, EventList::class);
     }
 }

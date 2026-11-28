@@ -116,7 +116,14 @@ $trailers = $event->getTrailers();
 
         <div class="wp-ingresso-w-4/5 wp-ingresso-flex">
             <div class="wp-ingresso-grid wp-ingresso-grid-cols-3 wp-ingresso-gap-4 wp-ingresso-w-full">
-                <?php foreach (SessionFunctions::getSessionEventPartnership() as $sessionEventPartnership) {
+                <?php
+                $sessions = SessionFunctions::getSessionEventPartnership();
+                if ($sessions === []) { ?>
+                    <p class="wp-ingresso-col-span-3" role="status">
+                        <?php echo esc_html__('No showtimes are available right now.', 'wp-ingresso'); ?>
+                    </p>
+                <?php }
+                foreach ($sessions as $sessionEventPartnership) {
                     /** @var ShowTimeByMovie $sessionEventPartnership */
                     ?>
                     <div class="wp-ingresso-relative wp-ingresso-w-full wp-ingresso-flex wp-ingresso-flex-col">
@@ -161,6 +168,10 @@ $trailers = $event->getTrailers();
             </div>
         </div>
     </div>
+</div>
+<?php } else { ?>
+<div class="wp-ingresso-px-20 wp-ingresso-py-28 wp-ingresso-text-center" role="status">
+    <p><?php echo esc_html__('This movie is not available right now.', 'wp-ingresso'); ?></p>
 </div>
 <?php } ?>
 <?php get_footer(); ?>
