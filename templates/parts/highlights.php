@@ -37,7 +37,7 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Routing\PluginUrls;
                     <?php if ($event->isPlaying()) { ?>
                         <a class="hover:wp-ingresso-bg-gray-300 wp-ingresso-block wp-ingresso-no-underline wp-ingresso-text-center wp-ingresso-bg-gray-600 wp-ingresso-p-8 wp-ingresso-text-black"
                             href="<?php echo esc_url(PluginUrls::film($event->getId())); ?>">
-                            <?php echo esc_html__('Upcoming Showtimes', 'wp-ingresso')?>
+                            <?php echo esc_html__('Upcoming Showtimes', 'wp-ingresso'); ?><span class="wp-ingresso-sr-only">: <?php echo esc_html($event->getTitle()); ?></span>
                         </a>
                     <?php } ?>
                 </div>

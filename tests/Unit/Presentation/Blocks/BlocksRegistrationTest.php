@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\Highlight;
+use Yeremi\Ingresso\Domain\ValueObject\Trailer;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\FilterResult;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\TemplatesFunctions;
 use Yeremi\Ingresso\Presentation\Blocks\BlocksRegistration;
@@ -43,6 +44,7 @@ class BlocksRegistrationTest extends TestCase
         when('add_action')->justReturn(true);
         when('register_deactivation_hook')->justReturn(null);
         when('plugin_dir_path')->justReturn(realpath(self::ROOT) . '/');
+        when('plugin_dir_url')->justReturn('https://site.example/wp-content/plugins/wp-ingresso/');
         when('locate_template')->justReturn('');
         when('home_url')->alias(static fn (string $path = ''): string => 'https://site.example/' . $path);
         when('user_trailingslashit')->returnArg();
@@ -188,6 +190,53 @@ class BlocksRegistrationTest extends TestCase
         self::assertSame(['wp-ingresso-styles'], $this->enqueued);
     }
 
+    public function testRepeatedLinksNameTheFilmAfterTheVisibleLabel(): void
+    {
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP, [
+            new Event(id: '1', title: 'Film A', contentRating: '14', isPlaying: true),
+        ]);
+
+        $html = (string) preg_replace('/\s+/', ' ', (new BlocksRegistration())->render('now-playing', []));
+
+        // WCAG 2.5.3: the name starts with "See Showtimes"; the badge's "14" is hidden, its meaning follows.
+        self::assertStringContainsString('See Showtimes<span class="wp-ingresso-sr-only">: Film A. Age rating: not recommended for viewers under 14', $html);
+        self::assertStringContainsString('<span aria-hidden="true">14</span>', $html);
+    }
+
+    public function testTheComingSoonTrailerIconNamesItsLink(): void
+    {
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_SOON, [
+            new Event(id: '1', title: 'Film A', trailers: [new Trailer(url: 'https://youtu.be/x')]),
+        ]);
+
+        self::assertStringContainsString(
+            'alt="Watch the trailer of Film A (opens in a new tab)"',
+            (new BlocksRegistration())->render('coming-soon', [])
+        );
+    }
+
+    public function testOnTheFilmRouteAnAutoLevelMakesTheTitleTheH1(): void
+    {
+        // Film templates customized in the Site Editor before headingLevel existed (ING-24).
+        $GLOBALS['wp']->matched_rule = '^cinema/([a-zA-Z0-9-]+)/?$';
+        when('get_query_var')->justReturn('42');
+        expectApplied('ingresso_event_get_one')->andReturn(new Event(id: '42', title: 'Film A'));
+
+        $html = (new BlocksRegistration())->render('film-details', ['filmId' => '', 'headingLevel' => 0]);
+
+        self::assertStringContainsString('<h1 class="wp-ingresso-m-0">Film A</h1>', $html);
+    }
+
+    public function testTheHeadingLevelIsCappedAtThree(): void
+    {
+        expectApplied('ingresso_event_get_one')->andReturn(new Event(id: '42', title: 'Film A'));
+
+        $html = (new BlocksRegistration())->render('film-details', ['filmId' => '42', 'headingLevel' => 5]);
+
+        self::assertStringContainsString('<h3 class="wp-ingresso-m-0">Film A</h3>', $html);
+        self::assertStringNotContainsString('<h5', $html);
+    }
+
     public function testACountSavedAsAStringIsStillAppliedAsANumber(): void
     {
         // The code editor or an import can save {"count":"2"}; attributes are only validated on render.
@@ -227,6 +276,8 @@ class BlocksRegistrationTest extends TestCase
         $html = (new BlocksRegistration())->render('film-details', ['filmId' => ' 24521 ']);
 
         self::assertStringContainsString('Film A', $html);
+        // In a block on another page the title is an h2: the page has its own h1.
+        self::assertStringContainsString('<h2 class="wp-ingresso-m-0">Film A</h2>', $html);
         self::assertStringNotContainsString('role="status"', $html);
     }
 
@@ -254,6 +305,15 @@ class BlocksRegistrationTest extends TestCase
             'This movie is not available right now.',
             (new BlocksRegistration())->render('film-details', [])
         );
+    }
+
+    public function testTheFilmTemplateMakesTheTitleTheH1(): void
+    {
+        expectApplied('ingresso_event_get_one')->andReturn(new Event(id: '42', title: 'Film A'));
+
+        $html = (new BlocksRegistration())->render('film-details', ['filmId' => '42', 'headingLevel' => 1]);
+
+        self::assertStringContainsString('<h1 class="wp-ingresso-m-0">Film A</h1>', $html);
     }
 
     public function testShowtimesOfAnExplicitFilm(): void

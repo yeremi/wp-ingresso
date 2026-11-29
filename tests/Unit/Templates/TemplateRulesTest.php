@@ -23,6 +23,53 @@ class TemplateRulesTest extends TestCase
     }
 
     /**
+     * @dataProvider provideTemplates
+     */
+    public function testLinksThatOpenANewTabSaySo(string $file): void
+    {
+        // ING-49: each target="_blank" link carries Helper::newTabNotice() (text or alt) before its
+        // </a>. Searched from each target="_blank": a regex over the tag stops at the ">" that
+        // closes a PHP block printing the href.
+        self::assertSame([], self::linksWithoutNewTabNotice((string) file_get_contents($file)), basename($file));
+    }
+
+    public function testTheNewTabRuleFindsLinksWhoseTargetComesAfterPhp(): void
+    {
+        $source = '<a href="<?php echo esc_url($u); ?>" target="_blank">Buy</a>'
+            . '<a target="_blank" href="x">Ok<?php echo esc_html(Helper::newTabNotice()); ?></a>';
+
+        self::assertCount(1, self::linksWithoutNewTabNotice($source));
+    }
+
+    /**
+     * @return list<int> Offsets of the target="_blank" attributes whose link lacks the notice.
+     */
+    private static function linksWithoutNewTabNotice(string $source): array
+    {
+        $missing = [];
+        $offset = 0;
+        while (($position = strpos($source, 'target="_blank"', $offset)) !== false) {
+            $end = strpos($source, '</a>', $position);
+            $link = substr($source, $position, $end === false ? null : $end - $position);
+            if (!str_contains($link, 'Helper::newTabNotice()')) {
+                $missing[] = $position;
+            }
+            $offset = $position + 1;
+        }
+
+        return $missing;
+    }
+
+    /**
+     * @dataProvider provideTemplates
+     */
+    public function testHeadingsAreNotSkippedToH5OrH6(string $file): void
+    {
+        // ING-24: the parts use h2 (sections) and the film title's level + 1; nothing deeper.
+        self::assertDoesNotMatchRegularExpression('#<h[56]\b#', (string) file_get_contents($file), basename($file));
+    }
+
+    /**
      * @return iterable<string, array{string}>
      */
     public static function provideTemplates(): iterable

@@ -33,8 +33,12 @@ class BlockTemplates
             'title' => __('Cinema', 'wp-ingresso'),
             'description' => __('The movie listing at /cinema: highlights, now playing and coming soon.', 'wp-ingresso'),
             'content' => $this->page(
+                // The page's h1, for screen readers.
+                '<!-- wp:heading {"level":1,"className":"screen-reader-text"} -->'
+                . '<h1 class="wp-block-heading screen-reader-text">' . esc_html__('Movies', 'wp-ingresso') . '</h1>'
+                . '<!-- /wp:heading -->'
                 // One notice, only when all three lists are empty (as on classic themes); count 0 is all.
-                '<!-- wp:ingresso/highlights {"hideWhenEmpty":true,"align":"full"} /-->'
+                . '<!-- wp:ingresso/highlights {"hideWhenEmpty":true,"align":"full"} /-->'
                 . '<!-- wp:ingresso/now-playing {"count":0,"hideWhenEmpty":true,"align":"full"} /-->'
                 . '<!-- wp:ingresso/coming-soon {"hideWhenEmpty":true,"align":"full"} /-->'
                 . '<!-- wp:ingresso/no-movies {"align":"full"} /-->'
@@ -45,7 +49,8 @@ class BlockTemplates
             'title' => __('Cinema: film', 'wp-ingresso'),
             'description' => __('A film page at /cinema/{id}: details, trailers and showtimes.', 'wp-ingresso'),
             'content' => $this->page(
-                '<!-- wp:ingresso/film-details {"align":"full"} /-->'
+                // The film title is the page's h1.
+                '<!-- wp:ingresso/film-details {"headingLevel":1,"align":"full"} /-->'
                 . '<!-- wp:ingresso/showtimes {"hideWhenEmpty":true,"align":"full"} /-->'
             ),
         ]);

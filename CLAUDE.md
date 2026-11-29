@@ -19,4 +19,5 @@ If a bug comes from route-mapper or schema-mapper, fix it in that library instea
 - Packaging: a file served at runtime must be inside a package.json `files` entry (what `wp-scripts plugin-zip` ships); template assets go through `Helper::ASSETS` (`PackagedAssetsTest`).
 - Styles: every file that prints plugin markup is in tailwind.config.js `content` (`TailwindContentTest`), or its classes are purged on the next build. Blocks enqueue the stylesheet in their render callback and use block.json `editorStyle`, never `style` (core enqueues a block's `style` on every page).
 - Blocks: sources in `resources/blocks`, built into `assets/blocks` with `npm run build:blocks` and committed (`BlockMetadataTest` fails when the build is stale).
+- Accessibility: links that open a new tab contain `Helper::newTabNotice()` and no template goes past h4 (`TemplateRulesTest`); each page has one h1 (parts take a heading level).
 - Repositories: `fetchList` for endpoints that return a JSON array, `fetchObject` for a JSON object. Check the shape in Swagger (or a real response) before choosing; test bodies only prove the mapping.

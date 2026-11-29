@@ -89,6 +89,13 @@ class BlockTemplatesTest extends TestCase
         }
     }
 
+    public function testEachTemplateHasOneH1(): void
+    {
+        // ING-24: the Cinema template's heading; the film title in the film template.
+        self::assertSame(1, substr_count($this->templates['wp-ingresso//wp-ingresso-cinema']['content'], '<h1'));
+        self::assertStringContainsString('"headingLevel":1', $this->templates['wp-ingresso//wp-ingresso-film']['content']);
+    }
+
     public function testTheCinemaTemplateShowsAllNowPlayingFilms(): void
     {
         // Count 0 is all, as the classic /cinema page.

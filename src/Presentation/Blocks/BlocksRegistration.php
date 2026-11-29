@@ -82,7 +82,9 @@ class BlocksRegistration
                 return '';
             }
 
-            $html = TemplateParts::render(in_array($part, ['film-details', 'showtimes'], true) ? 'film-unavailable' : 'empty');
+            $html = in_array($part, ['film-details', 'showtimes'], true)
+                ? TemplateParts::render('film-unavailable', ['headingLevel' => $this->filmHeadingLevel($attributes)])
+                : TemplateParts::render('empty');
         }
 
         return sprintf('<div %s>%s</div>', get_block_wrapper_attributes(['class' => 'wp-ingresso']), $html);
@@ -109,7 +111,10 @@ class BlocksRegistration
         }
 
         if ($part === 'film-details') {
-            return TemplateParts::render('film-details', ['event' => $event]);
+            return TemplateParts::render('film-details', [
+                'event' => $event,
+                'headingLevel' => $this->filmHeadingLevel($attributes),
+            ]);
         }
 
         $sessions = SessionFunctions::getSessionEventPartnership($event->getId());
@@ -124,6 +129,26 @@ class BlocksRegistration
     {
         $hasMovies = Sections::highlights() !== [] || Sections::nowPlaying() !== [] || Sections::comingSoon() !== [];
         return $hasMovies ? '' : TemplateParts::render('empty');
+    }
+
+    /**
+     * The film title's level: the "headingLevel" attribute (1 to 3), or, when it is 0 (auto, the
+     * default), 1 for the film of the current /cinema/{id} page, whose main content the block is
+     * (including film templates customized before the attribute existed), and 2 elsewhere.
+     *
+     * @param array<array-key, mixed> $attributes
+     */
+    private function filmHeadingLevel(array $attributes): int
+    {
+        $level = isset($attributes['headingLevel']) && rest_is_integer($attributes['headingLevel'])
+            ? (int) $attributes['headingLevel']
+            : 0;
+        if ($level >= 1) {
+            return min(3, $level);
+        }
+
+        $filmId = isset($attributes['filmId']) && is_string($attributes['filmId']) ? trim($attributes['filmId']) : '';
+        return $filmId === '' && PluginUrls::isFilmRequest() ? 1 : 2;
     }
 
     /**

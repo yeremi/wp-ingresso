@@ -82,6 +82,9 @@ class EventsTemplateTest extends TestCase
 
         self::assertStringContainsString('Highlights', $html);
         self::assertSame(1, substr_count($html, 'alt="Film A"'));
+        // ING-24: one h1 for the page; the sections are h2.
+        self::assertSame(1, substr_count($html, '<h1'));
+        self::assertStringContainsString('<h2', $html);
         self::assertStringNotContainsString('role="status"', $html);
     }
 
