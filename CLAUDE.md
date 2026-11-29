@@ -12,3 +12,7 @@ Custom WordPress plugin (PHP ^8.2, PHP-DI) built on my libraries `yeremi/route-m
 
 CI (`quality-assurance.yml`) uses inpsyde reusable workflows for coding standards, static analysis and unit tests — run `composer cs-check`, `composer psalm-check` and `composer test` before finishing.
 If a bug comes from route-mapper or schema-mapper, fix it in that library instead of working around it here.
+
+## Invariants
+- Value objects: a list of objects is declared `#[ApiSchema('key', Item::class, isArray: true)]` on an `array` property; `ValueObjectSchemaTest` enforces the declarations.
+- Repositories: `fetchList` for endpoints that return a JSON array, `fetchObject` for a JSON object. Check the shape in Swagger (or a real response) before choosing; test bodies only prove the mapping.

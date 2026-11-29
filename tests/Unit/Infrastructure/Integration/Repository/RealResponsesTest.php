@@ -7,7 +7,10 @@ namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\Integration\Repository;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\Highlight;
+use Yeremi\Ingresso\Domain\ValueObject\ShowtimeByTheater;
+use Yeremi\Ingresso\Domain\ValueObject\ShowtimeByTheaterEvent;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\EventsRepository;
+use Yeremi\Ingresso\Infrastructure\Integration\Repository\SessionsRepository;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\TemplatesRepository;
 use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
 
@@ -121,6 +124,46 @@ class RealResponsesTest extends RepositoryTestCase
         $this->events(['items' => [str_repeat('k', 1000) => 'oops']])->fetchAllAvailable();
 
         self::assertSame(300, strlen((string) $this->logger->entries()[0][1]['first']));
+    }
+
+    /**
+     * The value object's nested lists. The body is one day as an object; whether this endpoint
+     * returns one day or a list of days isn't verified (the API is geo-blocked, see ING-42).
+     */
+    public function testSessionsByTheaterMapTheirNestedLists(): void
+    {
+        /** @var SessionsRepository $repository */
+        $repository = $this->createRepository(
+            SessionsRepository::class,
+            [
+                'date' => '2026-11-29',
+                'movies' => [[
+                    'id' => '1',
+                    'images' => [['url' => 'a.jpg']],
+                    'trailers' => [['url' => 'a.mp4']],
+                    'accessibilityHubs' => [[]],
+                    'completeTags' => [[]],
+                    'rooms' => [['name' => 'Room 1', 'sessions' => [['id' => 's1']]]],
+                    'sessionTypes' => [['type' => '2D', 'sessions' => [['id' => 's1']]]],
+                ],],
+            ],
+            [],
+            null,
+            new ApiSchemaNormalizer(skipInvalidListItems: true)
+        );
+
+        $day = $repository->fetchByCityAndTheater();
+
+        self::assertInstanceOf(ShowtimeByTheater::class, $day);
+        self::assertContainsOnlyInstancesOf(ShowtimeByTheaterEvent::class, $day->getMovies());
+        $movie = $day->getMovies()[0];
+        self::assertCount(1, $movie->getImages());
+        self::assertCount(1, $movie->getTrailers());
+        self::assertCount(1, $movie->getAccessibilityHubs());
+        self::assertCount(1, $movie->getCompleteTags());
+        self::assertCount(1, $movie->getRooms()[0]->getSessions());
+        self::assertCount(1, $movie->getSessionTypes()[0]->getGenericSession());
+        self::assertSame([], $this->loggedMessages());
     }
 
     private function events(array $response): EventsRepository

@@ -11,7 +11,7 @@ class GenericTheaterSessionType
     public function __construct(
         #[ApiSchema('type')]
         private readonly string $type = '',
-        #[ApiSchema('sessions', GenericSession::class)]
+        #[ApiSchema('sessions', GenericSession::class, isArray: true)]
         private readonly array $genericSession = [],
     ) {
     }
