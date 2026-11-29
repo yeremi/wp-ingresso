@@ -12,6 +12,16 @@
       "type": "boolean",
       "default": false
     },
+    "headingLevel": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "default": 0
+    },
     "filmId": {
       "type": "string",
       "default": ""

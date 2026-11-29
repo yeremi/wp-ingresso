@@ -13,6 +13,7 @@ $comingSoon = Sections::comingSoon();
 get_header();
 ?>
 <div class="wp-ingresso">
+<h1 class="wp-ingresso-sr-only"><?php echo esc_html__('Movies', 'wp-ingresso'); ?></h1>
 <?php
 if ($highlights !== []) {
     TemplateParts::display('highlights', ['items' => $highlights]);

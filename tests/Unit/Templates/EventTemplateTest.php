@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Tests\Unit\Templates;
 
+use DateTimeZone;
+use DateTimeImmutable;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
@@ -45,6 +47,9 @@ class EventTemplateTest extends TestCase
         when('get_header')->justReturn(null);
         when('get_footer')->justReturn(null);
         when('wp_sprintf')->alias('sprintf');
+        when('get_option')->justReturn('Y-m-d');
+        when('wp_timezone')->justReturn(new DateTimeZone('UTC'));
+        when('wp_date')->alias(static fn (string $format, int $time, DateTimeZone $zone): string => (new DateTimeImmutable())->setTimestamp($time)->setTimezone($zone)->format($format));
         when('get_query_var')->justReturn('24521');
         when('has_filter')->alias(static fn (string $filter): bool => in_array(
             $filter,
@@ -65,18 +70,34 @@ class EventTemplateTest extends TestCase
     public function testAFilmPageRendersItsDetailsAndShowtimes(): void
     {
         expectApplied('ingresso_event_get_one')->once()->with('24521')->andReturn(
-            new Event(id: '24521', title: 'Film A', trailers: [new Trailer(url: 'https://youtu.be/x')])
+            new Event(id: '24521', title: 'Film A', contentRating: 'L', trailers: [new Trailer(url: 'https://youtu.be/x')])
         );
         $session = new GenericSession(id: 's1', time: '20:00', siteUrl: 'https://ingresso.example/s1');
         expectApplied('ingresso_session_get_by_event_partnership')->once()->with('24521')->andReturn([
-            new ShowTimeByMovie(theaters: [new SimplifiedTheater(name: 'Cine A & B', rooms: [
+            new ShowTimeByMovie(date: '2026-12-04', theaters: [new SimplifiedTheater(name: 'Cine A & B', rooms: [
                 new GenericTheaterRoom(genericSession: [$session]),
             ]),]),
         ]);
 
         $html = $this->render();
 
-        self::assertStringContainsString('alt="Film A"', $html);
+        // The poster is decorative: the title is the h1 right after it.
+        self::assertStringNotContainsString('alt="Film A"', $html);
+        // ING-24: the film title is the page's only h1, the synopsis an h2.
+        self::assertSame(1, substr_count($html, '<h1'));
+        self::assertStringContainsString('<h1 class="wp-ingresso-m-0">Film A</h1>', $html);
+        self::assertMatchesRegularExpression('#<h2[^>]*>Synopsis</h2>#', $html);
+        // ING-48/49: decorative images have an empty alt; links that open a new tab say so, and the
+        // Buy links name their session (the same time repeats on other days).
+        self::assertMatchesRegularExpression('#<img src="[^"]*play-icon\.svg" alt=""#', $html);
+        self::assertStringContainsString('Film A, trailer 1 (opens in a new tab)', $html);
+        self::assertStringContainsString('tickets for 20:00 on 2026-12-04 at Cine A &amp; B (opens in a new tab)', $html);
+        // ING-24: trailers and showtimes have their own headings, the days one level below.
+        self::assertMatchesRegularExpression('#<h2 class="wp-ingresso-sr-only">Trailers</h2>#', $html);
+        self::assertMatchesRegularExpression('#<h2 class="wp-ingresso-sr-only">Showtimes</h2>#', $html);
+        self::assertMatchesRegularExpression('#<h3[^>]*>2026-12-04</h3>#', $html);
+        // ING-50: the badge's meaning is in text, not only in its colour.
+        self::assertStringContainsString('Age rating: suitable for all ages', $html);
         self::assertStringContainsString('20:00', $html);
         // The theater name is escaped once: "&" is "&amp;", not "&amp;amp;".
         self::assertStringContainsString('Theater: Cine A &amp; B', $html);
@@ -98,7 +119,18 @@ class EventTemplateTest extends TestCase
         expectApplied('ingresso_event_get_one')->andReturn(new Event());
         expectApplied('ingresso_session_get_by_event_partnership')->never();
 
-        self::assertStringContainsString('This movie is not available right now.', $this->render());
+        $html = $this->render();
+
+        // The notice is the page's h1 (ING-24).
+        self::assertStringContainsString('<h1 class="wp-ingresso-m-0">This movie is not available right now.</h1>', $html);
+    }
+
+    public function testAnUnknownRatingShowsNoBadge(): void
+    {
+        expectApplied('ingresso_event_get_one')->andReturn(new Event(id: '24521', contentRating: 'Verifique'));
+        expectApplied('ingresso_session_get_by_event_partnership')->andReturn([]);
+
+        self::assertStringNotContainsString('Age rating', $this->render());
     }
 
     private function render(): string

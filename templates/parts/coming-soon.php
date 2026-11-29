@@ -19,9 +19,9 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
 <div class="wp-ingresso-p-20 wp-ingresso-bg-white">
     <div class="wp-ingresso-flex wp-ingresso-justify-center wp-ingresso-flex-wrap ">
         <div class="wp-ingresso-w-4/5 wp-ingresso-mb-20">
-            <h3 class="wp-ingresso-text-gray-500 wp-ingresso-mt-0">
+            <h2 class="wp-ingresso-text-gray-500 wp-ingresso-mt-0">
                 <?php echo esc_html__('Coming soon to theaters', 'wp-ingresso') ?>
-            </h3>
+            </h2>
             <div class="wp-ingresso-grid wp-ingresso-grid-cols-1 md:wp-ingresso-grid-cols-2 lg:wp-ingresso-grid-cols-6 wp-ingresso-gap-12">
                 <?php
                 foreach ($items as $soon) {
@@ -36,13 +36,20 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
                                 <a target="_blank" href="<?php echo esc_url($trailer->getUrl()); ?>" class="
                             wp-ingresso-absolute wp-ingresso-rounded-full wp-ingresso-w-20 wp-ingresso-h-20 wp-ingresso-bottom-5 wp-ingresso-right-5
                             wp-ingresso-bg-neutral-400/50 hover:wp-ingresso-bg-orange-500 wp-ingresso-no-underline wp-ingresso-text-white wp-ingresso-flex wp-ingresso-items-center wp-ingresso-justify-center">
-                                    <img src="<?php echo esc_url(Helper::getAsset('play-icon')); ?>" alt="Watch Trailer"
+                                    <?php
+                                    // The icon is the link's only content, so its alt is the link's name.
+                                    $trailerName = sprintf(
+                                        /* translators: %s: film title. */
+                                        __('Watch the trailer of %s', 'wp-ingresso'),
+                                        $soon->getTitle()
+                                    ) . ' ' . Helper::newTabNotice();
+                                    ?>
+                                    <img src="<?php echo esc_url(Helper::getAsset('play-icon')); ?>" alt="<?php echo esc_attr($trailerName); ?>"
                                         class="wp-ingresso-w-12 wp-ingresso-h-12 wp-ingresso-ml-1"/>
                                 </a>
                             <?php } ?>
 
                             <img src="<?php echo esc_url($posterPortrait); ?>" alt="<?php echo esc_attr($soon->getTitle()); ?>"/>
-                            <figcaption class="wp-ingresso-sr-only"><?php echo esc_html($soon->getTitle()); ?></figcaption>
                         </figure>
                         <?php
                         // The API's own label when the date can't be read.
@@ -50,12 +57,12 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
                         $premierLabel = Helper::getReadableDate($premierDate?->getLocalDate() ?? '')
                             ?: ($premierDate?->getDayAndMonth() ?? '');
                         if ($premierLabel !== '') {
-                            $rateValue = (int) filter_var($soon->getContentRating(), FILTER_SANITIZE_NUMBER_INT);
+                            $rating = Helper::rating($soon->getContentRating());
                             ?>
                             <div class="wp-ingresso-p-4 wp-ingresso-bg-gray-50 wp-ingresso-text-gray-600">
-                                <span class="wp-ingresso-leading-loose wp-ingresso-mr-2 wp-ingresso-text-center  wp-ingresso-w-12 wp-ingresso-h-12 wp-ingresso-border-solid wp-ingresso-rounded-md wp-ingresso-border wp-ingresso-inline-block wp-ingresso-border-gray-600 wp-ingresso-text-2xl">
-                                    <?php echo esc_html($rateValue === 0 ? 'L' : (string) $rateValue); ?>
-                                </span>
+                                <?php if ($rating !== null) { ?>
+                                <span class="wp-ingresso-leading-loose wp-ingresso-mr-2 wp-ingresso-text-center  wp-ingresso-w-12 wp-ingresso-h-12 wp-ingresso-border-solid wp-ingresso-rounded-md wp-ingresso-border wp-ingresso-inline-block wp-ingresso-border-gray-600 wp-ingresso-text-2xl"><span aria-hidden="true"><?php echo esc_html(Helper::ratingText($rating)); ?></span><span class="wp-ingresso-sr-only"><?php echo esc_html(Helper::ratingLabel($rating)); ?></span></span>
+                                <?php } ?>
                                 <span class=" wp-ingresso-text-2xl  wp-ingresso-text-center">
                                     <?php echo esc_html($premierLabel); ?>
                                 </span>

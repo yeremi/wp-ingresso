@@ -16,12 +16,20 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
  * /cinema/{id} and by the Showtimes block; override it in `<theme>/wp-ingresso/parts/showtimes.php`.
  *
  * @var list<ShowTimeByMovie> $sessions
+ * @var mixed $headingLevel Level of the "Showtimes" heading (int, default 2); the days are one below.
  */
+
+$sectionLevel = isset($headingLevel) && is_int($headingLevel) ? min(4, max(2, $headingLevel)) : 2;
 
 ?>
 <div class="wp-ingresso-p-20">
     <div class="wp-ingresso-flex wp-ingresso-justify-center wp-ingresso-flex-wrap">
-        <div class="wp-ingresso-w-4/5 wp-ingresso-flex">
+        <div class="wp-ingresso-w-4/5 wp-ingresso-flex wp-ingresso-flex-col">
+            <?php printf(
+                '<h%1$d class="wp-ingresso-sr-only">%2$s</h%1$d>',
+                absint($sectionLevel),
+                esc_html__('Showtimes', 'wp-ingresso')
+            ); ?>
             <div class="wp-ingresso-grid wp-ingresso-grid-cols-3 wp-ingresso-gap-4 wp-ingresso-w-full">
                 <?php
                 if ($sessions === []) { ?>
@@ -44,12 +52,15 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
                     ?>
                     <div class="wp-ingresso-relative wp-ingresso-w-full wp-ingresso-flex wp-ingresso-flex-col">
                         <div class="wp-ingresso-p-14 wp-ingresso-bg-gray-200">
-                            <span class="wp-ingresso-text-gray-900 wp-ingresso-text-3xl wp-ingresso-font-bold">
-                                <?php echo esc_html(
-                                    Helper::getReadableDate($sessionEventPartnership->getDate())
-                                        ?: $sessionEventPartnership->getDateFormatted()
-                                ); ?>
-                            </span>
+                            <?php
+                            $dayLabel = Helper::getReadableDate($sessionEventPartnership->getDate())
+                                ?: $sessionEventPartnership->getDateFormatted();
+                            printf(
+                                '<h%1$d class="wp-ingresso-m-0 wp-ingresso-text-gray-900 wp-ingresso-text-3xl wp-ingresso-font-bold">%2$s</h%1$d>',
+                                absint($sectionLevel + 1),
+                                esc_html($dayLabel)
+                            );
+                            ?>
                             <?php foreach ($theaters as $theater) { /** @var SimplifiedTheater $theater */ ?>
                                 <span class="wp-ingresso-block wp-ingresso-mb-4 wp-ingresso-text-gray-500 wp-ingresso-text-2xl">
                                     <?php echo esc_html(wp_sprintf(
@@ -74,7 +85,20 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
                                                     href="<?php echo esc_url($session->getSiteUrl()); ?>"
                                                     rel="noopener"
                                                     target="_blank">
-                                                    <?php echo esc_html__('Buy', 'wp-ingresso'); ?>
+                                                    <?php echo esc_html__('Buy', 'wp-ingresso'); ?><span class="wp-ingresso-sr-only"> <?php
+                                                    // Unique per session: the same time can repeat on other days or types.
+                                                    $types = implode(', ', array_map(
+                                                        static fn (GenericSessionSessionType $type): string => $type->getAlias(),
+                                                        Helper::getTypesLabels($session)
+                                                    ));
+                                                    echo esc_html(sprintf(
+                                                        /* translators: Follows the visible "Buy". 1: session time, 2: day, 3: theater name. */
+                                                        __('tickets for %1$s on %2$s at %3$s', 'wp-ingresso'),
+                                                        $session->getTime(),
+                                                        $dayLabel,
+                                                        $theater->getName()
+                                                    ) . ($types === '' ? '' : ', ' . $types) . ' ' . Helper::newTabNotice());
+                                                    ?></span>
                                                 </a>
                                             </span>
                                         </div>

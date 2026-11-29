@@ -9,6 +9,7 @@ use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
 
+use function Brain\Monkey\Functions\stubTranslationFunctions;
 use function Brain\Monkey\Functions\when;
 use function Brain\Monkey\setUp;
 use function Brain\Monkey\tearDown;
@@ -187,5 +188,37 @@ class HelperTest extends TestCase
                 ->setTimezone($zone)
                 ->format($format)
         );
+    }
+
+    public function testTheRatingBadgeHasAnAccessibleLabel(): void
+    {
+        stubTranslationFunctions();
+
+        self::assertSame('Age rating: suitable for all ages', Helper::ratingLabel(0));
+        self::assertSame('Age rating: not recommended for viewers under 14', Helper::ratingLabel(14));
+    }
+
+    /**
+     * @dataProvider provideRatings
+     */
+    public function testRatingsAreParsedStrictly(string $value, ?int $expected): void
+    {
+        // An unknown value must not be announced as "suitable for all ages" (it was cast to 0).
+        self::assertSame($expected, Helper::rating($value));
+    }
+
+    /**
+     * @return iterable<string, array{string, ?int}>
+     */
+    public static function provideRatings(): iterable
+    {
+        yield 'L' => ['L', 0];
+        yield 'Livre' => [' livre ', 0];
+        yield 'number' => ['14', 14];
+        yield 'with anos' => ['16 anos', 16];
+        yield 'empty' => ['', null];
+        yield 'placeholder' => ['Verifique a classificação', null];
+        yield 'range' => ['14-16', null];
+        yield 'negative' => ['-12', null];
     }
 }

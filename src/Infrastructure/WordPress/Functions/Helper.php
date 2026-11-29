@@ -80,6 +80,48 @@ final class Helper
     }
 
     /**
+     * The API's age rating as a number: 0 for "L"/"Livre" (all ages), the minimum age for "14" or
+     * "14 anos", null for anything else (missing or unknown), so no badge is shown for it.
+     */
+    public static function rating(string $contentRating): ?int
+    {
+        $value = trim($contentRating);
+        if (preg_match('/\A(?:L|Livre)\z/i', $value) === 1) {
+            return 0;
+        }
+
+        return preg_match('/\A(\d{1,2})(?:\s*anos)?\z/i', $value, $match) === 1 ? (int) $match[1] : null;
+    }
+
+    /**
+     * What the badge shows: "L" or the minimum age.
+     */
+    public static function ratingText(int $rating): string
+    {
+        return $rating === 0 ? 'L' : (string) $rating;
+    }
+
+    /**
+     * What the age-rating badge means, for screen readers: the badge itself only shows "L" or a
+     * number, and its colour.
+     */
+    public static function ratingLabel(int $rating): string
+    {
+        return $rating === 0
+            ? __('Age rating: suitable for all ages', 'wp-ingresso')
+            /* translators: %d: minimum age, e.g. 14. */
+            : sprintf(__('Age rating: not recommended for viewers under %d', 'wp-ingresso'), $rating);
+    }
+
+    /**
+     * Visually hidden text for links that open a new tab.
+     */
+    public static function newTabNotice(): string
+    {
+        return __('(opens in a new tab)', 'wp-ingresso');
+    }
+
+    /**
      * An API date in the site's date format, or '' when it can't be read. The calendar date is
      * the one written in the value: `2026-11-29T22:00:00-03:00` stays 29 November whatever the
      * site's timezone, and a value without an offset is read in the site's timezone.
