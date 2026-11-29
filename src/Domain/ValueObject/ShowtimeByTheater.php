@@ -17,7 +17,7 @@ class ShowtimeByTheater
         private readonly string $dayOfWeek = '',
         #[ApiSchema('isToday')]
         private readonly bool $isToday = false,
-        #[ApiSchema('movies', ShowtimeByTheaterEvent::class)]
+        #[ApiSchema('movies', ShowtimeByTheaterEvent::class, isArray: true)]
         private readonly array $movies = [],
     ) {
     }

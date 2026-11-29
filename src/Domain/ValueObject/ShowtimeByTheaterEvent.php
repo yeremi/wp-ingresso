@@ -39,23 +39,23 @@ class ShowtimeByTheaterEvent
         private readonly string $nationalSiteUrl = '',
         #[ApiSchema('ancineId')]
         private readonly string $ancineId = '',
-        #[ApiSchema('images', Image::class)]
+        #[ApiSchema('images', Image::class, isArray: true)]
         private readonly array $images = [],
-        #[ApiSchema('trailers', Trailer::class)]
+        #[ApiSchema('trailers', Trailer::class, isArray: true)]
         private readonly array $trailers = [],
         #[ApiSchema('genres')]
         private readonly array $genres = [],
         #[ApiSchema('ratingDescriptors')]
         private readonly array $ratingDescriptors = [],
-        #[ApiSchema('accessibilityHubs', AccessibilityHub::class)]
+        #[ApiSchema('accessibilityHubs', AccessibilityHub::class, isArray: true)]
         private readonly array $accessibilityHubs = [],
         #[ApiSchema('tags')]
         private readonly array $tags = [],
-        #[ApiSchema('completeTags', GenericTag::class)]
+        #[ApiSchema('completeTags', GenericTag::class, isArray: true)]
         private readonly array $completeTags = [],
-        #[ApiSchema('rooms', GenericTheaterRoom::class)]
+        #[ApiSchema('rooms', GenericTheaterRoom::class, isArray: true)]
         private readonly array $rooms = [],
-        #[ApiSchema('sessionTypes', GenericTheaterSessionType::class)]
+        #[ApiSchema('sessionTypes', GenericTheaterSessionType::class, isArray: true)]
         private readonly array $sessionTypes = [],
     ) {
     }
