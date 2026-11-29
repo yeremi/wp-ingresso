@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3f99d5bfc2eb2870230927d3cdebffa1",
+    "content-hash": "ac720a09d3d5414e870171b18fb199fb",
     "packages": [
         {
             "name": "laravel/serializable-closure",
@@ -312,16 +312,16 @@
         },
         {
             "name": "yeremi/schema-mapper",
-            "version": "v2.0.0",
+            "version": "v2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yeremi/schema-mapper.git",
-                "reference": "08716f85c35492764f2fde7731fe956996b898d3"
+                "reference": "a1c237d66d308d536460bb083d0aff1e7751df96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yeremi/schema-mapper/zipball/08716f85c35492764f2fde7731fe956996b898d3",
-                "reference": "08716f85c35492764f2fde7731fe956996b898d3",
+                "url": "https://api.github.com/repos/yeremi/schema-mapper/zipball/a1c237d66d308d536460bb083d0aff1e7751df96",
+                "reference": "a1c237d66d308d536460bb083d0aff1e7751df96",
                 "shasum": ""
             },
             "require": {
@@ -357,7 +357,7 @@
             ],
             "support": {
                 "issues": "https://github.com/yeremi/schema-mapper/issues",
-                "source": "https://github.com/yeremi/schema-mapper/tree/v2.0.0"
+                "source": "https://github.com/yeremi/schema-mapper/tree/v2.1.0"
             },
             "funding": [
                 {
@@ -369,7 +369,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-28T11:59:34+00:00"
+            "time": "2026-11-28T23:34:43+00:00"
         }
     ],
     "packages-dev": [

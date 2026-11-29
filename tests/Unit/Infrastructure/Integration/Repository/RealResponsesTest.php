@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\Integration\Repository;
 
+use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\Highlight;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\EventsRepository;
@@ -11,7 +12,8 @@ use Yeremi\Ingresso\Infrastructure\Integration\Repository\TemplatesRepository;
 use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
 
 /**
- * Responses mapped by the real schema-mapper, not a mock: what partial or error bodies become.
+ * Responses mapped by the real schema-mapper (in skip mode, as config.php builds it), not a mock:
+ * what partial or error bodies become.
  *
  * @covers \Yeremi\Ingresso\Infrastructure\Integration\Repository\AbstractRepository
  */
@@ -38,14 +40,60 @@ class RealResponsesTest extends RepositoryTestCase
         self::assertSame([], $this->loggedMessages());
     }
 
-    /**
-     * Known schema-mapper limitation, not a contract: nested lists are mapped all or nothing,
-     * so one bad event empties a whole section. When schema-mapper skips bad nested items,
-     * change this test to expect the valid ones.
-     */
-    public function testKnownLimitationOneUnmappableNestedEventDropsTheWholeList(): void
+    public function testAnInvalidNestedEventIsDroppedAndTheOthersAreKept(): void
     {
-        $list = $this->events(['items' => [['id' => '1'], 'not an object']])->fetchAllAvailable();
+        $list = $this->events([
+            'count' => 3,
+            'items' => [['id' => '1'], 'not an object', ['id' => '3', 'title' => ['not', 'a', 'string']], ['id' => '4']],
+        ])->fetchAllAvailable();
+
+        self::assertInstanceOf(EventList::class, $list);
+        self::assertSame(['1', '4'], array_map(static fn (Event $event): string => $event->getId(), $list->getItems()));
+        self::assertSame(3, $list->getCount());
+        self::assertSame(
+            [[
+                'EventsRepository::fetchAllAvailable: skipped nested list items that could not be mapped.',
+                ['skipped' => 2, 'first' => "items[1]: Invalid item at index 1 for property 'items'. Expected array, got 'string'."],
+            ],],
+            $this->logger->entries()
+        );
+    }
+
+    public function testAnInvalidItemTwoLevelsDownDropsOnlyThatItem(): void
+    {
+        $list = $this->events([
+            'items' => [['id' => '1', 'images' => [['url' => 'a.jpg'], 'oops']]],
+        ])->fetchAllAvailable();
+
+        self::assertInstanceOf(EventList::class, $list);
+        self::assertCount(1, $list->getItems());
+        self::assertCount(1, $list->getItems()[0]->getImages());
+        self::assertSame(
+            ['EventsRepository::fetchAllAvailable: skipped nested list items that could not be mapped.'],
+            $this->loggedMessages()
+        );
+        self::assertStringStartsWith('items[0].images[1]: ', (string) $this->logger->entries()[0][1]['first']);
+    }
+
+    public function testNestedSkipsInATopLevelListArePrefixedWithTheItemIndex(): void
+    {
+        $highlights = $this->templates([
+            ['event' => ['id' => '1']],
+            ['event' => ['id' => '2'], 'showtimes' => ['not an object']],
+        ])->getHighlightsByCityAndPartnership();
+
+        self::assertCount(2, $highlights);
+        self::assertSame([], $highlights[1]->getShowtimes());
+        self::assertSame(
+            ['TemplatesRepository::getHighlightsByCityAndPartnership: skipped nested list items that could not be mapped.'],
+            $this->loggedMessages()
+        );
+        self::assertStringStartsWith('[1].showtimes[0]: ', (string) $this->logger->entries()[0][1]['first']);
+    }
+
+    public function testAnInvalidFieldOfTheResponseObjectStillDropsTheResponse(): void
+    {
+        $list = $this->events(['items' => [['id' => '1']], 'count' => 'many'])->fetchAllAvailable();
 
         self::assertNull($list);
         self::assertSame(
@@ -54,15 +102,36 @@ class RealResponsesTest extends RepositoryTestCase
         );
     }
 
+    public function testSkipsAreNotCarriedOverToTheNextResponse(): void
+    {
+        $repository = $this->events(['items' => [['id' => '1'], 'oops']]);
+        $repository->fetchAllAvailable();
+        $repository->fetchAllAvailable();
+
+        // One line per response; the second call doesn't repeat the first one's skips twice.
+        self::assertSame([1, 1], array_map(
+            static fn (array $entry): mixed => $entry[1]['skipped'],
+            $this->logger->entries()
+        ));
+    }
+
+    public function testTheLoggedPathIsCutTo300Bytes(): void
+    {
+        // A nested list sent as an object: its keys, from the API, end up in the path.
+        $this->events(['items' => [str_repeat('k', 1000) => 'oops']])->fetchAllAvailable();
+
+        self::assertSame(300, strlen((string) $this->logger->entries()[0][1]['first']));
+    }
+
     private function events(array $response): EventsRepository
     {
         /** @var EventsRepository */
-        return $this->createRepository(EventsRepository::class, $response, [], null, new ApiSchemaNormalizer());
+        return $this->createRepository(EventsRepository::class, $response, [], null, new ApiSchemaNormalizer(skipInvalidListItems: true));
     }
 
     private function templates(array $response): TemplatesRepository
     {
         /** @var TemplatesRepository */
-        return $this->createRepository(TemplatesRepository::class, $response, [], null, new ApiSchemaNormalizer());
+        return $this->createRepository(TemplatesRepository::class, $response, [], null, new ApiSchemaNormalizer(skipInvalidListItems: true));
     }
 }

@@ -7,9 +7,11 @@ namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\DependencyInjection;
 use ReflectionClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Infrastructure\API\CachedDataHandler;
 use Yeremi\Ingresso\Infrastructure\API\DataHandlerInterface;
 use Yeremi\Ingresso\Infrastructure\DependencyInjection\ContainerManager;
+use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
 
 /**
  * Unit tests for the ContainerManager class.
@@ -109,5 +111,16 @@ class ContainerManagerTest extends TestCase
         $dataHandler = ContainerManager::getInstance()->get(DataHandlerInterface::class);
 
         $this->assertInstanceOf(CachedDataHandler::class, $dataHandler);
+    }
+
+    public function testTheNormalizerSkipsInvalidNestedListItems(): void
+    {
+        $normalizer = ContainerManager::getInstance()->get(ApiSchemaNormalizer::class);
+
+        $this->assertInstanceOf(ApiSchemaNormalizer::class, $normalizer);
+        $list = $normalizer->normalize(['items' => [['id' => '1'], 'oops']], EventList::class);
+        $this->assertInstanceOf(EventList::class, $list);
+        $this->assertCount(1, $list->getItems());
+        $this->assertCount(1, $normalizer->getSkippedItems());
     }
 }
