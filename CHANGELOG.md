@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: API dates (premieres, showtime days) are no longer shown as today when they can't be read, and a date with an offset (`…T22:00:00-03:00`) no longer moves to the next day. Only ISO 8601 dates are read; the calendar date written in the value is shown, in the site's date format, and the API's own label is used when the date can't be read. Dates are formatted with `wp_date()`, so `date_i18n` filters no longer apply to them (ING-25).
 - Fix: film links on `/cinema` are built from the site URL. They no longer depend on the current request, so `/cinema/` no longer gives `/cinema//123` and `/cinema/?utm_source=x` no longer gives a link back to the listing (ING-23).
 - Fix: a film the Ingresso API doesn't know (a 404 from the API) now returns the theme's 404 page with status 404 instead of an empty page with status 200, also for HEAD requests. A failed request (timeout, 5xx) still shows the page's empty state. Checking the film and rendering it share one API request (ING-43).
 - Fix: the plugin's pages are no longer treated as the blog index: `is_home()` is false there, the main query no longer loads posts, and WordPress's own 404 handling leaves them alone (ING-44).

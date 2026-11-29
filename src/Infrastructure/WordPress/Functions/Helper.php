@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Infrastructure\WordPress\Functions;
 
+use DateTimeImmutable;
+use Exception;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSession;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSessionSessionType;
@@ -66,15 +68,47 @@ final class Helper
         return $mappingImageAssets[$assetName] ?? '';
     }
 
+    /**
+     * An API date in the site's date format, or '' when it can't be read. The calendar date is
+     * the one written in the value: `2026-11-29T22:00:00-03:00` stays 29 November whatever the
+     * site's timezone, and a value without an offset is read in the site's timezone.
+     */
     public static function getReadableDate(string $dateString = ''): string
     {
-        if (empty($dateString)) {
+        $date = self::parseApiDate($dateString);
+        if ($date === null) {
             return '';
         }
 
-        $timestamp = strtotime($dateString);
-        $dateFormat = (string) get_option('date_format');
-        return date_i18n($dateFormat, $timestamp);
+        $formatted = wp_date((string) get_option('date_format'), $date->getTimestamp(), $date->getTimezone());
+        return is_string($formatted) ? $formatted : '';
+    }
+
+    /**
+     * Only ISO 8601 dates (RFC 3339 allows a lowercase t/z), with an optional time and offset; no
+     * trailing newline (`\z`, not `$`). DateTimeImmutable also accepts
+     * "now" or "+1 week", and rolls invalid dates such as 2026-02-30 over to March, so warnings
+     * reject the value too.
+     */
+    private static function parseApiDate(string $value): ?DateTimeImmutable
+    {
+        $iso = '/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?\z/i';
+        if (preg_match($iso, $value) !== 1) {
+            return null;
+        }
+
+        try {
+            $date = new DateTimeImmutable($value, wp_timezone());
+        } catch (Exception) {
+            return null;
+        }
+
+        $errors = DateTimeImmutable::getLastErrors();
+        if ($errors !== false && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
+            return null;
+        }
+
+        return $date;
     }
 
     public static function getTypesLabels(GenericSession $session): array

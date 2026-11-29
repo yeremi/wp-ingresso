@@ -143,7 +143,10 @@ $posterStyle = Helper::backgroundImageStyle($posterLandscape);
                     <div class="wp-ingresso-relative wp-ingresso-w-full wp-ingresso-flex wp-ingresso-flex-col">
                         <div class="wp-ingresso-p-14 wp-ingresso-bg-gray-200">
                             <span class="wp-ingresso-text-gray-900 wp-ingresso-text-3xl wp-ingresso-font-bold">
-                                <?php echo esc_html(Helper::getReadableDate($sessionEventPartnership->getDate())); ?>
+                                <?php echo esc_html(
+                                    Helper::getReadableDate($sessionEventPartnership->getDate())
+                                        ?: $sessionEventPartnership->getDateFormatted()
+                                ); ?>
                             </span>
                             <?php foreach ($theaters as $theater) { /** @var SimplifiedTheater $theater */ ?>
                                 <span class="wp-ingresso-block wp-ingresso-mb-4 wp-ingresso-text-gray-500 wp-ingresso-text-2xl">

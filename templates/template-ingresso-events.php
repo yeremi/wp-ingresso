@@ -134,8 +134,11 @@ get_header();
                             <figcaption class="wp-ingresso-sr-only"><?php echo esc_html($soon->getTitle()); ?></figcaption>
                         </figure>
                         <?php
-                        $premierDate = $soon->getPremierDate()?->getLocalDate() ?? '';
-                        if (!empty($premierDate)) {
+                        // The API's own label when the date can't be read.
+                        $premierDate = $soon->getPremierDate();
+                        $premierLabel = Helper::getReadableDate($premierDate?->getLocalDate() ?? '')
+                            ?: ($premierDate?->getDayAndMonth() ?? '');
+                        if ($premierLabel !== '') {
                             $rateValue = (int) filter_var($soon->getContentRating(), FILTER_SANITIZE_NUMBER_INT);
                             ?>
                             <div class="wp-ingresso-p-4 wp-ingresso-bg-gray-50 wp-ingresso-text-gray-600">
@@ -143,7 +146,7 @@ get_header();
                                     <?php echo esc_html($rateValue === 0 ? 'L' : (string) $rateValue); ?>
                                 </span>
                                 <span class=" wp-ingresso-text-2xl  wp-ingresso-text-center">
-                                    <?php echo esc_html(Helper::getReadableDate($premierDate)); ?>
+                                    <?php echo esc_html($premierLabel); ?>
                                 </span>
                             </div>
                         <?php } ?>

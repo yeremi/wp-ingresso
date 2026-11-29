@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\WordPress\Functions;
 
+use DateTimeZone;
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
 
@@ -114,5 +116,76 @@ class HelperTest extends TestCase
         yield 'javascript' => ['javascript:alert(1)'];
         yield 'data' => ['data:image/svg+xml,<svg/>'];
         yield 'empty' => [''];
+    }
+
+    /**
+     * @dataProvider provideDates
+     */
+    public function testApiDatesKeepTheirCalendarDate(string $value, string $siteTimezone, string $expected): void
+    {
+        $this->siteDates($siteTimezone);
+
+        self::assertSame($expected, Helper::getReadableDate($value));
+    }
+
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function provideDates(): iterable
+    {
+        yield 'offset, site in Sao Paulo' => ['2026-11-29T22:00:00-03:00', 'America/Sao_Paulo', '2026-11-29'];
+        // Before: strtotime() gave the UTC instant, shown as the 30th.
+        yield 'offset, site in UTC' => ['2026-11-29T22:00:00-03:00', 'UTC', '2026-11-29'];
+        yield 'offset, site in Tokyo' => ['2026-11-29T22:00:00-03:00', 'Asia/Tokyo', '2026-11-29'];
+        yield 'no offset' => ['2026-12-04T00:00:00', 'America/Sao_Paulo', '2026-12-04'];
+        yield 'date only' => ['2026-12-04', 'Europe/Berlin', '2026-12-04'];
+        yield 'UTC instant' => ['2026-12-04T01:00:00Z', 'America/Sao_Paulo', '2026-12-04'];
+        yield 'fraction and compact offset' => ['2026-12-04T10:00:00.000-0300', 'UTC', '2026-12-04'];
+        yield 'lowercase t and z' => ['2026-12-04t10:00:00z', 'UTC', '2026-12-04'];
+        yield 'no seconds' => ['2026-12-04T10:00', 'UTC', '2026-12-04'];
+        // A site set to a manual offset (UTC-3): wp_timezone() is a type-1 zone.
+        yield 'manual offset site' => ['2026-12-04T23:30:00', '-03:00', '2026-12-04'];
+    }
+
+    /**
+     * @dataProvider provideUnreadableDates
+     */
+    public function testAnUnreadableDateIsEmptyNeverToday(string $value): void
+    {
+        // date_i18n(…, false) used to show the current date.
+        $this->siteDates('America/Sao_Paulo');
+
+        self::assertSame('', Helper::getReadableDate($value));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideUnreadableDates(): iterable
+    {
+        yield 'empty' => [''];
+        yield 'garbage' => ['soon'];
+        yield 'relative' => ['tomorrow'];
+        yield 'relative after a date' => ['2026-12-04 +1 week'];
+        yield 'impossible day' => ['2026-02-30'];
+        yield 'impossible hour' => ['2026-12-04T25:00:00'];
+        yield 'day first' => ['04/12/2026'];
+        yield 'trailing newline' => ["2026-12-04\n"];
+        yield 'hour 24' => ['2026-12-04T24:00:00'];
+        yield 'leap second' => ['2026-12-04T23:59:60'];
+        yield 'month 0' => ['2026-00-10'];
+    }
+
+    private function siteDates(string $timezone): void
+    {
+        when('wp_timezone')->justReturn(new DateTimeZone($timezone));
+        when('get_option')->justReturn('Y-m-d');
+        // wp_date() formats the timestamp in the given timezone (wp-includes/functions.php).
+        when('wp_date')->alias(
+            static fn (string $format, int $time, DateTimeZone $zone): string => (new DateTimeImmutable())
+                ->setTimestamp($time)
+                ->setTimezone($zone)
+                ->format($format)
+        );
     }
 }
