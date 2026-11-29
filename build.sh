@@ -9,6 +9,9 @@ wp i18n make-pot . languages/wp-ingresso.pot
 echo "Running webpack --mode production"
 NODE_ENV=production webpack --mode production
 
+echo "Running the blocks build"
+npm run build:blocks
+
 echo "Running tailwindcss"
 tailwindcss -i ./resources/scss/frontend.scss -o ./assets/css/wp-ingresso-styles.min.css --minify
 

@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ingresso/now-playing",
+	"title": "Now playing",
+	"category": "widgets",
+	"icon": "video-alt3",
+	"description": "Movies now playing in the configured city, from Ingresso.com.",
+	"textdomain": "wp-ingresso",
+	"attributes": {
+		"count": {
+			"type": "integer",
+			"default": 12
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "wp-ingresso-styles"
+}

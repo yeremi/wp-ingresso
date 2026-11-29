@@ -10,6 +10,7 @@
  * Text Domain: wp-ingresso
  * Domain Path: /languages
  * License:     GPL v2 or later
+ * Requires at least: 6.7
  * Requires PHP: 8.2
  */
 
@@ -30,6 +31,7 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Filters\TemplatesHookHandler;
 use Yeremi\Ingresso\Infrastructure\WordPress\Filters\TheatersHookHandler;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRulesLifecycle;
 use Yeremi\Ingresso\Presentation\Admin\SettingsPage;
+use Yeremi\Ingresso\Presentation\Blocks\BlocksRegistration;
 use Yeremi\Ingresso\Presentation\Frontend\ScriptsRegistration;
 use Yeremi\Ingresso\Presentation\Frontend\StylesRegistration;
 
@@ -121,6 +123,7 @@ function boot(string $autoloadFile, array $probeClasses): void
          */
         $container->get(StylesRegistration::class);
         $container->get(ScriptsRegistration::class);
+        $container->get(BlocksRegistration::class);
         /**
          * Frontend Controllers
          */

@@ -40,6 +40,7 @@ use Yeremi\Ingresso\Presentation\Admin\SettingsManagerInterface;
 use Yeremi\Ingresso\Presentation\Admin\SettingsManagerManager;
 use Yeremi\Ingresso\Presentation\Admin\SettingsPage;
 use Yeremi\Ingresso\Presentation\Admin\TemplateRendererFactory;
+use Yeremi\Ingresso\Presentation\Blocks\BlocksRegistration;
 use Yeremi\Ingresso\Presentation\Frontend\ScriptsRegistration;
 use Yeremi\Ingresso\Presentation\Frontend\StylesRegistration;
 use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
@@ -109,6 +110,11 @@ return [
      * Frontend
      */
     StylesRegistration::class => autowire(StylesRegistration::class),
+    BlocksRegistration::class => factory(static function (): BlocksRegistration {
+        $blocks = new BlocksRegistration();
+        $blocks->register();
+        return $blocks;
+    }),
     ScriptsRegistration::class => autowire(ScriptsRegistration::class),
     RewriteRule::class . 'Film' => factory(
         static fn (): RewriteRule => new RewriteRule(PluginUrls::BASE . '/([a-zA-Z0-9-]+)', 'film_id')

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Feature: *Now playing*, *Coming soon* and *Highlights* blocks show the `/cinema` lists on any post, page or template, with a "number of movies" setting and a live preview in the editor. They render in PHP from the same cached data and the same markup as `/cinema`; the sections moved to `templates/parts/`, which a theme can override in `wp-ingresso/parts/` (ING-62, ING-63).
+- Requirement: WordPress 6.7 or later (declared in the plugin header; readme.txt said 5.0).
 - Fix: the "Watch Trailer" play icon is shipped with the plugin: it moved from `resources/img/` (left out of the release zip) to `assets/img/`, and its URL no longer has a double slash. A test checks that every asset the templates use exists in a shipped folder. Theme overrides that hard-coded the old `resources/img/` URL must use `Helper::getAsset('play-icon')` (ING-40).
 - Fix: the settings are saved through the WordPress Settings API (`register_setting()` with a sanitize callback). Values are stored as typed (trimmed) instead of HTML-encoded (`a&b` was stored as `a&#38;b`, and the `#` cut the API URL), an empty or invalid ID shows a field error and keeps the stored value instead of saving with "Settings saved", the form has one nonce, and the Theater Code is optional (it is used for the highlights) and may be a comma-separated list. "Clear cache" posts to `admin-post.php` and its notice is shown once. The option name is defined once (`SettingsManagerManager::OPTION`) (ING-27).
 - Fix: template overrides are also found in the parent theme (`wp-ingresso/<template>` is looked up with `locate_template()`, child theme first, like core's own templates), and the README names the real template folder and files (ING-38).

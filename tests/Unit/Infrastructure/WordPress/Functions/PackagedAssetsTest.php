@@ -99,10 +99,10 @@ class PackagedAssetsTest extends TestCase
      */
     public static function provideTemplates(): iterable
     {
-        $files = glob(self::ROOT . '/templates/*.php') ?: [];
+        $files = glob(self::ROOT . '/templates/{,parts/}*.php', GLOB_BRACE) ?: [];
         self::assertNotEmpty($files);
         foreach ($files as $file) {
-            yield basename($file) => [$file];
+            yield basename(dirname($file)) . '/' . basename($file) => [$file];
         }
     }
 }

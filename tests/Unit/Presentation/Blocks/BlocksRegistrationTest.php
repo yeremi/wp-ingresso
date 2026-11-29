@@ -1,0 +1,172 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Yeremi\Ingresso\Tests\Unit\Presentation\Blocks;
+
+use Mockery;
+use PHPUnit\Framework\TestCase;
+use Yeremi\Ingresso\Domain\ValueObject\Event;
+use Yeremi\Ingresso\Domain\ValueObject\EventList;
+use Yeremi\Ingresso\Domain\ValueObject\Highlight;
+use Yeremi\Ingresso\Infrastructure\WordPress\Functions\FilterResult;
+use Yeremi\Ingresso\Infrastructure\WordPress\Functions\TemplatesFunctions;
+use Yeremi\Ingresso\Presentation\Blocks\BlocksRegistration;
+use Yeremi\Ingresso\Presentation\Frontend\Sections;
+
+use function Brain\Monkey\Filters\expectApplied;
+use function Brain\Monkey\Functions\stubEscapeFunctions;
+use function Brain\Monkey\Functions\stubTranslationFunctions;
+use function Brain\Monkey\Functions\when;
+use function Brain\Monkey\setUp;
+use function Brain\Monkey\tearDown;
+
+/**
+ * @covers \Yeremi\Ingresso\Presentation\Blocks\BlocksRegistration
+ * @covers \Yeremi\Ingresso\Presentation\Frontend\Sections
+ * @covers \Yeremi\Ingresso\Presentation\Frontend\TemplateParts
+ */
+class BlocksRegistrationTest extends TestCase
+{
+    private const ROOT = __DIR__ . '/../../../..';
+
+    /** @var list<string> Handles passed to wp_enqueue_style(). */
+    private array $enqueued = [];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        setUp();
+        stubEscapeFunctions();
+        stubTranslationFunctions();
+        when('add_action')->justReturn(true);
+        when('register_deactivation_hook')->justReturn(null);
+        when('plugin_dir_path')->justReturn(realpath(self::ROOT) . '/');
+        when('locate_template')->justReturn('');
+        when('home_url')->alias(static fn (string $path = ''): string => 'https://site.example/' . $path);
+        when('user_trailingslashit')->returnArg();
+        when('get_block_wrapper_attributes')->alias(
+            static fn (array $extra = []): string => sprintf('class="wp-block %s"', $extra['class'] ?? '')
+        );
+        // Only the listing filters are hooked; posters are ''.
+        when('has_filter')->alias(static fn (string $filter): bool => str_starts_with($filter, 'ingresso_templates_'));
+        defined('ABSPATH') || define('ABSPATH', '/');
+        // For getPluginDirPath().
+        require_once self::ROOT . '/wp-ingresso.php';
+        when('rest_is_integer')->alias(static fn (mixed $value): bool => is_int($value)
+            || (is_string($value) && preg_match('/\A-?\d+\z/', $value) === 1)
+            || (is_float($value) && floor($value) === $value));
+        $this->enqueued = [];
+        when('wp_enqueue_style')->alias(function (string $handle): void {
+            $this->enqueued[] = $handle;
+        });
+        FilterResult::reset();
+        Sections::reset();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
+        FilterResult::reset();
+        Sections::reset();
+        tearDown();
+        parent::tearDown();
+    }
+
+    public function testRegistersEachBuiltBlockWithAPhpRenderCallback(): void
+    {
+        $registered = [];
+        when('register_block_type')->alias(static function (string $path, array $args) use (&$registered): bool {
+            $registered[basename($path)] = is_callable($args['render_callback'] ?? null);
+            return true;
+        });
+
+        (new BlocksRegistration())->registerBlocks();
+
+        self::assertSame(['now-playing' => true, 'coming-soon' => true, 'highlights' => true], $registered);
+    }
+
+    public function testTheCountAttributeLimitsTheMovies(): void
+    {
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP, [
+            new Event(id: '1', title: 'Film A', isPlaying: true),
+            new Event(id: '2', title: 'Film B'),
+            new Event(id: '3', title: 'Film C'),
+        ]);
+
+        $html = (new BlocksRegistration())->render('now-playing', ['count' => 2]);
+
+        self::assertStringStartsWith('<div class="wp-block wp-ingresso">', $html);
+        self::assertStringContainsString('alt="Film A"', $html);
+        self::assertStringContainsString('alt="Film B"', $html);
+        self::assertStringNotContainsString('Film C', $html);
+        self::assertStringContainsString('https://site.example/cinema/1', $html);
+    }
+
+    public function testABlockWithoutMoviesShowsTheEmptyState(): void
+    {
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_SOON, []);
+
+        $html = (new BlocksRegistration())->render('coming-soon', ['count' => 12]);
+
+        self::assertStringContainsString('role="status"', $html);
+    }
+
+    public function testHighlightsWithoutAnEventAreDropped(): void
+    {
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_HIGHLIGHTS_CITY_PARTNERSHIP)
+            ->andReturn([new Highlight(), new Highlight(new Event(id: '1', title: 'Film A'))]);
+
+        $html = (new BlocksRegistration())->render('highlights', []);
+
+        self::assertSame(1, substr_count($html, 'alt="Film A"'));
+    }
+
+    public function testRenderingEnqueuesTheStylesheet(): void
+    {
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_SOON, []);
+
+        (new BlocksRegistration())->render('coming-soon', []);
+
+        self::assertSame(['wp-ingresso-styles'], $this->enqueued);
+    }
+
+    public function testACountSavedAsAStringIsStillAppliedAsANumber(): void
+    {
+        // The code editor or an import can save {"count":"2"}; attributes are only validated on render.
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP, [
+            new Event(id: '1', title: 'Film A'),
+            new Event(id: '2', title: 'Film B'),
+            new Event(id: '3', title: 'Film C'),
+        ]);
+
+        self::assertSame(2, substr_count((new BlocksRegistration())->render('now-playing', ['count' => '2']), 'alt="Film '));
+    }
+
+    public function testTwoBlocksOfTheSameKindShareOneFetch(): void
+    {
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_SOON)->once()->andReturn(new EventList([new Event(id: '1')]));
+        $blocks = new BlocksRegistration();
+
+        $blocks->render('coming-soon', []);
+        $blocks->render('coming-soon', ['count' => 1]);
+    }
+
+    public function testAnInvalidCountFallsBackToTheDefault(): void
+    {
+        $events = array_map(static fn (int $i): Event => new Event(id: (string) $i, title: 'Film ' . $i), range(1, 40));
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_SOON, $events);
+
+        $html = (new BlocksRegistration())->render('coming-soon', ['count' => 'lots']);
+
+        self::assertSame(36, substr_count($html, 'alt="Film '));
+    }
+
+    /**
+     * @param list<Event> $events
+     */
+    private function listing(string $filter, array $events): void
+    {
+        expectApplied($filter)->andReturn(new EventList($events));
+    }
+}

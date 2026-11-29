@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ingresso/coming-soon",
+	"title": "Coming soon",
+	"category": "widgets",
+	"icon": "video-alt3",
+	"description": "Movies coming soon to theaters, from Ingresso.com.",
+	"textdomain": "wp-ingresso",
+	"attributes": {
+		"count": {
+			"type": "integer",
+			"default": 36
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "wp-ingresso-styles"
+}
