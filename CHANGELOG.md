@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Feature: *Film details* and *Showtimes* blocks show a film's details and trailers, or its showtimes, on any page: set a film ID, or leave it empty to show the film of the current `/cinema/{id}` page (for block templates). The film page's sections moved to `templates/parts/` (`film-details`, `showtimes`, `film-unavailable`). `EventFunctions::getOne()` and `SessionFunctions::getSessionEventPartnership()` take an optional film id (ING-64).
 - Feature: *Now playing*, *Coming soon* and *Highlights* blocks show the `/cinema` lists on any post, page or template, with a "number of movies" setting and a live preview in the editor. They render in PHP from the same cached data and the same markup as `/cinema`; the sections moved to `templates/parts/`, which a theme can override in `wp-ingresso/parts/` (ING-62, ING-63).
 - Requirement: WordPress 6.7 or later (declared in the plugin header; readme.txt said 5.0).
 - Fix: the "Watch Trailer" play icon is shipped with the plugin: it moved from `resources/img/` (left out of the release zip) to `assets/img/`, and its URL no longer has a double slash. A test checks that every asset the templates use exists in a shipped folder. Theme overrides that hard-coded the old `resources/img/` URL must use `Helper::getAsset('play-icon')` (ING-40).

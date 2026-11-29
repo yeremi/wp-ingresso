@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Tests\Unit\Presentation\Blocks;
 
+use WP;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
@@ -49,7 +50,8 @@ class BlocksRegistrationTest extends TestCase
             static fn (array $extra = []): string => sprintf('class="wp-block %s"', $extra['class'] ?? '')
         );
         // Only the listing filters are hooked; posters are ''.
-        when('has_filter')->alias(static fn (string $filter): bool => str_starts_with($filter, 'ingresso_templates_'));
+        when('has_filter')->alias(static fn (string $filter): bool => str_starts_with($filter, 'ingresso_templates_')
+            || in_array($filter, ['ingresso_event_get_one', 'ingresso_session_get_by_event_partnership'], true));
         defined('ABSPATH') || define('ABSPATH', '/');
         // For getPluginDirPath().
         require_once self::ROOT . '/wp-ingresso.php';
@@ -62,11 +64,14 @@ class BlocksRegistrationTest extends TestCase
         });
         FilterResult::reset();
         Sections::reset();
+        require_once self::ROOT . '/tests/Stubs/WP.php';
+        $GLOBALS['wp'] = new WP();
     }
 
     protected function tearDown(): void
     {
         $this->addToAssertionCount(Mockery::getContainer()->mockery_getExpectationCount());
+        unset($GLOBALS['wp']);
         FilterResult::reset();
         Sections::reset();
         tearDown();
@@ -83,7 +88,10 @@ class BlocksRegistrationTest extends TestCase
 
         (new BlocksRegistration())->registerBlocks();
 
-        self::assertSame(['now-playing' => true, 'coming-soon' => true, 'highlights' => true], $registered);
+        self::assertSame(
+            ['now-playing' => true, 'coming-soon' => true, 'highlights' => true, 'film-details' => true, 'showtimes' => true],
+            $registered
+        );
     }
 
     public function testTheCountAttributeLimitsTheMovies(): void
@@ -160,6 +168,77 @@ class BlocksRegistrationTest extends TestCase
         $html = (new BlocksRegistration())->render('coming-soon', ['count' => 'lots']);
 
         self::assertSame(36, substr_count($html, 'alt="Film '));
+    }
+
+    public function testAFilmBlockShowsTheFilmOfItsAttribute(): void
+    {
+        expectApplied('ingresso_event_get_one')->once()->with('24521')->andReturn(new Event(id: '24521', title: 'Film A'));
+        when('get_query_var')->justReturn('');
+
+        $html = (new BlocksRegistration())->render('film-details', ['filmId' => ' 24521 ']);
+
+        self::assertStringContainsString('Film A', $html);
+        self::assertStringNotContainsString('role="status"', $html);
+    }
+
+    public function testWithoutAFilmIdTheBlockShowsTheFilmOfTheCurrentPage(): void
+    {
+        // Block templates for /cinema/{id} (ING-21) leave the id empty.
+        $GLOBALS['wp']->matched_rule = '^cinema/([a-zA-Z0-9-]+)/?$';
+        when('get_query_var')->justReturn('777');
+        expectApplied('ingresso_event_get_one')->once()->with('777')->andReturn(new Event(id: '777'));
+        expectApplied('ingresso_session_get_by_event_partnership')->once()->with('777')->andReturn([]);
+
+        $html = (new BlocksRegistration())->render('showtimes', ['filmId' => '']);
+
+        self::assertStringContainsString('No showtimes are available right now.', $html);
+    }
+
+    public function testWithoutAFilmIdTheQueryVarIsIgnoredOutsideTheFilmRoute(): void
+    {
+        // `/any-page/?film_id=24521`: $_GET sets the public query var on any URL.
+        $GLOBALS['wp']->matched_rule = '(.?.+?)(?:/([0-9]+))?/?$';
+        when('get_query_var')->justReturn('24521');
+        expectApplied('ingresso_event_get_one')->never();
+
+        self::assertStringContainsString(
+            'This movie is not available right now.',
+            (new BlocksRegistration())->render('film-details', [])
+        );
+    }
+
+    public function testShowtimesOfAnExplicitFilm(): void
+    {
+        expectApplied('ingresso_event_get_one')->once()->with('42')->andReturn(new Event(id: '42'));
+        expectApplied('ingresso_session_get_by_event_partnership')->once()->with('42')->andReturn([]);
+
+        (new BlocksRegistration())->render('showtimes', ['filmId' => '42']);
+    }
+
+    /**
+     * @dataProvider provideUnavailableFilms
+     */
+    public function testAFilmThatCantBeShownGetsTheUnavailableNotice(string $filmId, string $queryVar): void
+    {
+        when('get_query_var')->justReturn($queryVar);
+        when('apply_filters')->justReturn(new Event());
+
+        foreach (['film-details', 'showtimes'] as $block) {
+            self::assertStringContainsString(
+                'This movie is not available right now.',
+                (new BlocksRegistration())->render($block, ['filmId' => $filmId])
+            );
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideUnavailableFilms(): iterable
+    {
+        yield 'unknown film' => ['999', ''];
+        yield 'invalid id' => ['../x', ''];
+        yield 'no id outside /cinema' => ['', ''];
     }
 
     /**

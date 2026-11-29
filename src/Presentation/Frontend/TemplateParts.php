@@ -13,7 +13,15 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Templates\TemplatePathResolver;
  */
 final class TemplateParts
 {
-    public const NAMES = ['highlights', 'now-playing', 'coming-soon', 'empty'];
+    public const NAMES = [
+        'highlights',
+        'now-playing',
+        'coming-soon',
+        'empty',
+        'film-details',
+        'showtimes',
+        'film-unavailable',
+    ];
 
     /**
      * Prints a part; it escapes its own output.

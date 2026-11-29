@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Infrastructure\WordPress\Routing;
 
+use WP;
 use WP_Rewrite;
 
 /**
@@ -14,6 +15,20 @@ final class PluginUrls
 {
     /** Path of the listing; the rewrite rules are built from it (see config.php). */
     public const BASE = 'cinema';
+
+    /** The film route: `/cinema/{id}`, which sets the `film_id` query var. */
+    public const FILM_PATTERN = self::BASE . '/([a-zA-Z0-9-]+)';
+
+    /**
+     * Whether this request is the film route. `film_id` is a public query var, so `$_GET` sets it
+     * on any URL: only trust it on the route.
+     */
+    public static function isFilmRequest(): bool
+    {
+        return isset($GLOBALS['wp'])
+            && $GLOBALS['wp'] instanceof WP
+            && $GLOBALS['wp']->matched_rule === (new RewriteRule(self::FILM_PATTERN, 'film_id'))->getRegex();
+    }
 
     public static function listing(): string
     {

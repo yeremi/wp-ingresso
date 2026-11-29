@@ -13,21 +13,23 @@ class SessionFunctions
     use FilterName;
 
     /**
+     * @param string|null $eventId A film id, or null for the film of the current /cinema/{id} page.
      * @return list<ShowTimeByMovie>
      */
-    public static function getSessionEventPartnership(): array
+    public static function getSessionEventPartnership(?string $eventId = null): array
     {
         if (!has_filter(self::FILTER_SESSION_BY_EVENT_PARTNERSHIP)) {
             return [];
         }
 
-        $eventId = get_query_var('film_id');
-        if (!RouteParameter::isValidId($eventId)) {
+        /** @var mixed $filmId Query vars can be anything ($_GET overrides them). */
+        $filmId = $eventId ?? get_query_var('film_id');
+        if (!RouteParameter::isValidId($filmId)) {
             return [];
         }
 
         return FilterResult::listOf(
-            apply_filters(self::FILTER_SESSION_BY_EVENT_PARTNERSHIP, $eventId),
+            apply_filters(self::FILTER_SESSION_BY_EVENT_PARTNERSHIP, $filmId),
             ShowTimeByMovie::class,
             self::FILTER_SESSION_BY_EVENT_PARTNERSHIP
         );

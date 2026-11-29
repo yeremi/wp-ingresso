@@ -60,4 +60,12 @@ class SessionFunctionsTest extends TestCase
             'array' => [['1']],
         ];
     }
+
+    public function testAnExplicitIdIsUsedInsteadOfTheQueryVar(): void
+    {
+        expect('get_query_var')->never();
+        expectApplied(SessionFunctions::FILTER_SESSION_BY_EVENT_PARTNERSHIP)->once()->with('42')->andReturn([]);
+
+        self::assertSame([], SessionFunctions::getSessionEventPartnership('42'));
+    }
 }
