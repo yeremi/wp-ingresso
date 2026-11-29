@@ -1,6 +1,6 @@
 # wp-ingresso
 
-Custom WordPress plugin (PHP ^8.2, PHP-DI) built on my libraries `yeremi/route-mapper` and `yeremi/schema-mapper`. PHP in `src/`, templates in `templates/`, assets in `resources/` (Tailwind/SCSS + webpack, video.js).
+Custom WordPress plugin (PHP ^8.2, PHP-DI) built on my libraries `yeremi/route-mapper` and `yeremi/schema-mapper`. PHP in `src/`, templates in `templates/`, build inputs in `resources/` (Tailwind/SCSS + webpack, video.js; not shipped), built and runtime files in `assets/`.
 
 ## Commands
 - `composer test` — PHPUnit (Brain Monkey)
@@ -16,4 +16,5 @@ If a bug comes from route-mapper or schema-mapper, fix it in that library instea
 ## Invariants
 - Value objects: a list of objects is declared `#[ApiSchema('key', Item::class, isArray: true)]` on an `array` property; `ValueObjectSchemaTest` enforces the declarations.
 - Templates: never put a value in a `style` attribute with `esc_attr()` alone (it doesn't escape `)` or `;`); build CSS with a helper such as `Helper::backgroundImageStyle()`.
+- Packaging: a file served at runtime must be inside a package.json `files` entry (what `wp-scripts plugin-zip` ships); template assets go through `Helper::ASSETS` (`PackagedAssetsTest`).
 - Repositories: `fetchList` for endpoints that return a JSON array, `fetchObject` for a JSON object. Check the shape in Swagger (or a real response) before choosing; test bodies only prove the mapping.
