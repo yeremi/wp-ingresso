@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Infrastructure\WordPress\Functions;
 
+use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\Highlight;
 use Yeremi\Ingresso\Infrastructure\WordPress\FilterName;
@@ -13,46 +14,46 @@ class TemplatesFunctions
     use FilterName;
 
     /**
-     * @return array|EventList
+     * @return list<Event>
      */
-    public static function getSoon(): array|EventList
+    public static function getSoon(): array
     {
-        if (has_filter(self::FILTER_TEMPLATE_SOON)) {
-            /** @var EventList $response */
-            $response = apply_filters(self::FILTER_TEMPLATE_SOON, false);
-            return $response->getItems();
-        }
-
-        return [];
+        return self::events(self::FILTER_TEMPLATE_SOON);
     }
 
     /**
-     * @return array|EventList
+     * @return list<Event>
      */
-    public static function getNowPlayingByCityAndPartnership(): array|EventList
+    public static function getNowPlayingByCityAndPartnership(): array
     {
-
-        if (has_filter(self::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP)) {
-            /** @var EventList $response */
-            $response = apply_filters(self::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP, false);
-            return $response->getItems();
-        }
-
-        return [];
+        return self::events(self::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP);
     }
 
     /**
-     * @return array|Highlight
+     * @return list<Highlight>
      */
-    public static function getHighlightsByCityAndPartnership(): array|Highlight
+    public static function getHighlightsByCityAndPartnership(): array
     {
-
-        if (has_filter(self::FILTER_TEMPLATE_HIGHLIGHTS_CITY_PARTNERSHIP)) {
-            /** @var Highlight $response */
-            $response = apply_filters(self::FILTER_TEMPLATE_HIGHLIGHTS_CITY_PARTNERSHIP, false);
-            return $response;
+        $filter = self::FILTER_TEMPLATE_HIGHLIGHTS_CITY_PARTNERSHIP;
+        if (!has_filter($filter)) {
+            return [];
         }
 
-        return [];
+        return FilterResult::listOf(apply_filters($filter, false), Highlight::class, $filter);
+    }
+
+    /**
+     * The items of the EventList a filter returns.
+     *
+     * @return list<Event>
+     */
+    private static function events(string $filter): array
+    {
+        if (!has_filter($filter)) {
+            return [];
+        }
+
+        $list = FilterResult::instance(apply_filters($filter, false), EventList::class, $filter);
+        return $list === null ? [] : FilterResult::listOf($list->getItems(), Event::class, $filter);
     }
 }
