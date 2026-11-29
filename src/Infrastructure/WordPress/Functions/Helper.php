@@ -16,6 +16,16 @@ use function Yeremi\Ingresso\getPluginDirUrl;
 
 final class Helper
 {
+    /**
+     * Runtime assets the templates use, relative to the plugin folder. They must live in a
+     * folder the package ships (package.json "files"); PackagedAssetsTest checks it.
+     *
+     * @var array<string, non-empty-string>
+     */
+    public const ASSETS = [
+        'play-icon' => 'assets/img/play-icon.svg',
+    ];
+
     public static function getPosterPortrait(): ImageType
     {
         return PosterTypeHelper::portrait();
@@ -59,13 +69,14 @@ final class Helper
         return sprintf('background-image: url("%s")', $url);
     }
 
+    /**
+     * The URL of a runtime asset by name, or '' for an unknown name.
+     */
     public static function getAsset(string $assetName): string
     {
-        $mappingImageAssets = [
-            'play-icon' => getPluginDirUrl() . '/resources/img/play-icon.svg',
-        ];
-
-        return $mappingImageAssets[$assetName] ?? '';
+        $path = self::ASSETS[$assetName] ?? null;
+        // plugin_dir_url() already ends with a slash.
+        return $path === null ? '' : getPluginDirUrl() . $path;
     }
 
     /**
