@@ -3,48 +3,23 @@
 declare(strict_types=1);
 
 use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
+use Yeremi\Ingresso\Presentation\Admin\SettingsPage;
 
 /**
  * phpcs:disable VariableAnalysis.CodeAnalysis.VariableAnalysis.UndefinedVariable
  *
+ * Save errors and "Settings saved." are printed by WordPress above the page (options-head.php).
+ *
  * @var SettingsEntity $settings
- * @var string[] $onErrors
- * @var bool $onSuccess
- * @var bool $onCacheCleared
+ * @var string $optionName
  */
 
-if ($onErrors) {
-    foreach ($onErrors as $onError) {
-        $errorMessage = $onError ?: '';
-        echo wp_kses_post('<div class="error"><p>' . esc_html($errorMessage) . '</p></div>');
-    }
-}
-
-if ($onSuccess) { ?>
-    <div class="updated">
-        <p>
-            <?php echo esc_html_x(
-                'Settings saved successfully!',
-                'Success message',
-                'wp-ingresso'
-            ); ?>
-        </p>
-    </div>
-<?php } ?>
-
-<?php if ($onCacheCleared) { ?>
-    <div class="updated">
-        <p><?php echo esc_html__('The cache was cleared.', 'wp-ingresso'); ?></p>
-    </div>
-<?php } ?>
-
+?>
 <div class="wrap">
     <h1><?php echo esc_html(_x('Ingresso Settings', 'Page title', 'wp-ingresso')); ?></h1>
 
-    <form method="post"
-            action="<?php echo esc_url(admin_url('options-general.php?page=wp_ingresso_settings')); ?>">
-        <?php settings_fields('wp_ingresso_settings_group'); ?>
-        <?php wp_nonce_field('wp_ingresso_nonce'); ?>
+    <form method="post" action="<?php echo esc_url(admin_url('options.php')); ?>">
+        <?php settings_fields(SettingsPage::GROUP); ?>
         <table class="form-table" role="presentation">
             <tbody>
             <tr>
@@ -54,9 +29,9 @@ if ($onSuccess) { ?>
                     </label>
                 </th>
                 <td>
-                    <input name="wp-ingresso[cityId]" type="text" id="cityId"
+                    <input name="<?php echo esc_attr($optionName); ?>[cityId]" type="text" id="cityId"
                             value="<?php echo esc_attr($settings->getCityId()); ?>"
-                            class="regular-text code" required/>
+                            class="regular-text code"/>
                 </td>
             </tr>
             <tr>
@@ -65,9 +40,13 @@ if ($onSuccess) { ?>
                         <?php echo esc_html(__('Theater Code', 'wp-ingresso')); ?>
                     </label>
                 </th>
-                <td><input name="wp-ingresso[theaterId]" type="text" id="theaterId"
+                <td>
+                    <input name="<?php echo esc_attr($optionName); ?>[theaterId]" type="text" id="theaterId"
                             value="<?php echo esc_attr($settings->getTheaterId()); ?>"
-                            class="regular-text code" required/>
+                            class="regular-text code"/>
+                    <p class="description">
+                        <?php echo esc_html__('Optional. Used for the highlights on /cinema; several codes can be separated by commas.', 'wp-ingresso'); ?>
+                    </p>
                 </td>
             </tr>
             <tr>
@@ -77,9 +56,9 @@ if ($onSuccess) { ?>
                     </label>
                 </th>
                 <td>
-                    <input name="wp-ingresso[partnership]" type="text" id="partnership"
+                    <input name="<?php echo esc_attr($optionName); ?>[partnership]" type="text" id="partnership"
                             value="<?php echo esc_attr($settings->getPartnership()); ?>"
-                            class="regular-text code" required/>
+                            class="regular-text code"/>
                 </td>
             </tr>
             </tbody>
@@ -94,10 +73,9 @@ if ($onSuccess) { ?>
             'wp-ingresso'
         ); ?>
     </p>
-    <form method="post"
-            action="<?php echo esc_url(admin_url('options-general.php?page=wp_ingresso_settings')); ?>">
-        <?php wp_nonce_field('wp_ingresso_clear_cache', \Yeremi\Ingresso\Presentation\Admin\SettingsPage::CLEAR_CACHE_NONCE); ?>
-        <input type="hidden" name="wp-ingresso-action" value="clear-cache"/>
+    <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+        <input type="hidden" name="action" value="<?php echo esc_attr(SettingsPage::CLEAR_CACHE_ACTION); ?>"/>
+        <?php wp_nonce_field(SettingsPage::CLEAR_CACHE_ACTION, SettingsPage::CLEAR_CACHE_NONCE); ?>
         <?php submit_button(__('Clear cache', 'wp-ingresso'), 'secondary', 'wp-ingresso-clear-cache'); ?>
     </form>
 </div>

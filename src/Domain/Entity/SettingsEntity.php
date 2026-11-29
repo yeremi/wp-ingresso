@@ -15,9 +15,10 @@ class SettingsEntity
     private string $partnership = '';
 
     /**
-     * Name reported when the stored option isn't an array at all.
+     * Reported by {@see self::getInvalidOptions()} when the stored option isn't an array at all.
+     * A neutral marker: the storage (and its option name) is the infrastructure's business.
      */
-    public const WHOLE_OPTION = 'wp_ingresso_settings';
+    public const WHOLE_OPTION = '*';
 
     /**
      * Keys whose stored value was ignored because it wasn't a string or an integer.
