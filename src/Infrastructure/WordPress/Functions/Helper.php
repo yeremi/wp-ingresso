@@ -40,6 +40,23 @@ final class Helper
         return $className;
     }
 
+    /**
+     * A `background-image` declaration for a style attribute, or '' when `esc_url_raw()` rejects
+     * the URL (e.g. `javascript:`). The URL is quoted: `esc_url_raw()` removes `"`, `\`, whitespace
+     * and control characters, the only characters that can end a quoted CSS string, so a URL with
+     * `)` or `;` can't add declarations. Relative and protocol-relative URLs pass, as in `esc_url()`.
+     * The result still needs `esc_attr()` in the template.
+     */
+    public static function backgroundImageStyle(string $url): string
+    {
+        $url = esc_url_raw($url, ['http', 'https']);
+        if ($url === '') {
+            return '';
+        }
+
+        return sprintf('background-image: url("%s")', $url);
+    }
+
     public static function getAsset(string $assetName): string
     {
         $mappingImageAssets = [

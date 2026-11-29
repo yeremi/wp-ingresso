@@ -22,11 +22,13 @@ $rateValue = (int) filter_var($event->getContentRating(), FILTER_SANITIZE_NUMBER
 $ratingBorderColor = sprintf("wp-ingresso-border-%s", Helper::ratingColor($rateValue));
 $ratingBgColor = sprintf("wp-ingresso-bg-%s", Helper::ratingColor($rateValue));
 $trailers = $event->getTrailers();
+// Quoted and percent-encoded: esc_attr() alone lets a URL with ')' or ';' add declarations.
+$posterStyle = Helper::backgroundImageStyle($posterLandscape);
 ?>
 <div class="wp-ingresso">
 <?php if ($event->getId()) { ?>
 <div class="wp-ingresso-bg-cover wp-ingresso-bg-center"
-    style="background-image: url(<?php echo esc_attr($posterLandscape); ?>)">
+    style="<?php echo esc_attr($posterStyle); ?>">
     <div class="wp-ingresso-bg-black/75 wp-ingresso-h-full wp-ingresso-p-20">
         <div class="wp-ingresso-flex wp-ingresso-justify-center wp-ingresso-flex-wrap">
             <div class="wp-ingresso-w-4/5 wp-ingresso-flex">
