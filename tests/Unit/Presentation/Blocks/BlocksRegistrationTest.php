@@ -104,8 +104,8 @@ class BlocksRegistrationTest extends TestCase
         $html = (new BlocksRegistration())->render('now-playing', ['count' => 2]);
 
         self::assertStringStartsWith('<div class="wp-block wp-ingresso">', $html);
-        self::assertStringContainsString('alt="Film A"', $html);
-        self::assertStringContainsString('alt="Film B"', $html);
+        self::assertStringContainsString('font-bold">Film A</span>', $html);
+        self::assertStringContainsString('font-bold">Film B</span>', $html);
         self::assertStringNotContainsString('Film C', $html);
         self::assertStringContainsString('https://site.example/cinema/1', $html);
     }
@@ -126,7 +126,7 @@ class BlocksRegistrationTest extends TestCase
 
         $html = (new BlocksRegistration())->render('highlights', []);
 
-        self::assertSame(1, substr_count($html, 'alt="Film A"'));
+        self::assertSame(1, substr_count($html, 'font-bold">Film A</span>'));
     }
 
     /**
@@ -178,7 +178,7 @@ class BlocksRegistrationTest extends TestCase
         $events = array_map(static fn (int $i): Event => new Event(id: (string) $i, title: 'Film ' . $i), range(1, 60));
         $this->listing(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP, $events);
 
-        self::assertSame(60, substr_count((new BlocksRegistration())->render('now-playing', ['count' => 0]), 'alt="Film '));
+        self::assertSame(60, substr_count((new BlocksRegistration())->render('now-playing', ['count' => 0]), 'font-bold">Film '));
     }
 
     public function testRenderingEnqueuesTheStylesheet(): void
@@ -246,7 +246,7 @@ class BlocksRegistrationTest extends TestCase
             new Event(id: '3', title: 'Film C'),
         ]);
 
-        self::assertSame(2, substr_count((new BlocksRegistration())->render('now-playing', ['count' => '2']), 'alt="Film '));
+        self::assertSame(2, substr_count((new BlocksRegistration())->render('now-playing', ['count' => '2']), 'font-bold">Film '));
     }
 
     public function testTwoBlocksOfTheSameKindShareOneFetch(): void
@@ -265,7 +265,7 @@ class BlocksRegistrationTest extends TestCase
 
         $html = (new BlocksRegistration())->render('coming-soon', ['count' => 'lots']);
 
-        self::assertSame(36, substr_count($html, 'alt="Film '));
+        self::assertSame(36, substr_count($html, 'font-bold">Film '));
     }
 
     public function testAFilmBlockShowsTheFilmOfItsAttribute(): void

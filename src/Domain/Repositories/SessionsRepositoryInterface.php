@@ -13,7 +13,8 @@ interface SessionsRepositoryInterface
 {
     public function fetchOne(string $id): ?GenericSession;
 
-    public function fetchByCityAndTheater(): ?ShowtimeByTheater;
+    /** @return list<ShowtimeByTheater> One item per day. */
+    public function fetchByCityAndTheater(): array;
 
     /** @return null|ShowTimeByMovie[] */
     public function fetchByCityAndEvent(string $eventId): ?array;
@@ -21,7 +22,8 @@ interface SessionsRepositoryInterface
     /** @return null|ShowTimeByMovie[] */
     public function fetchByEventAndPartnership(string $eventId): ?array;
 
-    public function fetchDatedByEvent(string $eventId): ?ShowtimeDates;
+    /** @return list<ShowtimeDates> One item per day. */
+    public function fetchDatedByEvent(string $eventId): array;
 
     public function fetchSessionExists(string $urlKey): bool;
 }

@@ -1,0 +1,442 @@
+{
+  "items": [
+    {
+      "id": "413",
+      "boxOfficeId": "9005",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/avatar/avatarcorporation_10.svg",
+          "type": "Logo"
+        },
+        {
+          "url": "https://www.ingresso.com/images/placeholder-movie-banner.jpg",
+          "type": "Banner"
+        }
+      ],
+      "theaterBackgroundColor": "",
+      "urlKey": "cine-araujo-campo-limpo",
+      "name": "Cine Araújo Campo Limpo",
+      "siteURL": "https://www.ingresso.com/cinema/cine-araujo-campo-limpo?city=sao-paulo&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/cinema/cine-araujo-campo-limpo?city=sao-paulo&partnership=home",
+      "cnpj": "03608600002250",
+      "districtAuthorization": "",
+      "address": "Estrada de campo limpo",
+      "addressComplement": "",
+      "number": "459",
+      "cityId": "1",
+      "cityName": "São Paulo",
+      "state": "São Paulo",
+      "uf": "SP",
+      "neighborhood": "Santo Amaro",
+      "properties": {
+        "hasBomboniere": true,
+        "hasContactlessWithdrawal": true,
+        "hasSession": true,
+        "hasSeatDistancePolicy": false,
+        "hasSeatDistancePolicyArena": false
+      },
+      "functionalities": {
+        "operationPolicyEnabled": true
+      },
+      "telephones": [],
+      "geolocation": {
+        "lat": -23.64966,
+        "lng": -46.75746
+      },
+      "deliveryType": [
+        "Bilheteria/ATM",
+        "Aplicativo/Scannerless"
+      ],
+      "corporation": "Cine Araújo",
+      "corporationId": "10",
+      "corporationPriority": 0,
+      "corporationAvatarBackground": "#000000",
+      "rooms": [
+        {
+          "id": "1293",
+          "name": "Sala 1 - LASER",
+          "fullName": "Cine Araújo Campo Limpo 1",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "1294",
+          "name": "Sala 2 - LASER",
+          "fullName": "Cine Araújo Campo Limpo 2",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "1295",
+          "name": "Sala 3 - LASER",
+          "fullName": "Cine Araújo Campo Limpo 3",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "1296",
+          "name": "Sala 4 - LASER ",
+          "fullName": "Cine Araújo Campo Limpo 4",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "1297",
+          "name": "Sala 5 - LASER",
+          "fullName": "Cine Araújo Campo Limpo 5",
+          "capacity": 0,
+          "documents": []
+        }
+      ],
+      "totalRooms": 6,
+      "enabled": true,
+      "blockMessage": "",
+      "partnershipType": null,
+      "operationPolicies": []
+    },
+    {
+      "id": "1692",
+      "boxOfficeId": "0173",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/avatar/ad4c1bfa-0089-42a6-a160-824ff6fc726f.svg",
+          "type": "Logo"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/cover/07b8e878-44df-4edc-a906-50461057bdae.webp",
+          "type": "Banner"
+        }
+      ],
+      "theaterBackgroundColor": "#fcfaed",
+      "urlKey": "cine-tutu",
+      "name": "Cine Tutu",
+      "siteURL": "https://www.ingresso.com/cinema/cine-tutu?city=sao-paulo&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/cinema/cine-tutu?city=sao-paulo&partnership=home",
+      "cnpj": "61540421000108",
+      "districtAuthorization": "",
+      "address": "Rua Girassol",
+      "addressComplement": "Anexo Teatro Vila Madalena",
+      "number": "555",
+      "cityId": "1",
+      "cityName": "São Paulo",
+      "state": "São Paulo",
+      "uf": "SP",
+      "neighborhood": "Vila Madalena",
+      "properties": {
+        "hasBomboniere": false,
+        "hasContactlessWithdrawal": true,
+        "hasSession": true,
+        "hasSeatDistancePolicy": false,
+        "hasSeatDistancePolicyArena": false
+      },
+      "functionalities": {
+        "operationPolicyEnabled": true
+      },
+      "telephones": [],
+      "geolocation": {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      "deliveryType": [
+        "Bilheteria/ATM",
+        "Aplicativo/Scannerless"
+      ],
+      "corporation": "CINE TUTU EXIBIÇÕES E EVENTOS S.A.",
+      "corporationId": "218",
+      "corporationPriority": 0,
+      "corporationAvatarBackground": "#252525",
+      "rooms": [
+        {
+          "id": "5265",
+          "name": "Sala 1",
+          "fullName": "Sala 1",
+          "capacity": 0,
+          "documents": []
+        }
+      ],
+      "totalRooms": 1,
+      "enabled": true,
+      "blockMessage": "Infelizmente estamos sem comunicação com o local.",
+      "partnershipType": null,
+      "operationPolicies": []
+    },
+    {
+      "id": "1661",
+      "boxOfficeId": "0142",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/avatar/avatarcorporation_default.svg",
+          "type": "Logo"
+        },
+        {
+          "url": "https://www.ingresso.com/images/placeholder-movie-banner.jpg",
+          "type": "Banner"
+        }
+      ],
+      "theaterBackgroundColor": "",
+      "urlKey": "cineflix-cantareira",
+      "name": "Cineflix Cantareira",
+      "siteURL": "https://www.ingresso.com/cinema/cineflix-cantareira?city=sao-paulo&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/cinema/cineflix-cantareira?city=sao-paulo&partnership=home",
+      "cnpj": "14859056000100",
+      "districtAuthorization": "",
+      "address": "Av. Raimundo Pereira de Magalhães",
+      "addressComplement": "",
+      "number": "11001",
+      "cityId": "1",
+      "cityName": "São Paulo",
+      "state": "São Paulo",
+      "uf": "SP",
+      "neighborhood": "São Paulo",
+      "properties": {
+        "hasBomboniere": false,
+        "hasContactlessWithdrawal": true,
+        "hasSession": true,
+        "hasSeatDistancePolicy": false,
+        "hasSeatDistancePolicyArena": false
+      },
+      "functionalities": {
+        "operationPolicyEnabled": true
+      },
+      "telephones": [],
+      "geolocation": {
+        "lat": 0.0,
+        "lng": 0.0
+      },
+      "deliveryType": [
+        "Impressão",
+        "Aplicativo/DataMatrix"
+      ],
+      "corporation": "Cineflix",
+      "corporationId": "13",
+      "corporationPriority": 0,
+      "corporationAvatarBackground": "#00adee",
+      "rooms": [
+        {
+          "id": "5102",
+          "name": "Sala 1",
+          "fullName": "Sala 1",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "5103",
+          "name": "Sala 2",
+          "fullName": "Sala 2",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "5104",
+          "name": "Sala 3",
+          "fullName": "Sala 3",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "5105",
+          "name": "Sala 4",
+          "fullName": "Sala 4",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "5106",
+          "name": "Sala 5",
+          "fullName": "Sala 5",
+          "capacity": 0,
+          "documents": []
+        }
+      ],
+      "totalRooms": 5,
+      "enabled": true,
+      "blockMessage": "",
+      "partnershipType": null,
+      "operationPolicies": []
+    },
+    {
+      "id": "1566",
+      "boxOfficeId": "0046",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/avatar/cfe14b3d-a050-4663-8cdd-e640c719803f.svg",
+          "type": "Logo"
+        },
+        {
+          "url": "https://www.ingresso.com/images/placeholder-movie-banner.jpg",
+          "type": "Banner"
+        }
+      ],
+      "theaterBackgroundColor": "",
+      "urlKey": "cinema-belas-artes",
+      "name": "Cinema Belas Artes",
+      "siteURL": "https://www.ingresso.com/cinema/cinema-belas-artes?city=sao-paulo&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/cinema/cinema-belas-artes?city=sao-paulo&partnership=home",
+      "cnpj": "42130905000126",
+      "districtAuthorization": "",
+      "address": "Rua da Consolação",
+      "addressComplement": "",
+      "number": "2423",
+      "cityId": "1",
+      "cityName": "São Paulo",
+      "state": "São Paulo",
+      "uf": "SP",
+      "neighborhood": "Consolação",
+      "properties": {
+        "hasBomboniere": false,
+        "hasContactlessWithdrawal": true,
+        "hasSession": true,
+        "hasSeatDistancePolicy": false,
+        "hasSeatDistancePolicyArena": false
+      },
+      "functionalities": {
+        "operationPolicyEnabled": true
+      },
+      "telephones": [],
+      "geolocation": {
+        "lat": -21.17089,
+        "lng": -47.8184
+      },
+      "deliveryType": [
+        "Impressão",
+        "Bilheteria/ATM",
+        "Aplicativo/Scannerless"
+      ],
+      "corporation": "Caixa Belas Artes",
+      "corporationId": "133",
+      "corporationPriority": 0,
+      "corporationAvatarBackground": "#FFFFFF",
+      "rooms": [
+        {
+          "id": "4701",
+          "name": "Sala 1",
+          "fullName": "Belas Artes - Sala 01",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "4702",
+          "name": "Sala 2",
+          "fullName": "Belas Artes - Sala 02",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "4704",
+          "name": "Sala 3",
+          "fullName": "Belas Artes - Sala 03",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "4703",
+          "name": "Sala 4",
+          "fullName": "Belas Artes - Sala 04",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "4705",
+          "name": "Sala 5",
+          "fullName": "Belas Artes - Sala 05",
+          "capacity": 0,
+          "documents": []
+        }
+      ],
+      "totalRooms": 6,
+      "enabled": true,
+      "blockMessage": "",
+      "partnershipType": null,
+      "operationPolicies": []
+    },
+    {
+      "id": "330",
+      "boxOfficeId": "4635",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/avatar/8692f7a3-ecc9-42a2-8892-be4156da6a72.svg",
+          "type": "Logo"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/cover/cover_theater_330.webp",
+          "type": "Banner"
+        }
+      ],
+      "theaterBackgroundColor": "#FFFFFF",
+      "urlKey": "cinema-reserva-cultural-sao-paulo",
+      "name": "Cinema Reserva Cultural São Paulo",
+      "siteURL": "https://www.ingresso.com/cinema/cinema-reserva-cultural-sao-paulo?city=sao-paulo&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/cinema/cinema-reserva-cultural-sao-paulo?city=sao-paulo&partnership=home",
+      "cnpj": "05924151000150",
+      "districtAuthorization": "",
+      "address": "Av. Paulista",
+      "addressComplement": "",
+      "number": "900",
+      "cityId": "1",
+      "cityName": "São Paulo",
+      "state": "São Paulo",
+      "uf": "SP",
+      "neighborhood": "Bela Vista",
+      "properties": {
+        "hasBomboniere": false,
+        "hasContactlessWithdrawal": true,
+        "hasSession": true,
+        "hasSeatDistancePolicy": false,
+        "hasSeatDistancePolicyArena": false
+      },
+      "functionalities": {
+        "operationPolicyEnabled": true
+      },
+      "telephones": [],
+      "geolocation": {
+        "lat": -23.56498,
+        "lng": -46.65106
+      },
+      "deliveryType": [
+        "Impressão",
+        "Bilheteria/ATM",
+        "Aplicativo/Scannerless"
+      ],
+      "corporation": "Imovision",
+      "corporationId": "147",
+      "corporationPriority": 0,
+      "corporationAvatarBackground": "#000000",
+      "rooms": [
+        {
+          "id": "1208",
+          "name": "Sala 1",
+          "fullName": "Cinema Reserva Cultural São Paulo 1",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "975",
+          "name": "Sala 2",
+          "fullName": "Cinema Reserva Cultural São Paulo 2",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "1209",
+          "name": "Sala 3",
+          "fullName": "Cinema Reserva Cultural São Paulo 3",
+          "capacity": 0,
+          "documents": []
+        },
+        {
+          "id": "1210",
+          "name": "Sala 4",
+          "fullName": "Cinema Reserva Cultural São Paulo 4",
+          "capacity": 0,
+          "documents": []
+        }
+      ],
+      "totalRooms": 4,
+      "enabled": true,
+      "blockMessage": "",
+      "partnershipType": null,
+      "operationPolicies": []
+    }
+  ],
+  "count": 49
+}

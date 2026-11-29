@@ -45,7 +45,7 @@ class SimplifiedTheater
         private readonly array $genericTheaterSession = [],
         #[ApiSchema('geolocation', Geolocation::class)]
         private readonly ?Geolocation $geolocation = null,
-        #[ApiSchema('operationPolices', OperationPolicy::class, isArray: true)]
+        #[ApiSchema('operationPolicies', OperationPolicy::class, isArray: true)]
         private readonly array $operationPolicy = [],
     ) {
     }
@@ -140,7 +140,7 @@ class SimplifiedTheater
         return $this->geolocation;
     }
 
-    public function getOperationPolices(): array
+    public function getOperationPolicies(): array
     {
         return $this->operationPolicy;
     }

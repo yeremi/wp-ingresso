@@ -1,0 +1,162 @@
+{
+  "capturedAt": "2026-11-29T21:53:44+00:00",
+  "base": "https://api-content.ingresso.com/v0",
+  "city": "1",
+  "partnership": "home",
+  "theater": "413",
+  "eventId": "1819",
+  "eventUrlKey": "spartacus",
+  "eventWithTrailersId": "31051",
+  "sessionId": "87797440",
+  "trimmedTo": 5,
+  "note": "Lists are trimmed recursively; raw/*.json.gz are the untrimmed responses.",
+  "responses": {
+    "states": {
+      "endpoint": "/states",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 27
+    },
+    "nowplaying": {
+      "endpoint": "/templates/nowplaying/1/partnership/home",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 10
+    },
+    "coming-soon": {
+      "endpoint": "/templates/soon/1/partnership/home",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 131
+    },
+    "highlights": {
+      "endpoint": "/templates/highlights/1/partnership/home?theatersIds=413",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 5
+    },
+    "highlights-two-theaters": {
+      "endpoint": "/templates/highlights/1/partnership/home?theatersIds=413,1692",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 5
+    },
+    "highlights-no-theater": {
+      "endpoint": "/templates/highlights/1/partnership/home?theatersIds=",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 5
+    },
+    "events-partnership": {
+      "endpoint": "/events/partnership/home",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 18965
+    },
+    "events-city": {
+      "endpoint": "/events/city/1/partnership/home",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 74
+    },
+    "events-coming-soon": {
+      "endpoint": "/events/coming-soon/partnership/home",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 131
+    },
+    "theaters-city": {
+      "endpoint": "/theaters/city/1/partnership/home",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 49
+    },
+    "event": {
+      "endpoint": "/events/1819/partnership/home",
+      "status": 200,
+      "shape": "object"
+    },
+    "event-by-url-key": {
+      "endpoint": "/events/url-key/spartacus/partnership/home",
+      "status": 200,
+      "shape": "object"
+    },
+    "event-with-trailers": {
+      "endpoint": "/events/31051/partnership/home",
+      "status": 200,
+      "shape": "object"
+    },
+    "sessions-city-event": {
+      "endpoint": "/sessions/city/1/event/1819/partnership/home",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 1
+    },
+    "sessions-event": {
+      "endpoint": "/sessions/event/1819/partnership/home",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 1
+    },
+    "sessions-dates": {
+      "endpoint": "/sessions/city/1/event/1819/dates/partnership/home",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 1
+    },
+    "sessions-theater": {
+      "endpoint": "/sessions/city/1/theater/413/partnership/home",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 26
+    },
+    "session": {
+      "endpoint": "/sessions/87797440/partnership/home",
+      "status": 200,
+      "shape": "object"
+    },
+    "session-exists-event-url-key": {
+      "endpoint": "/sessions/url-key/spartacus/exists",
+      "status": 200
+    },
+    "error-unknown-event": {
+      "endpoint": "/events/99999999/partnership/home",
+      "status": 404,
+      "shape": "object"
+    },
+    "error-unknown-session": {
+      "endpoint": "/sessions/99999999/partnership/home",
+      "status": 404,
+      "shape": "object"
+    },
+    "error-session-exists-unknown": {
+      "endpoint": "/sessions/url-key/no-such-session-xyz/exists",
+      "status": 404,
+      "shape": "object"
+    },
+    "error-unknown-city": {
+      "endpoint": "/templates/nowplaying/999999/partnership/home",
+      "status": 204
+    },
+    "error-unknown-theater-sessions": {
+      "endpoint": "/sessions/city/1/theater/99999999/partnership/home",
+      "status": 204
+    },
+    "error-unknown-event-sessions": {
+      "endpoint": "/sessions/city/1/event/99999999/partnership/home",
+      "status": 204
+    },
+    "unknown-partnership-is-ignored": {
+      "endpoint": "/templates/nowplaying/1/partnership/no-such-partner-xyz",
+      "status": 200,
+      "shape": "object",
+      "originalCount": 10
+    },
+    "passport-promotion": {
+      "endpoint": "/passport-promotion",
+      "status": 200,
+      "shape": "list",
+      "originalCount": 14
+    }
+  }
+}

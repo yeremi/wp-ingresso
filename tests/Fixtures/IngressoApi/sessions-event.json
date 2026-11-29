@@ -1,0 +1,825 @@
+[
+  {
+    "date": "2026-11-30",
+    "dateFormatted": "30/11",
+    "dayOfWeek": "segunda-feira",
+    "isToday": false,
+    "theaters": [
+      {
+        "id": "131",
+        "boxOfficeId": "2052",
+        "name": "UCI Anália Franco",
+        "address": "Av. Regente Feijó",
+        "addressComplement": "Quadra A",
+        "number": "1759",
+        "urlKey": "uci-analia-franco",
+        "neighborhood": "Tatuapé",
+        "properties": {
+          "hasBomboniere": true,
+          "hasContactlessWithdrawal": true,
+          "hasSession": true,
+          "hasSeatDistancePolicy": false,
+          "hasSeatDistancePolicyArena": false
+        },
+        "functionalities": {
+          "operationPolicyEnabled": true
+        },
+        "deliveryType": [
+          "Impressão",
+          "Bilheteria/ATM",
+          "Aplicativo/DataMatrix"
+        ],
+        "siteURL": "https://www.ingresso.com/cinema/uci-analia-franco?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/cinema/uci-analia-franco?city=sao-paulo&partnership=home",
+        "enabled": true,
+        "blockMessage": "",
+        "rooms": [
+          {
+            "name": "Sala 6",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87797440",
+                "boxOfficeId": "ec20cd99-dcf3-4d72-80a0-0262ff82feac",
+                "eventBoxOfficeId": "14397",
+                "price": 31.92,
+                "room": "Sala 6",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "time": "16:00",
+                "defaultSector": "4583279",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797440&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87797464",
+                "boxOfficeId": "818a0e3b-4291-4cb3-aff4-5f6b703aac4a",
+                "eventBoxOfficeId": "14397",
+                "price": 31.92,
+                "room": "Sala 6",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "time": "19:50",
+                "defaultSector": "4583279",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797464&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "geolocation": {
+          "lat": -23.56152,
+          "lng": -46.56271
+        },
+        "operationPolicies": []
+      },
+      {
+        "id": "1121",
+        "boxOfficeId": "2174",
+        "name": "UCI Bosque dos Ipes",
+        "address": "Av Consul Assaf Trad",
+        "addressComplement": "Nivel 2 estabelecimento 212",
+        "number": "4796",
+        "urlKey": "uci-bosque-dos-ipes",
+        "neighborhood": "Parque dos Novos Estados",
+        "properties": {
+          "hasBomboniere": true,
+          "hasContactlessWithdrawal": true,
+          "hasSession": true,
+          "hasSeatDistancePolicy": false,
+          "hasSeatDistancePolicyArena": false
+        },
+        "functionalities": {
+          "operationPolicyEnabled": true
+        },
+        "deliveryType": [
+          "Impressão",
+          "Bilheteria/ATM",
+          "Aplicativo/DataMatrix"
+        ],
+        "siteURL": "https://www.ingresso.com/cinema/uci-bosque-dos-ipes?city=campo-grande&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/cinema/uci-bosque-dos-ipes?city=campo-grande&partnership=home",
+        "enabled": true,
+        "blockMessage": "",
+        "rooms": [
+          {
+            "name": "Sala 6",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87797450",
+                "boxOfficeId": "c3a7a8b6-e572-4900-b66a-a0967301bcf8",
+                "eventBoxOfficeId": "14397",
+                "price": 29.64,
+                "room": "Sala 6",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T16:20:00-04:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T16:20:00-04:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:20",
+                  "year": "2026"
+                },
+                "time": "16:20",
+                "defaultSector": "4609428",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797450&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87797465",
+                "boxOfficeId": "bb6c82da-2772-43cd-b087-af794031d52d",
+                "eventBoxOfficeId": "14397",
+                "price": 29.64,
+                "room": "Sala 6",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T20:10:00-04:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "20:10",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T20:10:00-04:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "20:10",
+                  "year": "2026"
+                },
+                "time": "20:10",
+                "defaultSector": "4609428",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797465&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "geolocation": {
+          "lat": -20.39747,
+          "lng": -54.55881
+        },
+        "operationPolicies": []
+      },
+      {
+        "id": "1361",
+        "boxOfficeId": "5701",
+        "name": "UCI Bosque Grão Pará",
+        "address": "Avenida Centenário",
+        "addressComplement": "",
+        "number": "1052",
+        "urlKey": "uci-bosque-grao-para",
+        "neighborhood": "Mangueirão",
+        "properties": {
+          "hasBomboniere": true,
+          "hasContactlessWithdrawal": true,
+          "hasSession": true,
+          "hasSeatDistancePolicy": false,
+          "hasSeatDistancePolicyArena": false
+        },
+        "functionalities": {
+          "operationPolicyEnabled": true
+        },
+        "deliveryType": [
+          "Impressão",
+          "Bilheteria/ATM",
+          "Aplicativo/DataMatrix"
+        ],
+        "siteURL": "https://www.ingresso.com/cinema/uci-bosque-grao-para?city=belem&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/cinema/uci-bosque-grao-para?city=belem&partnership=home",
+        "enabled": true,
+        "blockMessage": "",
+        "rooms": [
+          {
+            "name": "Sala 1",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87797466",
+                "boxOfficeId": "4e200ef0-3476-4ad4-83a7-e6d89a742646",
+                "eventBoxOfficeId": "14397",
+                "price": 29.64,
+                "room": "Sala 1",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "time": "16:00",
+                "defaultSector": "4591082",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797466&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87797451",
+                "boxOfficeId": "4e4530f0-3be6-4a29-9db7-b01e8ed72198",
+                "eventBoxOfficeId": "14397",
+                "price": 29.64,
+                "room": "Sala 1",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "time": "19:50",
+                "defaultSector": "4591082",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797451&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "geolocation": {
+          "lat": -1.39023,
+          "lng": -48.46439
+        },
+        "operationPolicies": []
+      },
+      {
+        "id": "155",
+        "boxOfficeId": "2062",
+        "name": "UCI Estação",
+        "address": "R. Sete de Setembro",
+        "addressComplement": "Loja C-01",
+        "number": "2775",
+        "urlKey": "uci-estacao",
+        "neighborhood": "Centro",
+        "properties": {
+          "hasBomboniere": true,
+          "hasContactlessWithdrawal": true,
+          "hasSession": true,
+          "hasSeatDistancePolicy": false,
+          "hasSeatDistancePolicyArena": false
+        },
+        "functionalities": {
+          "operationPolicyEnabled": true
+        },
+        "deliveryType": [
+          "Impressão",
+          "Bilheteria/ATM",
+          "Aplicativo/DataMatrix"
+        ],
+        "siteURL": "https://www.ingresso.com/cinema/uci-estacao?city=curitiba&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/cinema/uci-estacao?city=curitiba&partnership=home",
+        "enabled": true,
+        "blockMessage": "",
+        "rooms": [
+          {
+            "name": "Sala 4",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87797445",
+                "boxOfficeId": "acdfb7cf-4f66-4135-ba24-65b758bf3d19",
+                "eventBoxOfficeId": "14397",
+                "price": 27.96,
+                "room": "Sala 4",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "time": "16:00",
+                "defaultSector": "4749370",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797445&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87797444",
+                "boxOfficeId": "2ad96ea3-e8ad-44af-82d2-46c04fa0142c",
+                "eventBoxOfficeId": "14397",
+                "price": 27.96,
+                "room": "Sala 4",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "time": "19:50",
+                "defaultSector": "4749370",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797444&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "geolocation": {
+          "lat": -25.4382,
+          "lng": -49.26647
+        },
+        "operationPolicies": []
+      },
+      {
+        "id": "132",
+        "boxOfficeId": "2042",
+        "name": "UCI Jardim Sul",
+        "address": "Av. Giovanni Gronchi",
+        "addressComplement": "501 a 511 M",
+        "number": "5819",
+        "urlKey": "uci-jardim-sul",
+        "neighborhood": "Vila Andrade",
+        "properties": {
+          "hasBomboniere": true,
+          "hasContactlessWithdrawal": true,
+          "hasSession": true,
+          "hasSeatDistancePolicy": false,
+          "hasSeatDistancePolicyArena": false
+        },
+        "functionalities": {
+          "operationPolicyEnabled": true
+        },
+        "deliveryType": [
+          "Impressão",
+          "Bilheteria/ATM",
+          "Aplicativo/DataMatrix"
+        ],
+        "siteURL": "https://www.ingresso.com/cinema/uci-jardim-sul?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/cinema/uci-jardim-sul?city=sao-paulo&partnership=home",
+        "enabled": true,
+        "blockMessage": "",
+        "rooms": [
+          {
+            "name": "Sala 6",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87797454",
+                "boxOfficeId": "9bf83226-639d-4f70-9482-42c13adab216",
+                "eventBoxOfficeId": "14397",
+                "price": 31.92,
+                "room": "Sala 6",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T16:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "16:00",
+                  "year": "2026"
+                },
+                "time": "16:00",
+                "defaultSector": "5038157",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797454&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87797447",
+                "boxOfficeId": "c93c3a73-add6-43fa-b606-a08c0de84031",
+                "eventBoxOfficeId": "14397",
+                "price": 31.92,
+                "room": "Sala 6",
+                "type": [
+                  "Normal",
+                  "Legendado"
+                ],
+                "types": [
+                  {
+                    "id": 1,
+                    "name": "Normal",
+                    "alias": "2D",
+                    "display": false,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Legendado",
+                    "alias": "LEG",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T19:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:50",
+                  "year": "2026"
+                },
+                "time": "19:50",
+                "defaultSector": "5038157",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87797447&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "geolocation": {
+          "lat": -23.63113,
+          "lng": -46.73585
+        },
+        "operationPolicies": []
+      }
+    ]
+  }
+]

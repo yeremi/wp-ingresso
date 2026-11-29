@@ -37,12 +37,13 @@ $posterStyle = Helper::backgroundImageStyle($posterLandscape);
         <div class="wp-ingresso-flex wp-ingresso-justify-center wp-ingresso-flex-wrap">
             <div class="wp-ingresso-w-4/5 wp-ingresso-flex">
                 <div class="wp-ingresso-w-[300px]">
+                    <?php if ($posterPortrait !== '') { // Decorative: the title is the heading after it. ?>
                     <picture class="wp-ingresso-w-[300px]">
                         <img class="wp-ingresso-min-w-[300px] wp-ingresso-w-[300px] wp-ingresso-drop-shadow-xl"
                             alt=""
                             src="<?php echo esc_url($posterPortrait); ?>"/>
-                        <?php // Decorative: the title is the heading right after it. ?>
                     </picture>
+                    <?php } ?>
                     <?php if ($trailers) {
                         $trailer = array_key_first($trailers);
                         $trailer = $trailers[$trailer];

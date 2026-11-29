@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix: a film without a poster shows its title instead of an empty image (1 of 131 coming-soon films in real data); the film page leaves the poster out. The "A12" age rating (self-rated) shows its badge. A theater's operation policies were read from a misspelled key (`operationPolices`), now `operationPolicies` / `getOperationPolicies()`.
+- Fix: checked against real Ingresso API responses (captured from Brazil as test fixtures, ING-59). Sessions by theater and session dates return one item per day, so `SessionsRepository::fetchByCityAndTheater()` and `fetchDatedByEvent()` (and their use cases) now return lists; they returned null for every real response. A single session's `theater` and `event` are objects, now mapped to `SimplifiedTheater` and `Event`; `/sessions/{id}` failed to map (ING-60).
 - Fix: accessibility of the templates and blocks (ING-24, ING-48, ING-49, ING-50).
   - Headings: one h1 per page (the film title on a film page, a visually hidden "Movies" on /cinema, the notice when a film is unavailable); sections, trailers and showtimes are h2, the showtime days h3; a Film details block elsewhere uses h2 (its "headingLevel" is automatic on the film route).
   - Images: decorative images have an empty alt; the coming-soon trailer icon names its link; trailer thumbnails are numbered; the duplicated hidden caption is gone.

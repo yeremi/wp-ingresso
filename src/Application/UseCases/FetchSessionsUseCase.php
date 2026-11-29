@@ -29,14 +29,12 @@ class FetchSessionsUseCase
         return $result;
     }
 
-    public function getByCityAndTheater(): ShowtimeByTheater
+    /**
+     * @return list<ShowtimeByTheater> One item per day.
+     */
+    public function getByCityAndTheater(): array
     {
-        $result = $this->sessionsRepository->fetchByCityAndTheater();
-        if (is_null($result)) {
-            return new ShowtimeByTheater();
-        }
-
-        return $result;
+        return $this->sessionsRepository->fetchByCityAndTheater();
     }
 
     public function getByCityAndEvent(string $eventId): array
@@ -65,14 +63,12 @@ class FetchSessionsUseCase
         return $result;
     }
 
-    public function getDatedByEvent(string $eventId): ShowtimeDates
+    /**
+     * @return list<ShowtimeDates> One item per day.
+     */
+    public function getDatedByEvent(string $eventId): array
     {
-        $result = $this->sessionsRepository->fetchDatedByEvent($eventId);
-        if (is_null($result)) {
-            return new ShowtimeDates();
-        }
-
-        return $result;
+        return $this->sessionsRepository->fetchDatedByEvent($eventId);
     }
 
     public function getSessionExists(string $urlKey): bool

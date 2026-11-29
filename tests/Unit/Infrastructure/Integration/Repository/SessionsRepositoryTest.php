@@ -53,19 +53,42 @@ class SessionsRepositoryTest extends RepositoryTestCase
                 GenericSession::class,
                 '/sessions/session-1/partnership/' . self::PARTNERSHIP,
             ],
+        ];
+    }
+
+    /**
+     * The API returns one item per day for these (real responses, ING-60).
+     *
+     * @dataProvider dayListMethodsProvider
+     */
+    public function testDayListMethodsNormalizeEachDay(string $method, array $arguments, string $class, string $endpoint): void
+    {
+        $day = new $class();
+        $this->normalizer->expects($this->once())->method('normalize')->with(['date' => 'd'], $class)->willReturn($day);
+
+        $repository = $this->createRepository(SessionsRepository::class, [['date' => 'd']]);
+
+        $this->assertSame([$day], $repository->{$method}(...$arguments));
+        $this->assertRequestedEndpoint($endpoint);
+    }
+
+    /**
+     * @return array<string, array{string, array, class-string, string}>
+     */
+    public static function dayListMethodsProvider(): array
+    {
+        return [
             'by city and theater' => [
                 'fetchByCityAndTheater',
                 [],
                 ShowtimeByTheater::class,
-                '/sessions/city/' . self::CITY_ID . '/theater/' . self::THEATER_ID
-                . '/partnership/' . self::PARTNERSHIP,
+                '/sessions/city/' . self::CITY_ID . '/theater/' . self::THEATER_ID . '/partnership/' . self::PARTNERSHIP,
             ],
             'dated by event' => [
                 'fetchDatedByEvent',
                 ['event-1'],
                 ShowtimeDates::class,
-                '/sessions/city/' . self::CITY_ID . '/event/event-1/dates/partnership/'
-                . self::PARTNERSHIP,
+                '/sessions/city/' . self::CITY_ID . '/event/event-1/dates/partnership/' . self::PARTNERSHIP,
             ],
         ];
     }
@@ -124,10 +147,10 @@ class SessionsRepositoryTest extends RepositoryTestCase
     {
         return [
             'one' => ['fetchOne', ['session-1'], null],
-            'by city and theater' => ['fetchByCityAndTheater', [], null],
+            'by city and theater' => ['fetchByCityAndTheater', [], []],
             'by city and event' => ['fetchByCityAndEvent', ['event-1'], []],
             'by event and partnership' => ['fetchByEventAndPartnership', ['event-1'], []],
-            'dated by event' => ['fetchDatedByEvent', ['event-1'], null],
+            'dated by event' => ['fetchDatedByEvent', ['event-1'], []],
         ];
     }
 

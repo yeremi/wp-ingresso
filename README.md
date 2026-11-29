@@ -59,6 +59,35 @@ After that, make sure to activate the plugin from your WordPress dashboard.
 
 ---
 
+## Development
+
+```
+composer install && npm ci
+composer test            # PHPUnit (unit tests, Brain Monkey)
+composer cs-check        # coding standards (inpsyde/php-coding-standards)
+composer psalm-check     # static analysis
+composer rector-check    # Rector
+npm run build:blocks     # build the blocks (resources/blocks → assets/blocks, committed)
+npx wp-env start         # local WordPress 6.7 on http://localhost:8890 (admin / password)
+```
+
+### Real API fixtures
+
+The repository tests also run against real responses of the Ingresso API, stored in
+`tests/Fixtures/IngressoApi/` (see its README). The API only answers from Brazil, so these
+responses are captured once and kept in the repository; the tests need no network.
+
+Re-capture them when the API changes, from a Brazilian connection (or a VPN with a Brazilian exit):
+
+```
+python3 bin/capture-api-fixtures.py tests/Fixtures/IngressoApi
+composer test
+```
+
+The script only replaces the fixtures when every response has the expected status, so running it
+from outside Brazil (403) or with a flaky connection never overwrites the stored ones. Review the
+diff before committing: a changed shape or status is exactly what the tests are there to catch.
+
 ## License
 
 This plugin is licensed under the **GPL 2.0 or later**.

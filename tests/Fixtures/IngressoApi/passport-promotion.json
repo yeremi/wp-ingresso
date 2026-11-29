@@ -1,0 +1,75 @@
+[
+  {
+    "name": "UOL+: Ingresso em Dobro",
+    "url": "https://plus.uol.com.br/?utm_source=ingresso_organic_home&utm_medium=ingresso&utm_campaign=ingresso_organic_dobro&utm_content=ingresso_organic_dobro",
+    "description": "Ganhe até",
+    "value": "6 ingressos por mês por R$14,90",
+    "validity": "confira o regulamento",
+    "image": "https://ingresso-a.akamaihd.net/prd/img/passport-promotion/uol-ingresso-em-dobro/e527cba0-be90-4c4f-a85c-891aeece61e4.webp",
+    "theaters": [],
+    "cities": []
+  },
+  {
+    "name": "Clube UOL: Receba R$ 20",
+    "url": "https://assine.uol.com.br/lp/clube-uol?utm_source=ingresso_organic_banner-informativo-home&utm_medium=ingresso&utm_campaign=ingresso_organic_banner-informativo-home&utm_content=assinatura-uol-banner-ingresso-R%2420-clube-uol",
+    "description": "Ganhe isenção de taxas em até 2 ingressos",
+    "value": " A partir de R$7,90/mês",
+    "validity": "confira o regulamento",
+    "image": "https://ingresso-a.akamaihd.net/prd/img/passport-promotion/clube-uol-receba-r-20/3c393529-1fd0-48ef-b49d-811b7544e7c5.webp",
+    "theaters": [],
+    "cities": []
+  },
+  {
+    "name": "Black Friday Teatros",
+    "url": "https://www.ingresso.com/espetaculos/black-friday-2026-rio-de-janeiro",
+    "description": "Espetáculos com até",
+    "value": "40% de desconto",
+    "validity": "até 30/11",
+    "image": "https://ingresso-a.akamaihd.net/prd/img/passport-promotion/black-friday-teatros-rj/fa21fbf5-eb25-4796-8ff0-2d7c3ca95419.webp",
+    "theaters": [
+      1539,
+      1553,
+      1555,
+      1557,
+      1561
+    ],
+    "cities": [
+      2,
+      31,
+      33,
+      283
+    ]
+  },
+  {
+    "name": "Kinopass",
+    "url": "https://www.ingresso.com/hs/kinopass",
+    "description": "Ingressos a partir de",
+    "value": "R$11,50 cada",
+    "validity": "confira o regulamento",
+    "image": "https://ingresso-a.akamaihd.net/prd/img/passport-promotion/kinopass/f90da026-deb3-43c8-a4ad-a8da8b2ddb62.webp",
+    "theaters": [
+      2,
+      9,
+      14,
+      18,
+      124
+    ],
+    "cities": []
+  },
+  {
+    "name": "Promoção Starbucks",
+    "url": "https://www.ingresso.com/hs/promocao-starbucks",
+    "description": "Compre ingressos e",
+    "value": "ganhe 15% de desconto em produtos Starbucks*",
+    "validity": "Confira o regulamento",
+    "image": "https://ingresso-a.akamaihd.net/prd/img/passport-promotion/ferias-starbucks/6a2e5c23-a38e-4373-bbd2-6e32bf099f4b.webp",
+    "theaters": [
+      2,
+      3,
+      4,
+      9,
+      14
+    ],
+    "cities": []
+  }
+]

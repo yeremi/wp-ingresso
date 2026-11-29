@@ -1,0 +1,69 @@
+{
+  "id": "1819",
+  "title": "Spartacus",
+  "originalTitle": "Spartacus",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Estados Unidos",
+  "releaseYear": 1960,
+  "priority": 101,
+  "contentRating": "Verifique a Classificação",
+  "duration": "195",
+  "rating": 0.0,
+  "synopsis": "Um escravo chamado Spartacus lidera uma revolta contra uma escola de gladiadores. A rebelião se espalha pela Península Italiana, e o Senador Gracchus planeja que o Comandante Marcus Publius lidere um ataque contra os escravos. Quando Glabrus é derrotado, seu mentor, o general Marcus Licinius Crassus, lidera seu próprio exército contra a revolta. Spartacus e sua tropa têm que ir para o norte e enfrentar o Império Romano. Baseado no romance de Howard Fast. \r\nO gênio de Kubrick brilha no filme, apesar de ter substituído outro diretor e não ter controle completo do filme.  Eu sou Spartacus  é o momento que muitos na plateia jamais vão esquecer.\r\n",
+  "cast": "",
+  "director": "Stanley Kubrick ",
+  "directors": "Stanley Kubrick ",
+  "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/1819-destaque.jpg",
+  "distributor": "Sem Distribuidor",
+  "inPreSale": false,
+  "isReexhibition": false,
+  "isComingSoon": false,
+  "urlKey": "spartacus",
+  "isPlaying": true,
+  "countIsPlaying": 24,
+  "premiereDate": {
+    "localDate": "1960-11-24T00:00:00+00:00",
+    "isToday": false,
+    "dayOfWeek": "quinta-feira",
+    "dayAndMonth": "24/11",
+    "hour": "00:00",
+    "year": "1960"
+  },
+  "creationDate": "2013-09-06T11:59:00Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/spartacus?city=rio-de-janeiro&partnership=home",
+  "nationalSiteURL": "https://www.ingresso.com/filme/spartacus?city=rio-de-janeiro&partnership=home",
+  "images": [
+    {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/spartacus/e206efd3-4391-49c5-82af-09cf8c0af957.webp",
+      "type": "PosterPortrait"
+    },
+    {
+      "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/1819-destaque.jpg",
+      "type": "PosterHorizontal"
+    }
+  ],
+  "genres": [
+    "Aventura",
+    "Biografia",
+    "Drama"
+  ],
+  "ratingDescriptors": [],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [],
+  "partnershipType": "",
+  "ratingDetails": {
+    "id": 61,
+    "name": "Verifique a Classificação",
+    "label": "?",
+    "displayName": "?",
+    "description": "Consulte a classificação",
+    "color": "#666"
+  },
+  "b2BEventId": null,
+  "cities": []
+}

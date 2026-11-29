@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Acre",
+    "uf": "AC",
+    "cities": [
+      {
+        "id": "364",
+        "name": "Rio Branco",
+        "uf": "AC",
+        "state": "Acre",
+        "urlKey": "rio-branco",
+        "timeZone": "America/Rio_Branco"
+      }
+    ]
+  },
+  {
+    "name": "Alagoas",
+    "uf": "AL",
+    "cities": [
+      {
+        "id": "381",
+        "name": "Arapiraca",
+        "uf": "AL",
+        "state": "Alagoas",
+        "urlKey": "arapiraca",
+        "timeZone": "America/Maceio"
+      },
+      {
+        "id": "53",
+        "name": "Maceió",
+        "uf": "AL",
+        "state": "Alagoas",
+        "urlKey": "maceio",
+        "timeZone": "America/Maceio"
+      }
+    ]
+  },
+  {
+    "name": "Amapá",
+    "uf": "AP",
+    "cities": [
+      {
+        "id": "303",
+        "name": "Macapá",
+        "uf": "AP",
+        "state": "Amapá",
+        "urlKey": "macapa",
+        "timeZone": "America/Belem"
+      }
+    ]
+  },
+  {
+    "name": "Amazonas",
+    "uf": "AM",
+    "cities": [
+      {
+        "id": "35",
+        "name": "Manaus",
+        "uf": "AM",
+        "state": "Amazonas",
+        "urlKey": "manaus",
+        "timeZone": "America/Manaus"
+      }
+    ]
+  },
+  {
+    "name": "Bahia",
+    "uf": "BA",
+    "cities": [
+      {
+        "id": "453",
+        "name": "Camaçari",
+        "uf": "BA",
+        "state": "Bahia",
+        "urlKey": "camacari",
+        "timeZone": "America/Bahia"
+      },
+      {
+        "id": "88",
+        "name": "Feira de Santana",
+        "uf": "BA",
+        "state": "Bahia",
+        "urlKey": "feira-de-santana",
+        "timeZone": "America/Bahia"
+      },
+      {
+        "id": "90",
+        "name": "Itabuna",
+        "uf": "BA",
+        "state": "Bahia",
+        "urlKey": "itabuna",
+        "timeZone": "America/Bahia"
+      },
+      {
+        "id": "280",
+        "name": "Juazeiro",
+        "uf": "BA",
+        "state": "Bahia",
+        "urlKey": "juazeiro",
+        "timeZone": "America/Bahia"
+      },
+      {
+        "id": "91",
+        "name": "Lauro de Freitas",
+        "uf": "BA",
+        "state": "Bahia",
+        "urlKey": "lauro-de-freitas",
+        "timeZone": "America/Bahia"
+      }
+    ]
+  }
+]

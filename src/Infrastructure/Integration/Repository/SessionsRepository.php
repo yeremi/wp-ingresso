@@ -25,8 +25,13 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
         return $this->fetchObject(__FUNCTION__, $parameters, GenericSession::class, settingsOnly: false);
     }
 
+    /**
+     * One item per day: the API returns a JSON array (checked against real responses, ING-60).
+     *
+     * @return list<ShowtimeByTheater>
+     */
     #[ApiRoute('/sessions/city/{cityId}/theater/{theaterId}/partnership/{partnership}')]
-    public function fetchByCityAndTheater(): ?ShowtimeByTheater
+    public function fetchByCityAndTheater(): array
     {
         $parameters = [
             'cityId' => $this->settingsEntity->getCityId(),
@@ -34,7 +39,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchObject(__FUNCTION__, $parameters, ShowtimeByTheater::class);
+        return $this->fetchList(__FUNCTION__, $parameters, ShowtimeByTheater::class);
     }
 
     #[ApiRoute('/sessions/city/{cityId}/event/{eventId}/partnership/{partnership}')]
@@ -60,8 +65,13 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
         return $this->fetchList(__FUNCTION__, $parameters, ShowTimeByMovie::class, settingsOnly: false);
     }
 
+    /**
+     * One item per day: the API returns a JSON array (checked against real responses, ING-60).
+     *
+     * @return list<ShowtimeDates>
+     */
     #[ApiRoute('/sessions/city/{cityId}/event/{eventId}/dates/partnership/{partnership}')]
-    public function fetchDatedByEvent(string $eventId): ?ShowtimeDates
+    public function fetchDatedByEvent(string $eventId): array
     {
         $parameters = [
             'cityId' => $this->settingsEntity->getCityId(),
@@ -69,7 +79,7 @@ class SessionsRepository extends AbstractRepository implements SessionsRepositor
             'partnership' => $this->settingsEntity->getPartnership(),
         ];
 
-        return $this->fetchObject(__FUNCTION__, $parameters, ShowtimeDates::class, settingsOnly: false);
+        return $this->fetchList(__FUNCTION__, $parameters, ShowtimeDates::class, settingsOnly: false);
     }
 
     /**

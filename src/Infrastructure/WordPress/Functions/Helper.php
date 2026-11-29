@@ -80,8 +80,9 @@ final class Helper
     }
 
     /**
-     * The API's age rating as a number: 0 for "L"/"Livre" (all ages), the minimum age for "14" or
-     * "14 anos", null for anything else (missing or unknown), so no badge is shown for it.
+     * The API's age rating as a number: 0 for "L"/"Livre" (all ages), the minimum age for "14",
+     * "14 anos" or "A12" (self-rated), null for anything else (missing, "Verifique a Classificação"),
+     * so no badge is shown for it.
      */
     public static function rating(string $contentRating): ?int
     {
@@ -90,7 +91,7 @@ final class Helper
             return 0;
         }
 
-        return preg_match('/\A(\d{1,2})(?:\s*anos)?\z/i', $value, $match) === 1 ? (int) $match[1] : null;
+        return preg_match('/\AA?(\d{1,2})(?:\s*anos)?\z/i', $value, $match) === 1 ? (int) $match[1] : null;
     }
 
     /**
