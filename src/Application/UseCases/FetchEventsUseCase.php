@@ -27,6 +27,14 @@ class FetchEventsUseCase
         return $result;
     }
 
+    /**
+     * Whether the API answered that no event has this id; false when the API failed.
+     */
+    public function isUnknown(string $eventId): bool
+    {
+        return $this->eventsRepository->isUnknownEvent($eventId);
+    }
+
     public function getAllAvailable(): EventList
     {
         $result = $this->eventsRepository->fetchAllAvailable();

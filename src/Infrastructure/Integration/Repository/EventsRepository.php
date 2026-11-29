@@ -5,12 +5,21 @@ declare(strict_types=1);
 namespace Yeremi\Ingresso\Infrastructure\Integration\Repository;
 
 use Yeremi\Ingresso\Domain\Repositories\EventsRepositoryInterface;
+use Yeremi\Ingresso\Infrastructure\API\ApiFailure;
 use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\RouteMapper\Attribute\ApiRoute;
 
 class EventsRepository extends AbstractRepository implements EventsRepositoryInterface
 {
+    /**
+     * Single-event lookups of this request, by id: the controller asks whether the event
+     * exists before the template renders it, and both must cost one API request.
+     *
+     * @var array<string, array{event: Event|null, failure: ApiFailure|null}>
+     */
+    private array $lookups = [];
+
     #[ApiRoute('/events/partnership/{partnership}')]
     public function fetchAllAvailable(): ?EventList
     {
@@ -35,12 +44,31 @@ class EventsRepository extends AbstractRepository implements EventsRepositoryInt
     #[ApiRoute('/events/{id}/partnership/{partnership}')]
     public function fetchOne(string $id): ?Event
     {
-        $parameters = [
-            'id' => $id,
-            'partnership' => $this->settingsEntity->getPartnership(),
-        ];
+        return $this->lookUp($id)['event'];
+    }
 
-        return $this->fetchObject(__FUNCTION__, $parameters, Event::class, settingsOnly: false);
+    public function isUnknownEvent(string $id): bool
+    {
+        // Only a 404: an empty 2xx (e.g. from a proxy) isn't proof that the film doesn't exist.
+        return $this->lookUp($id)['failure'] === ApiFailure::NotFound;
+    }
+
+    /**
+     * @return array{event: Event|null, failure: ApiFailure|null}
+     */
+    private function lookUp(string $id): array
+    {
+        if (!isset($this->lookups[$id])) {
+            $parameters = [
+                'id' => $id,
+                'partnership' => $this->settingsEntity->getPartnership(),
+            ];
+            $failure = null;
+            $event = $this->fetchObject('fetchOne', $parameters, Event::class, false, $failure);
+            $this->lookups[$id] = ['event' => $event, 'failure' => $failure];
+        }
+
+        return $this->lookups[$id];
     }
 
     #[ApiRoute('/events/coming-soon/partnership/{partnership}')]

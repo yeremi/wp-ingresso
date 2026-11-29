@@ -85,4 +85,12 @@ class FetchEventsUseCaseTest extends TestCase
             'coming soon' => ['getComingSoon', 'fetchComingSoon'],
         ];
     }
+
+    public function testIsUnknownAsksTheRepository(): void
+    {
+        $repository = $this->createMock(EventsRepositoryInterface::class);
+        $repository->expects(self::once())->method('isUnknownEvent')->with('999')->willReturn(true);
+
+        self::assertTrue((new FetchEventsUseCase($repository))->isUnknown('999'));
+    }
 }

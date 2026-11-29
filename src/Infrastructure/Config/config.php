@@ -29,6 +29,7 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Filters\PassportPromotionHookHandle
 use Yeremi\Ingresso\Infrastructure\WordPress\Filters\SessionsHookHandler;
 use Yeremi\Ingresso\Infrastructure\WordPress\Filters\TemplatesHookHandler;
 use Yeremi\Ingresso\Infrastructure\WordPress\Filters\TheatersHookHandler;
+use Yeremi\Ingresso\Infrastructure\WordPress\Routing\PluginUrls;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRule;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRuleHandler;
 use Yeremi\Ingresso\Infrastructure\WordPress\Templates\TemplateLoader;
@@ -111,8 +112,12 @@ return [
      */
     StylesRegistration::class => autowire(StylesRegistration::class),
     ScriptsRegistration::class => autowire(ScriptsRegistration::class),
-    RewriteRule::class . 'Film' => factory(static fn (): RewriteRule => new RewriteRule('cinema/([a-zA-Z0-9-]+)', 'film_id')),
-    RewriteRule::class . 'Cinema' => factory(static fn (): RewriteRule => new RewriteRule('cinema', 'cinema_page', 'true')),
+    RewriteRule::class . 'Film' => factory(
+        static fn (): RewriteRule => new RewriteRule(PluginUrls::BASE . '/([a-zA-Z0-9-]+)', 'film_id')
+    ),
+    RewriteRule::class . 'Cinema' => factory(
+        static fn (): RewriteRule => new RewriteRule(PluginUrls::BASE, 'cinema_page', 'true')
+    ),
     EventsPageController::class => factory(static function (ContainerInterface $container): EventsPageController {
         /** @var RewriteRuleHandler $rewriteRuleHandler */
         $rewriteRuleHandler = $container->get(RewriteRuleHandler::class);
@@ -131,7 +136,9 @@ return [
         $rewriteRule = $container->get(RewriteRule::class . 'Film');
         /** @var TemplateLoader $templateLoader */
         $templateLoader = $container->get(TemplateLoader::class);
-        $object = new EventPageController($rewriteRuleHandler, $rewriteRule, $templateLoader);
+        /** @var FetchEventsUseCase $fetchEvents */
+        $fetchEvents = $container->get(FetchEventsUseCase::class);
+        $object = new EventPageController($rewriteRuleHandler, $rewriteRule, $templateLoader, $fetchEvents);
         $object->register();
         return $object;
     }),
