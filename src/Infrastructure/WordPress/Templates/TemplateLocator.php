@@ -13,9 +13,8 @@ class TemplateLocator
 
     public function locate(string $templateName): ?string
     {
-        $themePath = $this->templatePathResolver->getThemeTemplatePath($templateName);
-
-        if (file_exists($themePath)) {
+        $themePath = $this->templatePathResolver->findThemeTemplate($templateName);
+        if ($themePath !== null) {
             return $themePath;
         }
 
