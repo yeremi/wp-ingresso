@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ingresso/showtimes",
+  "title": "Showtimes",
+  "category": "widgets",
+  "icon": "video-alt3",
+  "description": "A film's showtimes by day and theater, with links to buy tickets on Ingresso.com.",
+  "textdomain": "wp-ingresso",
+  "attributes": {
+    "filmId": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "wp-ingresso-styles"
+}

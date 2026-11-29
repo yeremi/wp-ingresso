@@ -40,10 +40,10 @@ After that, make sure to activate the plugin from your WordPress dashboard.
 ## FAQ
 
 1. **How do I customize the frontend output?**
-   Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php` for `/cinema`, `template-ingresso-event.php` for a film page) into a `wp-ingresso/` folder in your theme, e.g. `my-theme/wp-ingresso/template-ingresso-event.php`, then customize the HTML as needed. A child theme's copy wins over the parent theme's. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter. The sections of `/cinema` (highlights, now playing, coming soon, and the empty state) are in `templates/parts/`; override one in `wp-ingresso/parts/<name>.php` to change it on the page and in its block.
+   Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php` for `/cinema`, `template-ingresso-event.php` for a film page) into a `wp-ingresso/` folder in your theme, e.g. `my-theme/wp-ingresso/template-ingresso-event.php`, then customize the HTML as needed. A child theme's copy wins over the parent theme's. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter. The sections of `/cinema` (highlights, now playing, coming soon, and the empty state) and of a film page (film details, showtimes, film unavailable) are in `templates/parts/`; override one in `wp-ingresso/parts/<name>.php` to change it on the page and in its block.
 
 2. **Can I show the movie lists on other pages?**  
-   Yes. Add the *Now playing*, *Coming soon* or *Highlights* block (Widgets category) to any post, page or template, and choose how many movies it shows.
+   Yes. Add the *Now playing*, *Coming soon* or *Highlights* block (Widgets category) to any post, page or template, and choose how many movies it shows. The *Film details* and *Showtimes* blocks show one film: set its Ingresso ID, or leave it empty to show the film of the current `/cinema/{id}` page.
 
 3. **Can I use this plugin on multisite installations?**  
    Yes, this plugin is compatible with WordPress multisite.

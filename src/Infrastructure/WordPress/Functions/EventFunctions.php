@@ -56,19 +56,23 @@ class EventFunctions
         );
     }
 
-    public static function getOne(): Event
+    /**
+     * @param string|null $eventId A film id, or null for the film of the current /cinema/{id} page.
+     */
+    public static function getOne(?string $eventId = null): Event
     {
         if (!has_filter(self::FILTER_EVENT_GET_ONE)) {
             return new Event();
         }
 
-        $eventId = get_query_var('film_id');
-        if (!RouteParameter::isValidId($eventId)) {
+        /** @var mixed $filmId Query vars can be anything ($_GET overrides them). */
+        $filmId = $eventId ?? get_query_var('film_id');
+        if (!RouteParameter::isValidId($filmId)) {
             return new Event();
         }
 
         return FilterResult::instance(
-            apply_filters(self::FILTER_EVENT_GET_ONE, $eventId),
+            apply_filters(self::FILTER_EVENT_GET_ONE, $filmId),
             Event::class,
             self::FILTER_EVENT_GET_ONE
         ) ?? new Event();

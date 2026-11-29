@@ -37,7 +37,13 @@ class BlockMetadataTest extends TestCase
         // ignoring ingresso_enqueue_styles: render() enqueues it instead.
         self::assertArrayNotHasKey('style', $metadata);
         self::assertSame('wp-ingresso-styles', $metadata['editorStyle']);
-        self::assertSame(BlocksRegistration::DEFAULT_COUNTS[$folder], $metadata['attributes']['count']['default']);
+        if (isset(BlocksRegistration::DEFAULT_COUNTS[$folder])) {
+            self::assertSame(BlocksRegistration::DEFAULT_COUNTS[$folder], $metadata['attributes']['count']['default']);
+            return;
+        }
+
+        // Film blocks: no id means the film of the current /cinema/{id} page.
+        self::assertSame(['type' => 'string', 'default' => ''], $metadata['attributes']['filmId']);
     }
 
     /**

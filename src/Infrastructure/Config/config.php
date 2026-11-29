@@ -117,7 +117,7 @@ return [
     }),
     ScriptsRegistration::class => autowire(ScriptsRegistration::class),
     RewriteRule::class . 'Film' => factory(
-        static fn (): RewriteRule => new RewriteRule(PluginUrls::BASE . '/([a-zA-Z0-9-]+)', 'film_id')
+        static fn (): RewriteRule => new RewriteRule(PluginUrls::FILM_PATTERN, 'film_id')
     ),
     RewriteRule::class . 'Cinema' => factory(
         static fn (): RewriteRule => new RewriteRule(PluginUrls::BASE, 'cinema_page', 'true')

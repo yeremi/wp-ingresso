@@ -48,4 +48,19 @@ class EventFunctionsTest extends TestCase
 
         self::assertSame('', EventFunctions::getOne()->getId());
     }
+
+    public function testAnExplicitIdIsUsedInsteadOfTheQueryVar(): void
+    {
+        expect('get_query_var')->never();
+        expectApplied(EventFunctions::FILTER_EVENT_GET_ONE)->once()->with('42')->andReturn(new Event(id: '42'));
+
+        self::assertSame('42', EventFunctions::getOne('42')->getId());
+    }
+
+    public function testAnInvalidExplicitIdIsNotQueried(): void
+    {
+        expectApplied(EventFunctions::FILTER_EVENT_GET_ONE)->never();
+
+        self::assertSame('', EventFunctions::getOne('../42')->getId());
+    }
 }
