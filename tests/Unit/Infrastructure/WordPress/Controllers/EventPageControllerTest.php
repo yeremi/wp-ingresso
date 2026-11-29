@@ -38,6 +38,25 @@ class EventPageControllerTest extends ControllerTestCase
         $this->assertNotFoundQuery();
     }
 
+    public function testOnABlockThemeAnUnknownFilmIsStillNotFound(): void
+    {
+        when('wp_is_block_theme')->justReturn(true);
+        $this->wp->matched_rule = $this->rewriteRule->getRegex();
+        $this->queryVar('film_id', '999999');
+        $this->fetchEvents->method('isUnknown')->willReturn(true);
+        $this->expectNotFound();
+
+        self::assertSame(self::NOT_FOUND_TEMPLATE, $this->controller()->handleTemplate('/wp-includes/template-canvas.php'));
+    }
+
+    public function testTheFilmBlockTemplateComesFirstOnTheFilmRoute(): void
+    {
+        $this->wp->matched_rule = $this->rewriteRule->getRegex();
+        when('wp_is_block_theme')->justReturn(true);
+
+        self::assertSame(['wp-ingresso-film.php', 'index.php'], $this->controller()->preferBlockTemplate(['index.php']));
+    }
+
     public function testAFailedLookupStillRendersThePage(): void
     {
         // isUnknown() is false when the API failed: the template shows its empty state, not a 404.

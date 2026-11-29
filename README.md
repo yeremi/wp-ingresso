@@ -45,13 +45,16 @@ After that, make sure to activate the plugin from your WordPress dashboard.
 2. **Can I show the movie lists on other pages?**  
    Yes. Add the *Now playing*, *Coming soon* or *Highlights* block (Widgets category) to any post, page or template, and choose how many movies it shows. The *Film details* and *Showtimes* blocks show one film: set its Ingresso ID, or leave it empty to show the film of the current `/cinema/{id}` page.
 
-3. **Can I use this plugin on multisite installations?**  
+3. **Does it work with block themes?**  
+   Yes. On a block theme, `/cinema` and `/cinema/{id}` use the plugin's *Cinema* and *Cinema: film* templates (Appearance → Editor → Templates), built from its blocks inside your theme's header and footer; edit them there. The PHP templates and their overrides only apply to classic themes; overrides of `templates/parts/` apply to both. The templates use your theme's `header` and `footer` template parts; if your theme names them differently, pick them when editing the template.
+
+4. **Can I use this plugin on multisite installations?**  
    Yes, this plugin is compatible with WordPress multisite.
 
-4. **Does it support caching?**  
+5. **Does it support caching?**  
    Yes. The movie lists (the endpoints built from your settings) are cached for 10 minutes (change it with the `ingresso_cache_ttl` filter, in seconds, up to 12 hours; 0 turns it off), and a cached copy is shown while the Ingresso API is unavailable. Pages for a single movie and its showtimes are always fetched live. Use *Settings → Ingresso → Clear cache* to fetch fresh data right away.
 
-5. **Can I extend the plugin for more external APIs?**  
+6. **Can I extend the plugin for more external APIs?**  
    No, the plugin works only with Ingresso.com API client.
 
 ---

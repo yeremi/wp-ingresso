@@ -37,8 +37,14 @@ class BlockMetadataTest extends TestCase
         // ignoring ingresso_enqueue_styles: render() enqueues it instead.
         self::assertArrayNotHasKey('style', $metadata);
         self::assertSame('wp-ingresso-styles', $metadata['editorStyle']);
+        // The block templates hide all but one empty notice.
+        self::assertSame(['type' => 'boolean', 'default' => false], $metadata['attributes']['hideWhenEmpty']);
         if (isset(BlocksRegistration::DEFAULT_COUNTS[$folder])) {
             self::assertSame(BlocksRegistration::DEFAULT_COUNTS[$folder], $metadata['attributes']['count']['default']);
+            return;
+        }
+
+        if ($folder === 'no-movies') {
             return;
         }
 

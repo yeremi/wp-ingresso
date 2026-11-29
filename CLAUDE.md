@@ -8,7 +8,7 @@ Custom WordPress plugin (PHP ^8.2, PHP-DI) built on my libraries `yeremi/route-m
 - `composer psalm-check` — Psalm
 - `composer rector-check` / `composer rector-fix` — Rector
 - `npm run build` — production build (`build.sh`); `npm run dev:js` / `npm run dev:scss` — watch
-- `npx wp-env start` — local WordPress
+- `npx wp-env start` — local WordPress 6.7 on http://localhost:8890 (admin/password); block theme Twenty Twenty-Five by default, classic theme Twenty Twenty-One installed. The Ingresso API is geo-blocked outside Brazil, so the pages show their empty states.
 
 CI (`quality-assurance.yml`) uses inpsyde reusable workflows for coding standards, static analysis and unit tests — run `composer cs-check`, `composer psalm-check` and `composer test` before finishing.
 If a bug comes from route-mapper or schema-mapper, fix it in that library instead of working around it here.

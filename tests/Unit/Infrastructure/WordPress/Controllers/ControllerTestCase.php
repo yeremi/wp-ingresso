@@ -53,6 +53,8 @@ abstract class ControllerTestCase extends TestCase
 
         when('get_404_template')->justReturn(self::NOT_FOUND_TEMPLATE);
         when('did_action')->justReturn(0);
+        // Classic theme unless a test says otherwise.
+        when('wp_is_block_theme')->justReturn(false);
     }
 
     protected function tearDown(): void

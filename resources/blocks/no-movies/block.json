@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ingresso/no-movies",
+	"title": "No movies notice",
+	"category": "widgets",
+	"icon": "info-outline",
+	"description": "Shows the \"no movies\" notice only when the highlights, now playing and coming soon lists are all empty, as /cinema does.",
+	"textdomain": "wp-ingresso",
+	"attributes": {
+		"hideWhenEmpty": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "wp-ingresso-styles"
+}

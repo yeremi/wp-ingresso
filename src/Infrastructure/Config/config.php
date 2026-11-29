@@ -41,6 +41,7 @@ use Yeremi\Ingresso\Presentation\Admin\SettingsManagerManager;
 use Yeremi\Ingresso\Presentation\Admin\SettingsPage;
 use Yeremi\Ingresso\Presentation\Admin\TemplateRendererFactory;
 use Yeremi\Ingresso\Presentation\Blocks\BlocksRegistration;
+use Yeremi\Ingresso\Presentation\Blocks\BlockTemplates;
 use Yeremi\Ingresso\Presentation\Frontend\ScriptsRegistration;
 use Yeremi\Ingresso\Presentation\Frontend\StylesRegistration;
 use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
@@ -110,6 +111,11 @@ return [
      * Frontend
      */
     StylesRegistration::class => autowire(StylesRegistration::class),
+    BlockTemplates::class => factory(static function (): BlockTemplates {
+        $templates = new BlockTemplates();
+        $templates->register();
+        return $templates;
+    }),
     BlocksRegistration::class => factory(static function (): BlocksRegistration {
         $blocks = new BlocksRegistration();
         $blocks->register();
