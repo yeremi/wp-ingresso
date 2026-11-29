@@ -68,7 +68,8 @@ composer cs-check        # coding standards (inpsyde/php-coding-standards)
 composer psalm-check     # static analysis
 composer rector-check    # Rector
 npm run build:blocks     # build the blocks (resources/blocks → assets/blocks, committed)
-npx wp-env start         # local WordPress 6.7 on http://localhost:8890 (admin / password)
+npm run env:start        # local WordPress 6.7 on http://localhost:8890 (admin / password); env:stop to stop
+npx wp-env run cli wp …  # WP-CLI in it (@wordpress/env is a dev dependency, so npx wp-env works)
 ```
 
 In wp-env the plugin works with real data without a Brazilian connection: a mu-plugin that only
@@ -77,6 +78,22 @@ with their statuses (an unknown film is a 404), and fills in the settings they w
 (city 1, partnership `home`, theater 413) when none are saved. Open http://localhost:8890/cinema/.
 Only the recorded film (1819, Spartacus) has showtimes; other film pages show "No showtimes are
 available", as the API does for a film without sessions.
+
+If film pages say "This movie is not available right now" and the lists show only a cached copy
+(or nothing), the mu-plugin isn't loaded. Check with:
+
+```
+npx wp-env run cli ls wp-content/mu-plugins   # lists ingresso-api-fixtures.php when it works
+```
+
+An empty folder means the Docker mount went stale: checking out a commit without
+`tests/WpEnv/mu-plugins/` (anything before it was added) and coming back makes git delete and
+recreate the folder, and the running containers keep the deleted one. Restart wp-env; `start`
+alone keeps the running containers, and the database is kept either way:
+
+```
+npx wp-env stop && npx wp-env start
+```
 
 ### Real API fixtures
 

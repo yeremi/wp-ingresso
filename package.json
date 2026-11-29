@@ -21,9 +21,12 @@
 		"dev:scss": "tailwindcss -i ./resources/scss/frontend.scss -o ./assets/css/wp-ingresso-styles.css",
 		"dev:js": "webpack --watch",
 		"build:blocks": "wp-scripts build --config node_modules/@wordpress/scripts/config/webpack.config.js --webpack-src-dir=resources/blocks --output-path=assets/blocks",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
 		"build": "bash ./build.sh"
 	},
 	"devDependencies": {
+		"@wordpress/env": "^11.17.0",
 		"@wordpress/scripts": "^30.6.0",
 		"autoprefixer": "^10.4.20",
 		"css-loader": "^7.1.2",
