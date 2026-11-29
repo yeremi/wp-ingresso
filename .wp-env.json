@@ -11,6 +11,9 @@
   "themes": [
     "https://downloads.wordpress.org/theme/twentytwentyone.zip"
   ],
+  "mappings": {
+    "wp-content/mu-plugins": "./tests/WpEnv/mu-plugins"
+  },
   "env": {
     "development": {
       "config": {
