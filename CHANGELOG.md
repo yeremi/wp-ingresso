@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix: film links on `/cinema` are built from the site URL. They no longer depend on the current request, so `/cinema/` no longer gives `/cinema//123` and `/cinema/?utm_source=x` no longer gives a link back to the listing (ING-23).
+- Fix: a film the Ingresso API doesn't know (a 404 from the API) now returns the theme's 404 page with status 404 instead of an empty page with status 200, also for HEAD requests. A failed request (timeout, 5xx) still shows the page's empty state. Checking the film and rendering it share one API request (ING-43).
+- Fix: the plugin's pages are no longer treated as the blog index: `is_home()` is false there, the main query no longer loads posts, and WordPress's own 404 handling leaves them alone (ING-44).
 - Fix: the film page's banner no longer prints the poster URL unquoted in a `style` attribute, where a URL containing `)` or `;` from the API could add CSS declarations. The URL is now quoted and passed through `esc_url_raw()`, so it can't end the `url()` or add declarations, and non-http schemes such as `javascript:` are dropped (ING-37).
 - Internal: eight lists of `ShowtimeByTheater`, `ShowtimeByTheaterEvent` and `GenericTheaterSessionType` were declared without `isArray: true`, so these value objects couldn't be mapped when the lists had items. Nothing in the plugin uses them yet. A test now checks the `#[ApiSchema]` declarations of every value object. Requires `yeremi/schema-mapper` 2.1.1, which reports such declarations clearly (ING-42).
 - Fix: one malformed movie (or image, showtime, …) inside a list from the Ingresso API no longer empties the whole section, such as "now playing" or "coming soon". It is dropped and logged with its position in the response, and the other items are shown. Requires `yeremi/schema-mapper` 2.1 (ING-35).

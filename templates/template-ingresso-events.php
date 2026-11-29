@@ -8,12 +8,9 @@ use Yeremi\Ingresso\Domain\ValueObject\Highlight;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\EventFunctions;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\TemplatesFunctions;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
+use Yeremi\Ingresso\Infrastructure\WordPress\Routing\PluginUrls;
 
-$currentUrl = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-
-/**
- * Highlights
- */
+// Highlights
 $highlights = TemplatesFunctions::getHighlightsByCityAndPartnership();
 if (is_array($highlights)) {
     // A highlight without an event (partial API data) has nothing to show.
@@ -63,7 +60,7 @@ get_header();
                     </figure>
                     <?php if ($event->isPlaying()) { ?>
                         <a class="hover:wp-ingresso-bg-gray-300 wp-ingresso-block wp-ingresso-no-underline wp-ingresso-text-center wp-ingresso-bg-gray-600 wp-ingresso-p-8 wp-ingresso-text-black"
-                            href="<?php echo esc_url($currentUrl . '/' . $event->getId()); ?>">
+                            href="<?php echo esc_url(PluginUrls::film($event->getId())); ?>">
                             <?php echo esc_html__('Upcoming Showtimes', 'wp-ingresso')?>
                         </a>
                     <?php } ?>
@@ -90,7 +87,7 @@ get_header();
                             $rateValue = (int) filter_var($now->getContentRating(), FILTER_SANITIZE_NUMBER_INT);
                             ?>
                             <a class="hover:wp-ingresso-bg-white wp-ingresso-no-underline wp-ingresso-text-center wp-ingresso-bg-gray-50 wp-ingresso-p-6 wp-ingresso-flex wp-ingresso-items-center wp-ingresso-justify-normal wp-ingresso-text-black"
-                                href="<?php echo esc_url($currentUrl . '/' . $now->getId()); ?>">
+                                href="<?php echo esc_url(PluginUrls::film($now->getId())); ?>">
                                 <span class=" wp-ingresso-leading-loose wp-ingresso-mr-6 wp-ingresso-text-center  wp-ingresso-w-12 wp-ingresso-h-12 wp-ingresso-border-solid wp-ingresso-rounded-md wp-ingresso-border wp-ingresso-inline-block wp-ingresso-border-gray-600 wp-ingresso-text-2xl">
                                     <?php echo esc_html($rateValue === 0 ? 'L' : (string) $rateValue); ?>
                                 </span>

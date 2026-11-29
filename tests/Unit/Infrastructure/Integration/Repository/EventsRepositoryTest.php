@@ -6,6 +6,8 @@ namespace Yeremi\Ingresso\Tests\Unit\Infrastructure\Integration\Repository;
 
 use Yeremi\Ingresso\Domain\ValueObject\Event;
 use Yeremi\Ingresso\Domain\ValueObject\EventList;
+use Yeremi\Ingresso\Infrastructure\API\ApiFailure;
+use Yeremi\Ingresso\Infrastructure\API\ApiResponse;
 use Yeremi\Ingresso\Infrastructure\Integration\Repository\EventsRepository;
 
 /**
@@ -27,6 +29,41 @@ class EventsRepositoryTest extends RepositoryTestCase
 
         $this->assertSame($event, $repository->fetchOne('event-1'));
         $this->assertRequestedEndpoint('/events/event-1/partnership/' . self::PARTNERSHIP);
+    }
+
+    public function testTheExistenceCheckAndTheTemplateShareOneRequest(): void
+    {
+        $this->normalizer->method('normalize')->willReturn(new Event('event-1'));
+        $repository = $this->createRepository(EventsRepository::class, ['id' => 'event-1']);
+
+        self::assertFalse($repository->isUnknownEvent('event-1'));
+        self::assertInstanceOf(Event::class, $repository->fetchOne('event-1'));
+        self::assertCount(1, $this->requestedEndpoints);
+
+        $repository->fetchOne('event-2');
+        self::assertCount(2, $this->requestedEndpoints);
+    }
+
+    /**
+     * @dataProvider provideLookupFailures
+     */
+    public function testOnlyANotFoundAnswerMakesAnEventUnknown(ApiFailure $failure, bool $unknown): void
+    {
+        /** @var EventsRepository $repository */
+        $repository = $this->createRepository(EventsRepository::class, [], [], ApiResponse::failure($failure, 500));
+
+        self::assertSame($unknown, $repository->isUnknownEvent('event-1'));
+        self::assertNull($repository->fetchOne('event-1'));
+    }
+
+    /**
+     * @return iterable<string, array{ApiFailure, bool}>
+     */
+    public static function provideLookupFailures(): iterable
+    {
+        foreach (ApiFailure::cases() as $failure) {
+            yield $failure->name => [$failure, $failure === ApiFailure::NotFound];
+        }
     }
 
     /**

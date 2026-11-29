@@ -66,16 +66,19 @@ abstract class AbstractRepository
      *                           it may be cached, and a 404 points to a wrong setting, so it is
      *                           logged. False when a parameter comes from the visitor (e.g. an
      *                           event id): never cached, and a 404 just means "unknown id".
+     * @param ApiFailure|null $failure Set to why the request failed, or null when it returned data
+     *                                 (or the route couldn't be built).
      * @return T|null
      */
     protected function fetchObject(
         string $methodName,
         array $parameters,
         string $targetClass,
-        bool $settingsOnly = true
+        bool $settingsOnly = true,
+        ?ApiFailure &$failure = null
     ): ?object {
 
-        $response = $this->fetch($methodName, $parameters, $settingsOnly, ApiShape::Object);
+        $response = $this->fetch($methodName, $parameters, $settingsOnly, ApiShape::Object, $failure);
         if ($response === []) {
             return null;
         }
@@ -173,8 +176,15 @@ abstract class AbstractRepository
      * @param array<string, string> $parameters
      * @return array<array-key, mixed>
      */
-    private function fetch(string $methodName, array $parameters, bool $settingsOnly, ApiShape $shape): array
-    {
+    private function fetch(
+        string $methodName,
+        array $parameters,
+        bool $settingsOnly,
+        ApiShape $shape,
+        ?ApiFailure &$failure = null
+    ): array {
+
+        $failure = null;
         $route = $this->route($methodName, $parameters);
         if ($route === null) {
             return [];

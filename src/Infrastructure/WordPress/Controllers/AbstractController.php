@@ -15,6 +15,9 @@ abstract class AbstractController
 {
     protected string $templateName = '';
 
+    /** Whether this request already got its 404 (status, headers and query). */
+    private bool $notFoundSent = false;
+
     public function __construct(
         private readonly RewriteRuleHandler $rewriteRuleHandler,
         private readonly RewriteRule $rewriteRule,
@@ -28,6 +31,49 @@ abstract class AbstractController
     {
         $this->rewriteRuleHandler->registerRule($this->rewriteRule)->init();
         add_filter('template_include', $this->handleTemplate(...));
+        add_action('parse_query', $this->markQuery(...));
+        add_filter('posts_pre_query', $this->skipPostsQuery(...), 10, 2);
+        add_filter('pre_handle_404', $this->skipDefault404(...));
+    }
+
+    /**
+     * The rule's target (`index.php?film_id=…`) sets no WordPress query flag, so WordPress
+     * would treat the page as the blog index: themes and SEO plugins would see is_home().
+     */
+    public function markQuery(WP_Query $query): void
+    {
+        if ($query->is_main_query() && $this->matchesOwnRule()) {
+            $query->is_home = false;
+        }
+    }
+
+    /**
+     * The plugin's pages show API data, never posts: don't query the posts table.
+     */
+    public function skipPostsQuery(mixed $posts, WP_Query $query): mixed
+    {
+        if (!$query->is_main_query() || !$this->matchesOwnRule()) {
+            return $posts;
+        }
+
+        return [];
+    }
+
+    /**
+     * Without posts and without is_home(), WordPress would answer 404 on its own: decide here
+     * instead. This also runs for HEAD requests, which exit before template_include.
+     */
+    public function skipDefault404(mixed $preempt): mixed
+    {
+        if (!$this->matchesOwnRule()) {
+            return $preempt;
+        }
+
+        if ($this->isNotFoundRequest()) {
+            $this->sendNotFound();
+        }
+
+        return true;
     }
 
     public function handleTemplate(string $template): string
@@ -37,10 +83,10 @@ abstract class AbstractController
             return $template;
         }
 
-        // $_GET overrides the value the rule captured, so it can still be empty or an array.
-        $value = get_query_var($this->rewriteRule->getQueryVar());
-        if (!is_string($value) || $value === '' || !$this->isValidQueryValue($value)) {
-            return $this->notFound($template);
+        if ($this->isNotFoundRequest()) {
+            $this->sendNotFound();
+            $notFoundTemplate = get_404_template();
+            return $notFoundTemplate ?: $template;
         }
 
         // template_include normally runs before wp_head, where the styles are enqueued.
@@ -65,6 +111,14 @@ abstract class AbstractController
         return true;
     }
 
+    /**
+     * Whether the data source answered that `$value` doesn't exist, e.g. an unknown film id.
+     */
+    protected function isUnknownResource(string $value): bool
+    {
+        return false;
+    }
+
     private function matchesOwnRule(): bool
     {
         if (!isset($GLOBALS['wp']) || !$GLOBALS['wp'] instanceof WP) {
@@ -74,8 +128,27 @@ abstract class AbstractController
         return $GLOBALS['wp']->matched_rule === $this->rewriteRule->getRegex();
     }
 
-    private function notFound(string $template): string
+    /**
+     * An invalid query var value, or one the data source doesn't know.
+     */
+    private function isNotFoundRequest(): bool
     {
+        // $_GET overrides the value the rule captured, so it can still be empty or an array.
+        $value = get_query_var($this->rewriteRule->getQueryVar());
+        if (!is_string($value) || $value === '' || !$this->isValidQueryValue($value)) {
+            return true;
+        }
+
+        return $this->isUnknownResource($value);
+    }
+
+    private function sendNotFound(): void
+    {
+        if ($this->notFoundSent) {
+            return;
+        }
+
+        $this->notFoundSent = true;
         if (isset($GLOBALS['wp_query']) && $GLOBALS['wp_query'] instanceof WP_Query) {
             $GLOBALS['wp_query']->set_404();
             // set_404() resets the flags but keeps the posts the main query found.
@@ -85,8 +158,5 @@ abstract class AbstractController
 
         status_header(404);
         nocache_headers();
-
-        $notFoundTemplate = get_404_template();
-        return $notFoundTemplate ?: $template;
     }
 }

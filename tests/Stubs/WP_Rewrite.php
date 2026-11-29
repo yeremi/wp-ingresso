@@ -12,5 +12,8 @@ if (!class_exists('WP_Rewrite', false)) {
     {
         /** @var array<string, string> */
         public array $extra_rules_top = [];
+
+        /** 'index.php/' with PATHINFO permalinks, '' otherwise. */
+        public string $root = '';
     }
 }
