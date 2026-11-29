@@ -242,6 +242,10 @@
   height: 2rem;
 }
 
+.wp-ingresso-h-auto {
+  height: auto;
+}
+
 .wp-ingresso-h-full {
   height: 100%;
 }

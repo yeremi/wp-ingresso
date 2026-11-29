@@ -79,6 +79,14 @@ with their statuses (an unknown film is a 404), and fills in the settings they w
 Only the recorded film (1819, Spartacus) has showtimes; other film pages show "No showtimes are
 available", as the API does for a film without sessions.
 
+Ingresso's image CDN is geo-blocked too, so the mu-plugin points every image in the responses
+(films, theaters) to a placeholder it serves itself: an SVG in the image's proportions (2:3
+posters, 16:9 banners) with the film's title on it. From Brazil, keep the real images with
+`npx wp-env run cli wp config set WP_INGRESSO_REAL_IMAGES true --raw`.
+
+The lists are cached for up to a day, so after switching (or after first pulling this change into
+a running wp-env) clear them: `npx wp-env run cli wp transient delete --all`.
+
 If film pages say "This movie is not available right now" and the lists show only a cached copy
 (or nothing), the mu-plugin isn't loaded. Check with:
 

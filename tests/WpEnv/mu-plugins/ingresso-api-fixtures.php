@@ -5,6 +5,8 @@
  * Description: Answers Ingresso API requests with the plugin's recorded responses
  * (tests/Fixtures/IngressoApi), so it works locally without a Brazilian connection.
  * Mapped by .wp-env.json; never shipped; only active when WP_ENVIRONMENT_TYPE is "local".
+ * Images (films, theaters) point to placeholders served here (Ingresso's image CDN is geo-blocked too);
+ * define('WP_INGRESSO_REAL_IMAGES', true) keeps the real image URLs.
  */
 
 declare(strict_types=1);
@@ -26,8 +28,22 @@ if ($wpIngressoFixtureIndex === null) {
 $wpIngressoFixturesDir = dirname($wpIngressoFixtureIndex);
 require_once dirname($wpIngressoFixturesDir, 3) . '/tests/WpEnv/IngressoApiFixtures.php';
 
+// A placeholder image: an SVG with the film's title, at /?wp-ingresso-placeholder=<type>&title=<title>.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public, read-only image.
+$wpIngressoPlaceholder = IngressoApiFixtures::placeholderResponse($_GET);
+if ($wpIngressoPlaceholder !== null) {
+    header('Content-Type: image/svg+xml; charset=utf-8');
+    // Never cached, so a changed placeholder shows on the next reload.
+    header('Cache-Control: no-cache');
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by placeholderSvg().
+    echo $wpIngressoPlaceholder;
+    exit;
+}
+
+$wpIngressoPlaceholders = defined('WP_INGRESSO_REAL_IMAGES') && WP_INGRESSO_REAL_IMAGES ? null : home_url('/');
+
 try {
-    $wpIngressoFixtures = new IngressoApiFixtures($wpIngressoFixturesDir);
+    $wpIngressoFixtures = new IngressoApiFixtures($wpIngressoFixturesDir, $wpIngressoPlaceholders);
 } catch (JsonException $error) {
     error_log('[wp-ingresso] Ingresso API fixtures: broken index.json (' . $error->getMessage() . '): the real API is used.');
     return;
