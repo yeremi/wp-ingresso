@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Yeremi\Ingresso\Domain\ValueObject\GenericSession;
 use Yeremi\Ingresso\Domain\ValueObject\GenericSessionSessionType;
 use Yeremi\Ingresso\Domain\ValueObject\GenericTheaterRoom;
-use Yeremi\Ingresso\Domain\ValueObject\ShowTimeByMovie;
 use Yeremi\Ingresso\Domain\ValueObject\SimplifiedTheater;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\EventFunctions;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
@@ -127,7 +126,6 @@ $posterStyle = Helper::backgroundImageStyle($posterLandscape);
                     </p>
                 <?php }
                 foreach ($sessions as $sessionEventPartnership) {
-                    /** @var ShowTimeByMovie $sessionEventPartnership */
                     // Invalid sessions are dropped while mapping; skip theaters, and days, left with none.
                     $theaters = array_filter(
                         $sessionEventPartnership->getTheaters(),

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Yeremi\Ingresso\Domain\ValueObject\Event;
-use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\Highlight;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\EventFunctions;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\TemplatesFunctions;
@@ -11,16 +10,12 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\PluginUrls;
 
 // Highlights
-$highlights = TemplatesFunctions::getHighlightsByCityAndPartnership();
-if (is_array($highlights)) {
-    // A highlight without an event (partial API data) has nothing to show.
-    $highlights = array_values(array_filter(
-        $highlights,
-        static fn (mixed $highlight): bool => $highlight instanceof Highlight
-            && $highlight->getEvent() instanceof Event
-    ));
-}
-if (is_array($highlights) and count($highlights) > 0) {
+// A highlight without an event (partial API data) has nothing to show.
+$highlights = array_values(array_filter(
+    TemplatesFunctions::getHighlightsByCityAndPartnership(),
+    static fn (Highlight $highlight): bool => $highlight->getEvent() instanceof Event
+));
+if ($highlights !== []) {
     mt_srand((int) microtime(true));
     shuffle($highlights);
     $highlights = array_slice($highlights, 0, 3);
@@ -28,16 +23,16 @@ if (is_array($highlights) and count($highlights) > 0) {
 /**
  * Now Playing
  */
-$nowPlaying = (array) TemplatesFunctions::getNowPlayingByCityAndPartnership();
+$nowPlaying = TemplatesFunctions::getNowPlayingByCityAndPartnership();
 /**
  * Coming Soon
  */
-$comingSoon = array_slice((array) TemplatesFunctions::getSoon(), 0, 36);
+$comingSoon = array_slice(TemplatesFunctions::getSoon(), 0, 36);
 
 get_header();
 ?>
 <div class="wp-ingresso">
-<?php if (is_array($highlights) && $highlights !== []) { ?>
+<?php if ($highlights !== []) { ?>
 <div class="wp-ingresso-px-20 wp-ingresso-py-32 wp-ingresso-bg-gray-900">
     <div class="wp-ingresso-block">
         <h2 class="wp-ingresso-text-gray-100 wp-ingresso-mt-0 wp-ingresso-mb-28 wp-ingresso-text-center">
@@ -45,13 +40,9 @@ get_header();
         </h2>
         <div class="wp-ingresso-grid wp-ingresso-grid-cols-1 md:wp-ingresso-grid-cols-2 lg:wp-ingresso-grid-cols-3 wp-ingresso-gap-20">
             <?php
-            /** @var Highlight[] $highlights */
             foreach ($highlights as $highlight) {
+                /** @var Event $event Highlights without an event were filtered out above. */
                 $event = $highlight->getEvent();
-                if (!$event instanceof Event) {
-                    continue;
-                }
-
                 $posterPortrait = EventFunctions::getPoster($event, Helper::getPosterPortrait()); ?>
                 <div class="wp-ingresso-rounded-lg wp-ingresso-overflow-hidden">
                     <figure>
@@ -70,7 +61,7 @@ get_header();
     </div>
 </div>
 <?php } ?>
-<?php if ($nowPlaying) { ?>
+<?php if ($nowPlaying !== []) { ?>
 <div class="wp-ingresso-px-20 wp-ingresso-py-28 wp-ingresso-bg-gray-100">
     <div class="wp-ingresso-flex wp-ingresso-justify-center wp-ingresso-flex-wrap">
         <div class="wp-ingresso-w-4/5">
@@ -103,7 +94,7 @@ get_header();
     </div>
 </div>
 <?php } ?>
-<?php if ($comingSoon) { ?>
+<?php if ($comingSoon !== []) { ?>
 <div class="wp-ingresso-p-20 wp-ingresso-bg-white">
     <div class="wp-ingresso-flex wp-ingresso-justify-center wp-ingresso-flex-wrap ">
         <div class="wp-ingresso-w-4/5 wp-ingresso-mb-20">
@@ -157,7 +148,7 @@ get_header();
     </div>
 </div>
 <?php } ?>
-<?php if ((!is_array($highlights) || $highlights === []) && !$nowPlaying && !$comingSoon) { ?>
+<?php if ($highlights === [] && $nowPlaying === [] && $comingSoon === []) { ?>
 <div class="wp-ingresso-px-20 wp-ingresso-py-28 wp-ingresso-text-center" role="status">
     <p><?php echo esc_html__('No movies are available right now. Please try again later.', 'wp-ingresso'); ?></p>
 </div>

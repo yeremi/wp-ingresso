@@ -15,53 +15,62 @@ class EventFunctions
 {
     use FilterName;
 
-    /**
-     * @return array|EventList
-     */
-    public static function getAllMovies(): array|EventList
+    public static function getAllMovies(): EventList
     {
-        if (has_filter(self::FILTER_EVENT_ALL_AVAILABLE)) {
-            /** @var EventList $response */
-            $response = apply_filters(self::FILTER_EVENT_ALL_AVAILABLE, false);
-            return $response;
+        if (!has_filter(self::FILTER_EVENT_ALL_AVAILABLE)) {
+            return new EventList();
         }
 
-        return [];
+        return FilterResult::instance(
+            apply_filters(self::FILTER_EVENT_ALL_AVAILABLE, false),
+            EventList::class,
+            self::FILTER_EVENT_ALL_AVAILABLE
+        ) ?? new EventList();
     }
 
     public static function getPoster(Event $event, ImageType $imageType = ImageType::POSTER_PORTRAIT): string
     {
-        if (has_filter(self::FILTER_EVENT_POSTER)) {
-            return (string) apply_filters(self::FILTER_EVENT_POSTER, $event, $imageType);
+        if (!has_filter(self::FILTER_EVENT_POSTER)) {
+            return '';
         }
 
-        return '';
+        return FilterResult::string(
+            apply_filters(self::FILTER_EVENT_POSTER, $event, $imageType),
+            self::FILTER_EVENT_POSTER
+        );
     }
 
-    public static function getTrailers(string $movie): array
+    /**
+     * @return list<Trailer>
+     */
+    public static function getTrailers(Event $event): array
     {
-        if (has_filter(self::FILTER_EVENT_TRAILER)) {
-            /** @var Trailer[] $response */
-            $response = apply_filters(self::FILTER_EVENT_TRAILER, $movie);
-            return $response;
+        if (!has_filter(self::FILTER_EVENT_TRAILER)) {
+            return [];
         }
 
-        return [];
+        return FilterResult::listOf(
+            apply_filters(self::FILTER_EVENT_TRAILER, $event),
+            Trailer::class,
+            self::FILTER_EVENT_TRAILER
+        );
     }
 
     public static function getOne(): Event
     {
-        if (has_filter(self::FILTER_EVENT_GET_ONE)) {
-            $eventId = get_query_var('film_id');
-            if (!RouteParameter::isValidId($eventId)) {
-                return new Event();
-            }
-
-            /** @var Event $response */
-            $response = apply_filters(self::FILTER_EVENT_GET_ONE, $eventId);
-            return $response;
+        if (!has_filter(self::FILTER_EVENT_GET_ONE)) {
+            return new Event();
         }
 
-        return new Event();
+        $eventId = get_query_var('film_id');
+        if (!RouteParameter::isValidId($eventId)) {
+            return new Event();
+        }
+
+        return FilterResult::instance(
+            apply_filters(self::FILTER_EVENT_GET_ONE, $eventId),
+            Event::class,
+            self::FILTER_EVENT_GET_ONE
+        ) ?? new Event();
     }
 }
