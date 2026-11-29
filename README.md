@@ -68,7 +68,8 @@ composer cs-check        # coding standards (inpsyde/php-coding-standards)
 composer psalm-check     # static analysis
 composer rector-check    # Rector
 npm run build:blocks     # build the blocks (resources/blocks → assets/blocks, committed)
-npx wp-env start         # local WordPress 6.7 on http://localhost:8890 (admin / password)
+npm run env:start        # local WordPress 6.7 on http://localhost:8890 (admin / password); env:stop to stop
+npx wp-env run cli wp …  # WP-CLI in it (@wordpress/env is a dev dependency, so npx wp-env works)
 ```
 
 In wp-env the plugin works with real data without a Brazilian connection: a mu-plugin that only
