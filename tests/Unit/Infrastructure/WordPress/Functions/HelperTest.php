@@ -216,6 +216,8 @@ class HelperTest extends TestCase
         yield 'Livre' => [' livre ', 0];
         yield 'number' => ['14', 14];
         yield 'with anos' => ['16 anos', 16];
+        // Seen in real responses (2 of 76 city events).
+        yield 'self-rated' => ['A12', 12];
         yield 'empty' => ['', null];
         yield 'placeholder' => ['Verifique a classificação', null];
         yield 'range' => ['14-16', null];

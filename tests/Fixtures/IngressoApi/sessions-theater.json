@@ -1,0 +1,4892 @@
+[
+  {
+    "date": "2026-11-29",
+    "dateFormatted": "29/11",
+    "dayOfWeek": "domingo",
+    "isToday": true,
+    "movies": [
+      {
+        "id": "29919",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Jogos Vorazes: Amanhecer Na Colheita",
+        "originalTitle": "The Hunger Games - Sunrise On The Reaping",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "159",
+        "contentRating": "16 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "jogos-vorazes-amanhecer-na-colheita",
+        "siteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=nnPC8ANGlGs",
+            "embeddedUrl": "//www.youtube.com/embed/nnPC8ANGlGs"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=b4yrPntIWjQ",
+            "embeddedUrl": "//www.youtube.com/embed/b4yrPntIWjQ"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=QeKUzKn5O1I",
+            "embeddedUrl": "//www.youtube.com/embed/QeKUzKn5O1I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=JxTJYPApzYc",
+            "embeddedUrl": "//www.youtube.com/embed/JxTJYPApzYc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=LEha328TNz8",
+            "embeddedUrl": "//www.youtube.com/embed/LEha328TNz8"
+          }
+        ],
+        "genres": [
+          "Ação",
+          "Aventura"
+        ],
+        "ratingDescriptors": [
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência",
+          "Violência contra vulnerável"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774715",
+                "boxOfficeId": "831aaa23-ebb1-497c-b640-9d62e2b7a057",
+                "eventBoxOfficeId": "6992",
+                "price": 61.61,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T20:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T20:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "time": "20:30",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774715&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 5 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774766",
+                "boxOfficeId": "6eedccc4-40eb-4e35-bd81-b2e9dfaccff5",
+                "eventBoxOfficeId": "6990",
+                "price": 61.61,
+                "room": "Sala 5 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T21:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T21:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583482",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774766&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 6 - VIP LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774420",
+                "boxOfficeId": "12608a9e-f1df-4c86-8023-5039f080827e",
+                "eventBoxOfficeId": "6990",
+                "price": 85.31,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T21:10:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T21:10:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "time": "21:10",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774420&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 4,
+          "name": "16 anos",
+          "label": "16",
+          "displayName": "16 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+          "color": "#EC1D25"
+        }
+      },
+      {
+        "id": "30202",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Os Farofeiros 3",
+        "originalTitle": "Os Farofeiros 3",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "102",
+        "contentRating": "12 anos",
+        "distributor": "Downtown Filmes",
+        "urlKey": "os-farofeiros-3",
+        "siteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/36c1b0fa-425a-456b-803f-c43906152ffe.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/75a055ee-569c-4371-913d-ddb0aefa0906.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=WmPomHPYsII",
+            "embeddedUrl": "//www.youtube.com/embed/WmPomHPYsII"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774462",
+                "boxOfficeId": "8236cb2f-cc44-4d33-b38c-04aee415be49",
+                "eventBoxOfficeId": "7027",
+                "price": 61.61,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T21:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T21:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774462&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "30651",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Entrando Numa Grande Fria",
+        "originalTitle": "Focker In-Law",
+        "movieIdUrl": "https://movieid.com/entrandonamaiorfria",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "105",
+        "contentRating": "12 anos",
+        "distributor": "Paramount",
+        "urlKey": "entrando-numa-grande-fria",
+        "siteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/af61855d-32f9-4064-94d9-f05d9f82224e.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/909d8bc4-2d66-4466-8586-784fe964bb84.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=hAAXyaFoWX8",
+            "embeddedUrl": "//www.youtube.com/embed/hAAXyaFoWX8"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=gYd_JVg1s3I",
+            "embeddedUrl": "//www.youtube.com/embed/gYd_JVg1s3I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=VEml3LoeP80",
+            "embeddedUrl": "//www.youtube.com/embed/VEml3LoeP80"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774720",
+                "boxOfficeId": "e468835a-b2a3-4dcd-91e2-92e8979dae21",
+                "eventBoxOfficeId": "7056",
+                "price": 61.61,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T19:15:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T19:15:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "time": "19:15",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774720&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87775302",
+                "boxOfficeId": "2319e4f1-f9db-4241-a0f4-1e1aa72d5b52",
+                "eventBoxOfficeId": "7056",
+                "price": 61.61,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T21:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T21:30:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775302&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "32254",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Eu Sou O Rocky",
+        "originalTitle": "I Play Rocky",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "128",
+        "contentRating": "12 anos",
+        "distributor": "Diamond",
+        "urlKey": "eu-sou-o-rocky",
+        "siteURL": "https://www.ingresso.com/filme/eu-sou-o-rocky?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/eu-sou-o-rocky?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/eu-sou-o-rocky?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/eu-sou-o-rocky?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/eu-sou-o-rocky/95f4371b-f598-41f3-a856-37dcff07c18a.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/eu-sou-o-rocky/a27e09b3-b9b6-44e3-8354-89e617a3f214.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=zGKLyfcnoGk",
+            "embeddedUrl": "//www.youtube.com/embed/zGKLyfcnoGk"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ONCSaHinZpI",
+            "embeddedUrl": "//www.youtube.com/embed/ONCSaHinZpI"
+          }
+        ],
+        "genres": [
+          "Biografia",
+          "Drama",
+          "Esporte"
+        ],
+        "ratingDescriptors": [
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 2 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774719",
+                "boxOfficeId": "559ab73c-0135-43fe-b565-66a8e785b5af",
+                "eventBoxOfficeId": "7034",
+                "price": 61.61,
+                "room": "Sala 2 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T22:00:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "22:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T22:00:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "22:00",
+                  "year": "2026"
+                },
+                "time": "22:00",
+                "defaultSector": "4583453",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774719&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "32983",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Enfeitiçadas: Bem-Vindos A Hexe",
+        "originalTitle": "Hexed",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "103",
+        "contentRating": "10 anos",
+        "distributor": "Disney",
+        "urlKey": "enfeiticadas-bem-vindos-a-hexe",
+        "siteURL": "https://www.ingresso.com/filme/enfeiticadas-bem-vindos-a-hexe?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/enfeiticadas-bem-vindos-a-hexe?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/enfeiticadas-bem-vindos-a-hexe?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/enfeiticadas-bem-vindos-a-hexe?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/d3ddd26a-3abf-45b5-929a-4a19fbcf7c76.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=p-oOE-EyFIM",
+            "embeddedUrl": "//www.youtube.com/embed/p-oOE-EyFIM"
+          }
+        ],
+        "genres": [
+          "Animação"
+        ],
+        "ratingDescriptors": [
+          "Temas Sensíveis",
+          "Violência Fantasiosa"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 2 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774746",
+                "boxOfficeId": "aac832fa-fea8-40a4-bd2e-71bc3b80710e",
+                "eventBoxOfficeId": "7064",
+                "price": 61.61,
+                "room": "Sala 2 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T19:40:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "19:40",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T19:40:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "19:40",
+                  "year": "2026"
+                },
+                "time": "19:40",
+                "defaultSector": "4583453",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774746&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 5 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775327",
+                "boxOfficeId": "2bcf34c1-2eea-4a92-be65-b660bc77dafd",
+                "eventBoxOfficeId": "7064",
+                "price": 61.61,
+                "room": "Sala 5 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-29T19:10:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "19:10",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-29T19:10:00-03:00",
+                  "isToday": true,
+                  "dayOfWeek": "domingo",
+                  "dayAndMonth": "29/11",
+                  "hour": "19:10",
+                  "year": "2026"
+                },
+                "time": "19:10",
+                "defaultSector": "4583482",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775327&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 29,
+          "name": "10 anos",
+          "label": "10",
+          "displayName": "10 anos",
+          "description": "Temas Sensíveis, Violência.",
+          "color": "#0095DA"
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "dateFormatted": "30/11",
+    "dayOfWeek": "segunda-feira",
+    "isToday": false,
+    "movies": [
+      {
+        "id": "29919",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Jogos Vorazes: Amanhecer Na Colheita",
+        "originalTitle": "The Hunger Games - Sunrise On The Reaping",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "159",
+        "contentRating": "16 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "jogos-vorazes-amanhecer-na-colheita",
+        "siteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=nnPC8ANGlGs",
+            "embeddedUrl": "//www.youtube.com/embed/nnPC8ANGlGs"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=b4yrPntIWjQ",
+            "embeddedUrl": "//www.youtube.com/embed/b4yrPntIWjQ"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=QeKUzKn5O1I",
+            "embeddedUrl": "//www.youtube.com/embed/QeKUzKn5O1I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=JxTJYPApzYc",
+            "embeddedUrl": "//www.youtube.com/embed/JxTJYPApzYc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=LEha328TNz8",
+            "embeddedUrl": "//www.youtube.com/embed/LEha328TNz8"
+          }
+        ],
+        "genres": [
+          "Ação",
+          "Aventura"
+        ],
+        "ratingDescriptors": [
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência",
+          "Violência contra vulnerável"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774390",
+                "boxOfficeId": "c4d59ce1-c84c-49ad-a03c-e02b9e56d361",
+                "eventBoxOfficeId": "6990",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T18:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "18:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T18:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "18:20",
+                  "year": "2026"
+                },
+                "time": "18:20",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774390&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775401",
+                "boxOfficeId": "5494aa3a-9d24-49f8-b69c-d7ff8837fd1d",
+                "eventBoxOfficeId": "6992",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T17:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "17:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T17:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "17:20",
+                  "year": "2026"
+                },
+                "time": "17:20",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775401&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774739",
+                "boxOfficeId": "19cb08e2-bfb8-461b-b36b-2f4887c78f8b",
+                "eventBoxOfficeId": "6992",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "time": "20:30",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774739&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 5 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774556",
+                "boxOfficeId": "a9b48e71-b95b-45a9-bfcc-d6f598ecef8e",
+                "eventBoxOfficeId": "6990",
+                "price": 47.4,
+                "room": "Sala 5 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583482",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774556&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 6 - VIP LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775326",
+                "boxOfficeId": "8800d423-4d1e-41ec-9468-399e6733e4a1",
+                "eventBoxOfficeId": "6990",
+                "price": 75.83,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T18:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "18:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T18:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "18:00",
+                  "year": "2026"
+                },
+                "time": "18:00",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775326&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774478",
+                "boxOfficeId": "71b4137a-f169-4421-96f1-00f3fbe5d657",
+                "eventBoxOfficeId": "6990",
+                "price": 75.83,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T21:10:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T21:10:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "time": "21:10",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774478&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 4,
+          "name": "16 anos",
+          "label": "16",
+          "displayName": "16 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+          "color": "#EC1D25"
+        }
+      },
+      {
+        "id": "30202",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Os Farofeiros 3",
+        "originalTitle": "Os Farofeiros 3",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "102",
+        "contentRating": "12 anos",
+        "distributor": "Downtown Filmes",
+        "urlKey": "os-farofeiros-3",
+        "siteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/36c1b0fa-425a-456b-803f-c43906152ffe.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/75a055ee-569c-4371-913d-ddb0aefa0906.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=WmPomHPYsII",
+            "embeddedUrl": "//www.youtube.com/embed/WmPomHPYsII"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774886",
+                "boxOfficeId": "a4c09ffc-2c58-4ef5-afbe-66b732fc00dd",
+                "eventBoxOfficeId": "7027",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774886&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 2 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774554",
+                "boxOfficeId": "bee9023f-5c31-4366-ac0b-24a6fd2b28d3",
+                "eventBoxOfficeId": "7027",
+                "price": 47.4,
+                "room": "Sala 2 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "time": "15:00",
+                "defaultSector": "4583453",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774554&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "30651",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Entrando Numa Grande Fria",
+        "originalTitle": "Focker In-Law",
+        "movieIdUrl": "https://movieid.com/entrandonamaiorfria",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "105",
+        "contentRating": "12 anos",
+        "distributor": "Paramount",
+        "urlKey": "entrando-numa-grande-fria",
+        "siteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/af61855d-32f9-4064-94d9-f05d9f82224e.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/909d8bc4-2d66-4466-8586-784fe964bb84.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=hAAXyaFoWX8",
+            "embeddedUrl": "//www.youtube.com/embed/hAAXyaFoWX8"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=gYd_JVg1s3I",
+            "embeddedUrl": "//www.youtube.com/embed/gYd_JVg1s3I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=VEml3LoeP80",
+            "embeddedUrl": "//www.youtube.com/embed/VEml3LoeP80"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775344",
+                "boxOfficeId": "d4ff94a2-dc3f-4221-96b0-e85a634d88cf",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T17:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "17:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T17:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "17:00",
+                  "year": "2026"
+                },
+                "time": "17:00",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775344&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774534",
+                "boxOfficeId": "5eb152ee-49f6-4ea0-973e-2b3091c9b04e",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T19:15:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T19:15:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "time": "19:15",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774534&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774485",
+                "boxOfficeId": "9f4b5b02-64fc-420e-8890-25fa1e34286a",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774485&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "31318",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Pecadora",
+        "originalTitle": "Pecadora",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "113",
+        "contentRating": "18 anos",
+        "distributor": "Galeria Distribuidora",
+        "urlKey": "pecadora",
+        "siteURL": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/pecadora/a2e540e3-0f47-4fc9-98ef-3e6fa1d362b4.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/pecadora/eeb34f49-37f8-4beb-8ff1-9560d0a8a064.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=XNsZEHQeAJc",
+            "embeddedUrl": "//www.youtube.com/embed/XNsZEHQeAJc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=0aVzTdSrUDE",
+            "embeddedUrl": "//www.youtube.com/embed/0aVzTdSrUDE"
+          }
+        ],
+        "genres": [
+          "Romance"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774780",
+                "boxOfficeId": "6619c3e5-dd67-4e72-b9ac-ed66e2cc0bf0",
+                "eventBoxOfficeId": "7071",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T15:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "15:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T15:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "15:50",
+                  "year": "2026"
+                },
+                "time": "15:50",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774780&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774710",
+                "boxOfficeId": "9d785005-f27c-443e-9382-dfd6ab3229d6",
+                "eventBoxOfficeId": "7071",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T14:35:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "14:35",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T14:35:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "14:35",
+                  "year": "2026"
+                },
+                "time": "14:35",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774710&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 5,
+          "name": "18 anos",
+          "label": "18",
+          "displayName": "18 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência, Violência contra Vulnerável, Violência Sexual, Autoagressão ou Suicídio.",
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "32109",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "As Dez Vantagens De Morrer Depois De Você",
+        "originalTitle": "As Dez Vantagens De Morrer Depois De Você",
+        "movieIdUrl": "https://movieid.com/asdezvantagensdemorrerdepoisdevoce",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "106",
+        "contentRating": "14 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "as-dez-vantagens-de-morrer-depois-de-voce",
+        "siteURL": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/as-dez-vantagens-de-morrer-depois-de-voce/6bd9d52e-8cd5-4e0b-baaf-20381fc41462.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://festivaldorio.s3.amazonaws.com/2026/site/ingresso_com/ingresso_filme/asdezv_f01cor_2026118606.jpg",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ACTdlB1uOnM",
+            "embeddedUrl": "//www.youtube.com/embed/ACTdlB1uOnM"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=oJBUloc-zDE",
+            "embeddedUrl": "//www.youtube.com/embed/oJBUloc-zDE"
+          }
+        ],
+        "genres": [
+          "Drama"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Temas Sensíveis"
+        ],
+        "accessibilityHubs": [],
+        "tags": [
+          "Festival do Cinema Brasileiro"
+        ],
+        "completeTags": [
+          {
+            "name": "Festival do Cinema Brasileiro",
+            "background": "",
+            "color": ""
+          }
+        ],
+        "rooms": [
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774473",
+                "boxOfficeId": "b6c1c75a-b269-482e-9c21-c2e4a408c946",
+                "eventBoxOfficeId": "7014",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-11-30T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-11-30T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "segunda-feira",
+                  "dayAndMonth": "30/11",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "time": "15:00",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774473&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 2,
+          "name": "14 anos",
+          "label": "14",
+          "displayName": "14 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Temas Sensíveis, Violência, Estigma ou Preconceito.",
+          "color": "#F58220"
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "dateFormatted": "01/12",
+    "dayOfWeek": "terça-feira",
+    "isToday": false,
+    "movies": [
+      {
+        "id": "29919",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Jogos Vorazes: Amanhecer Na Colheita",
+        "originalTitle": "The Hunger Games - Sunrise On The Reaping",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "159",
+        "contentRating": "16 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "jogos-vorazes-amanhecer-na-colheita",
+        "siteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=nnPC8ANGlGs",
+            "embeddedUrl": "//www.youtube.com/embed/nnPC8ANGlGs"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=b4yrPntIWjQ",
+            "embeddedUrl": "//www.youtube.com/embed/b4yrPntIWjQ"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=QeKUzKn5O1I",
+            "embeddedUrl": "//www.youtube.com/embed/QeKUzKn5O1I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=JxTJYPApzYc",
+            "embeddedUrl": "//www.youtube.com/embed/JxTJYPApzYc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=LEha328TNz8",
+            "embeddedUrl": "//www.youtube.com/embed/LEha328TNz8"
+          }
+        ],
+        "genres": [
+          "Ação",
+          "Aventura"
+        ],
+        "ratingDescriptors": [
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência",
+          "Violência contra vulnerável"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774482",
+                "boxOfficeId": "b8d7238c-00f5-4823-bba6-aadd6be03175",
+                "eventBoxOfficeId": "6990",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T18:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "18:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T18:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "18:20",
+                  "year": "2026"
+                },
+                "time": "18:20",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774482&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774870",
+                "boxOfficeId": "b4ccc228-e476-4241-a6e4-73940538ac0d",
+                "eventBoxOfficeId": "6992",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T17:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "17:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T17:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "17:20",
+                  "year": "2026"
+                },
+                "time": "17:20",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774870&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774745",
+                "boxOfficeId": "9363dcf9-c10d-4d81-87f9-d75fd70223a1",
+                "eventBoxOfficeId": "6992",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "time": "20:30",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774745&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 5 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774906",
+                "boxOfficeId": "daf70f0a-993a-4d06-9afc-bce9c79a4267",
+                "eventBoxOfficeId": "6990",
+                "price": 47.4,
+                "room": "Sala 5 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583482",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774906&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 6 - VIP LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774737",
+                "boxOfficeId": "a632132b-71e3-4fa2-88d5-6e15d38bbc50",
+                "eventBoxOfficeId": "6990",
+                "price": 75.83,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T18:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "18:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T18:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "18:00",
+                  "year": "2026"
+                },
+                "time": "18:00",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774737&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87775313",
+                "boxOfficeId": "a6836a67-323f-4878-ae07-e87505c0e5c1",
+                "eventBoxOfficeId": "6990",
+                "price": 75.83,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T21:10:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T21:10:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "time": "21:10",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775313&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 4,
+          "name": "16 anos",
+          "label": "16",
+          "displayName": "16 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+          "color": "#EC1D25"
+        }
+      },
+      {
+        "id": "30202",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Os Farofeiros 3",
+        "originalTitle": "Os Farofeiros 3",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "102",
+        "contentRating": "12 anos",
+        "distributor": "Downtown Filmes",
+        "urlKey": "os-farofeiros-3",
+        "siteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/36c1b0fa-425a-456b-803f-c43906152ffe.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/75a055ee-569c-4371-913d-ddb0aefa0906.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=WmPomHPYsII",
+            "embeddedUrl": "//www.youtube.com/embed/WmPomHPYsII"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774762",
+                "boxOfficeId": "9e2a247d-9b8f-4d2a-82b9-e8af43b2b93d",
+                "eventBoxOfficeId": "7027",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774762&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 2 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774477",
+                "boxOfficeId": "9a22176a-8fee-4627-bc4e-a88cd029369f",
+                "eventBoxOfficeId": "7027",
+                "price": 47.4,
+                "room": "Sala 2 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "time": "15:00",
+                "defaultSector": "4583453",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774477&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "30651",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Entrando Numa Grande Fria",
+        "originalTitle": "Focker In-Law",
+        "movieIdUrl": "https://movieid.com/entrandonamaiorfria",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "105",
+        "contentRating": "12 anos",
+        "distributor": "Paramount",
+        "urlKey": "entrando-numa-grande-fria",
+        "siteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/af61855d-32f9-4064-94d9-f05d9f82224e.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/909d8bc4-2d66-4466-8586-784fe964bb84.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=hAAXyaFoWX8",
+            "embeddedUrl": "//www.youtube.com/embed/hAAXyaFoWX8"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=gYd_JVg1s3I",
+            "embeddedUrl": "//www.youtube.com/embed/gYd_JVg1s3I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=VEml3LoeP80",
+            "embeddedUrl": "//www.youtube.com/embed/VEml3LoeP80"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774873",
+                "boxOfficeId": "771d4503-9a00-484f-95fd-5953d58fb9cb",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T17:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "17:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T17:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "17:00",
+                  "year": "2026"
+                },
+                "time": "17:00",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774873&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87775306",
+                "boxOfficeId": "ef50becd-d5cd-4d37-9f33-6cd59a207593",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T19:15:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T19:15:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "time": "19:15",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775306&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774649",
+                "boxOfficeId": "2e76c0f9-d279-4b87-8d43-deddb7ad2f49",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774649&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "31318",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Pecadora",
+        "originalTitle": "Pecadora",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "113",
+        "contentRating": "18 anos",
+        "distributor": "Galeria Distribuidora",
+        "urlKey": "pecadora",
+        "siteURL": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/pecadora/a2e540e3-0f47-4fc9-98ef-3e6fa1d362b4.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/pecadora/eeb34f49-37f8-4beb-8ff1-9560d0a8a064.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=XNsZEHQeAJc",
+            "embeddedUrl": "//www.youtube.com/embed/XNsZEHQeAJc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=0aVzTdSrUDE",
+            "embeddedUrl": "//www.youtube.com/embed/0aVzTdSrUDE"
+          }
+        ],
+        "genres": [
+          "Romance"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774628",
+                "boxOfficeId": "a78db6db-43a3-4ad2-83f7-5fe311b9ce44",
+                "eventBoxOfficeId": "7071",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T15:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "15:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T15:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "15:50",
+                  "year": "2026"
+                },
+                "time": "15:50",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774628&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774793",
+                "boxOfficeId": "57bae061-f021-45d4-a8fe-60353e3430bb",
+                "eventBoxOfficeId": "7071",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T14:35:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "14:35",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T14:35:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "14:35",
+                  "year": "2026"
+                },
+                "time": "14:35",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774793&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 5,
+          "name": "18 anos",
+          "label": "18",
+          "displayName": "18 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência, Violência contra Vulnerável, Violência Sexual, Autoagressão ou Suicídio.",
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "32109",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "As Dez Vantagens De Morrer Depois De Você",
+        "originalTitle": "As Dez Vantagens De Morrer Depois De Você",
+        "movieIdUrl": "https://movieid.com/asdezvantagensdemorrerdepoisdevoce",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "106",
+        "contentRating": "14 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "as-dez-vantagens-de-morrer-depois-de-voce",
+        "siteURL": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/as-dez-vantagens-de-morrer-depois-de-voce/6bd9d52e-8cd5-4e0b-baaf-20381fc41462.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://festivaldorio.s3.amazonaws.com/2026/site/ingresso_com/ingresso_filme/asdezv_f01cor_2026118606.jpg",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ACTdlB1uOnM",
+            "embeddedUrl": "//www.youtube.com/embed/ACTdlB1uOnM"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=oJBUloc-zDE",
+            "embeddedUrl": "//www.youtube.com/embed/oJBUloc-zDE"
+          }
+        ],
+        "genres": [
+          "Drama"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Temas Sensíveis"
+        ],
+        "accessibilityHubs": [],
+        "tags": [
+          "Festival do Cinema Brasileiro"
+        ],
+        "completeTags": [
+          {
+            "name": "Festival do Cinema Brasileiro",
+            "background": "",
+            "color": ""
+          }
+        ],
+        "rooms": [
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774884",
+                "boxOfficeId": "1f03527e-d8e4-4fd7-82c6-4e48dd29d242",
+                "eventBoxOfficeId": "7014",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-01T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-01T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "terça-feira",
+                  "dayAndMonth": "01/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "time": "15:00",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774884&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 2,
+          "name": "14 anos",
+          "label": "14",
+          "displayName": "14 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Temas Sensíveis, Violência, Estigma ou Preconceito.",
+          "color": "#F58220"
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "dateFormatted": "02/12",
+    "dayOfWeek": "quarta-feira",
+    "isToday": false,
+    "movies": [
+      {
+        "id": "29919",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Jogos Vorazes: Amanhecer Na Colheita",
+        "originalTitle": "The Hunger Games - Sunrise On The Reaping",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "159",
+        "contentRating": "16 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "jogos-vorazes-amanhecer-na-colheita",
+        "siteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=nnPC8ANGlGs",
+            "embeddedUrl": "//www.youtube.com/embed/nnPC8ANGlGs"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=b4yrPntIWjQ",
+            "embeddedUrl": "//www.youtube.com/embed/b4yrPntIWjQ"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=QeKUzKn5O1I",
+            "embeddedUrl": "//www.youtube.com/embed/QeKUzKn5O1I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=JxTJYPApzYc",
+            "embeddedUrl": "//www.youtube.com/embed/JxTJYPApzYc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=LEha328TNz8",
+            "embeddedUrl": "//www.youtube.com/embed/LEha328TNz8"
+          }
+        ],
+        "genres": [
+          "Ação",
+          "Aventura"
+        ],
+        "ratingDescriptors": [
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência",
+          "Violência contra vulnerável"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775314",
+                "boxOfficeId": "d02d154f-d20a-4e67-a2b8-291c8350f176",
+                "eventBoxOfficeId": "6990",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T18:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "18:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T18:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "18:20",
+                  "year": "2026"
+                },
+                "time": "18:20",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775314&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774476",
+                "boxOfficeId": "84883caa-0315-468b-a88e-3e980a6d4157",
+                "eventBoxOfficeId": "6992",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T17:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "17:20",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T17:20:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "17:20",
+                  "year": "2026"
+                },
+                "time": "17:20",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774476&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774479",
+                "boxOfficeId": "e0e7a0a6-9ba3-411d-9ba6-ccc20a6f9ec2",
+                "eventBoxOfficeId": "6992",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "time": "20:30",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774479&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 5 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775387",
+                "boxOfficeId": "682de9fb-5f94-41c5-b793-09d95aac1f40",
+                "eventBoxOfficeId": "6990",
+                "price": 47.4,
+                "room": "Sala 5 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583482",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775387&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 6 - VIP LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774740",
+                "boxOfficeId": "070c4ffe-8c5b-4e5f-bbbc-03b5bb020b38",
+                "eventBoxOfficeId": "6990",
+                "price": 75.83,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T18:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "18:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T18:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "18:00",
+                  "year": "2026"
+                },
+                "time": "18:00",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774740&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774690",
+                "boxOfficeId": "89f0b3f2-0f93-42ae-8ac4-40f875ffbea9",
+                "eventBoxOfficeId": "6990",
+                "price": 75.83,
+                "room": "Sala 6 - VIP LASER",
+                "type": [
+                  "Vip",
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 2,
+                    "name": "Vip",
+                    "alias": "VIP",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T21:10:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T21:10:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:10",
+                  "year": "2026"
+                },
+                "time": "21:10",
+                "defaultSector": "4748405",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774690&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 4,
+          "name": "16 anos",
+          "label": "16",
+          "displayName": "16 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+          "color": "#EC1D25"
+        }
+      },
+      {
+        "id": "30202",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Os Farofeiros 3",
+        "originalTitle": "Os Farofeiros 3",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "102",
+        "contentRating": "12 anos",
+        "distributor": "Downtown Filmes",
+        "urlKey": "os-farofeiros-3",
+        "siteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/36c1b0fa-425a-456b-803f-c43906152ffe.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/75a055ee-569c-4371-913d-ddb0aefa0906.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=WmPomHPYsII",
+            "embeddedUrl": "//www.youtube.com/embed/WmPomHPYsII"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87775362",
+                "boxOfficeId": "56637755-5d3e-488a-85a0-3049b87cc6d4",
+                "eventBoxOfficeId": "7027",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775362&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 2 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774900",
+                "boxOfficeId": "37f0d891-0c65-4856-8f90-ae393e25046b",
+                "eventBoxOfficeId": "7027",
+                "price": 47.4,
+                "room": "Sala 2 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "time": "15:00",
+                "defaultSector": "4583453",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774900&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "30651",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Entrando Numa Grande Fria",
+        "originalTitle": "Focker In-Law",
+        "movieIdUrl": "https://movieid.com/entrandonamaiorfria",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "105",
+        "contentRating": "12 anos",
+        "distributor": "Paramount",
+        "urlKey": "entrando-numa-grande-fria",
+        "siteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/af61855d-32f9-4064-94d9-f05d9f82224e.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/909d8bc4-2d66-4466-8586-784fe964bb84.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=hAAXyaFoWX8",
+            "embeddedUrl": "//www.youtube.com/embed/hAAXyaFoWX8"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=gYd_JVg1s3I",
+            "embeddedUrl": "//www.youtube.com/embed/gYd_JVg1s3I"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=VEml3LoeP80",
+            "embeddedUrl": "//www.youtube.com/embed/VEml3LoeP80"
+          }
+        ],
+        "genres": [
+          "Comédia"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Linguagem Imprópria",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774836",
+                "boxOfficeId": "ce5f76fc-ef66-4bf0-8d2d-9bfee5f0ce34",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T17:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "17:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T17:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "17:00",
+                  "year": "2026"
+                },
+                "time": "17:00",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774836&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87775322",
+                "boxOfficeId": "6eeac84c-220d-4e20-b8d7-10912d4399fd",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T19:15:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T19:15:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "19:15",
+                  "year": "2026"
+                },
+                "time": "19:15",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87775322&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              },
+              {
+                "id": "87774558",
+                "boxOfficeId": "7c706622-5d4e-4f6a-9eb4-607cfc8a20a2",
+                "eventBoxOfficeId": "7056",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T21:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "21:30",
+                  "year": "2026"
+                },
+                "time": "21:30",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774558&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 1,
+          "name": "12 anos",
+          "label": "12",
+          "displayName": "12 anos",
+          "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+          "color": "#FBC115"
+        }
+      },
+      {
+        "id": "31318",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Pecadora",
+        "originalTitle": "Pecadora",
+        "movieIdUrl": "",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "113",
+        "contentRating": "18 anos",
+        "distributor": "Galeria Distribuidora",
+        "urlKey": "pecadora",
+        "siteURL": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/pecadora?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/pecadora/a2e540e3-0f47-4fc9-98ef-3e6fa1d362b4.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/pecadora/eeb34f49-37f8-4beb-8ff1-9560d0a8a064.webp",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=XNsZEHQeAJc",
+            "embeddedUrl": "//www.youtube.com/embed/XNsZEHQeAJc"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=0aVzTdSrUDE",
+            "embeddedUrl": "//www.youtube.com/embed/0aVzTdSrUDE"
+          }
+        ],
+        "genres": [
+          "Romance"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Temas Sensíveis",
+          "Violência"
+        ],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 1 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774492",
+                "boxOfficeId": "e82e125f-066e-42bd-88f1-d68d20e67687",
+                "eventBoxOfficeId": "7071",
+                "price": 47.4,
+                "room": "Sala 1 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T15:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "15:50",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T15:50:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "15:50",
+                  "year": "2026"
+                },
+                "time": "15:50",
+                "defaultSector": "4583483",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774492&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          },
+          {
+            "name": "Sala 3 - LASER",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774626",
+                "boxOfficeId": "408292f8-5551-46a2-803c-abf1639fdf9d",
+                "eventBoxOfficeId": "7071",
+                "price": 47.4,
+                "room": "Sala 3 - LASER",
+                "type": [
+                  "Laser",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 1073741824,
+                    "name": "Laser",
+                    "alias": "Laser",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T14:35:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "14:35",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T14:35:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "14:35",
+                  "year": "2026"
+                },
+                "time": "14:35",
+                "defaultSector": "4583484",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774626&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 5,
+          "name": "18 anos",
+          "label": "18",
+          "displayName": "18 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência, Violência contra Vulnerável, Violência Sexual, Autoagressão ou Suicídio.",
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "32109",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "As Dez Vantagens De Morrer Depois De Você",
+        "originalTitle": "As Dez Vantagens De Morrer Depois De Você",
+        "movieIdUrl": "https://movieid.com/asdezvantagensdemorrerdepoisdevoce",
+        "inPreSale": false,
+        "isReexhibition": false,
+        "duration": "106",
+        "contentRating": "14 anos",
+        "distributor": "Paris Filmes",
+        "urlKey": "as-dez-vantagens-de-morrer-depois-de-voce",
+        "siteURL": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/as-dez-vantagens-de-morrer-depois-de-voce?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2026,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/as-dez-vantagens-de-morrer-depois-de-voce/6bd9d52e-8cd5-4e0b-baaf-20381fc41462.webp",
+            "type": "PosterPortrait"
+          },
+          {
+            "url": "https://festivaldorio.s3.amazonaws.com/2026/site/ingresso_com/ingresso_filme/asdezv_f01cor_2026118606.jpg",
+            "type": "PosterHorizontal"
+          }
+        ],
+        "trailers": [
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=ACTdlB1uOnM",
+            "embeddedUrl": "//www.youtube.com/embed/ACTdlB1uOnM"
+          },
+          {
+            "type": "YouTube",
+            "url": "https://www.youtube.com/watch?v=oJBUloc-zDE",
+            "embeddedUrl": "//www.youtube.com/embed/oJBUloc-zDE"
+          }
+        ],
+        "genres": [
+          "Drama"
+        ],
+        "ratingDescriptors": [
+          "Conteúdo Sexual",
+          "Drogas Lícitas",
+          "Linguagem Imprópria",
+          "Temas Sensíveis"
+        ],
+        "accessibilityHubs": [],
+        "tags": [
+          "Festival do Cinema Brasileiro"
+        ],
+        "completeTags": [
+          {
+            "name": "Festival do Cinema Brasileiro",
+            "background": "",
+            "color": ""
+          }
+        ],
+        "rooms": [
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87774488",
+                "boxOfficeId": "68a9421d-6134-489e-80f7-e58214965fc6",
+                "eventBoxOfficeId": "7014",
+                "price": 47.4,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Nacional"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Nacional",
+                    "alias": "NAC",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-02T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-02T15:00:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quarta-feira",
+                  "dayAndMonth": "02/12",
+                  "hour": "15:00",
+                  "year": "2026"
+                },
+                "time": "15:00",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87774488&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 2,
+          "name": "14 anos",
+          "label": "14",
+          "displayName": "14 anos",
+          "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Temas Sensíveis, Violência, Estigma ou Preconceito.",
+          "color": "#F58220"
+        }
+      }
+    ]
+  },
+  {
+    "date": "2026-12-03",
+    "dateFormatted": "03/12",
+    "dayOfWeek": "quinta-feira",
+    "isToday": false,
+    "movies": [
+      {
+        "id": "34541",
+        "b2BId": null,
+        "type": "Filme",
+        "title": "Homem-Aranha: Um (Novo) Novo Dia (Versão Estendida)",
+        "originalTitle": "Spider-Man: A New Brand New Day",
+        "movieIdUrl": "",
+        "inPreSale": true,
+        "isReexhibition": false,
+        "duration": "151",
+        "contentRating": "Verifique a Classificação",
+        "distributor": "Sony Pictures",
+        "urlKey": "homem-aranha-um-novo-novo-dia-versao-estendida",
+        "siteURL": "https://www.ingresso.com/filme/homem-aranha-um-novo-novo-dia-versao-estendida?city=sao-paulo&partnership=home",
+        "nationalSiteURL": "https://www.ingresso.com/filme/homem-aranha-um-novo-novo-dia-versao-estendida?city=sao-paulo&partnership=home",
+        "siteURLByTheater": "https://www.ingresso.com/filme/homem-aranha-um-novo-novo-dia-versao-estendida?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "nationalSiteURLByTheater": "https://www.ingresso.com/filme/homem-aranha-um-novo-novo-dia-versao-estendida?city=sao-paulo&partnership=home#cinema=cine-araujo-campo-limpo",
+        "ancineId": "",
+        "releaseYear": 2025,
+        "images": [
+          {
+            "url": "https://ingresso-a.akamaihd.net/prd/img/movie/homem-aranha-um-novo-novo-dia-versao-estendida/578a5893-54ab-427c-bab5-2e265daaf5ac.webp",
+            "type": "PosterPortrait"
+          }
+        ],
+        "trailers": [],
+        "genres": [
+          "Ação",
+          "Aventura",
+          "Fantasia",
+          "Ficção Científica"
+        ],
+        "ratingDescriptors": [],
+        "accessibilityHubs": [],
+        "tags": [],
+        "completeTags": [],
+        "rooms": [
+          {
+            "name": "Sala 4 - LASER ",
+            "type": null,
+            "sessions": [
+              {
+                "id": "87808143",
+                "boxOfficeId": "bed0d5ed-2b14-4e9d-8393-a576cbd003a5",
+                "eventBoxOfficeId": "7086",
+                "price": 56.88,
+                "room": "Sala 4 - LASER ",
+                "type": [
+                  "Dolby Atmos",
+                  "Dublado"
+                ],
+                "types": [
+                  {
+                    "id": 524288,
+                    "name": "Dolby Atmos",
+                    "alias": "Dolby Atmos",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+                    }
+                  },
+                  {
+                    "id": 0,
+                    "name": "Dublado",
+                    "alias": "DUB",
+                    "display": true,
+                    "typeDescriptions": {
+                      "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+                    }
+                  }
+                ],
+                "date": {
+                  "localDate": "2026-12-03T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quinta-feira",
+                  "dayAndMonth": "03/12",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "realDate": {
+                  "localDate": "2026-12-03T20:30:00-03:00",
+                  "isToday": false,
+                  "dayOfWeek": "quinta-feira",
+                  "dayAndMonth": "03/12",
+                  "hour": "20:30",
+                  "year": "2026"
+                },
+                "time": "20:30",
+                "defaultSector": "4583485",
+                "midnightMessage": null,
+                "siteURL": "https://checkout.ingresso.com/?sessionId=87808143&partnership=home",
+                "nationalSiteURL": null,
+                "appCheckoutUrl": "",
+                "hasSeatSelection": true,
+                "driveIn": false,
+                "streaming": false,
+                "isNewCheckout": true,
+                "maxTicketsPerCar": 0,
+                "enabled": true,
+                "blockMessage": ""
+              }
+            ]
+          }
+        ],
+        "sessionTypes": null,
+        "ratingDetails": {
+          "id": 61,
+          "name": "Verifique a Classificação",
+          "label": "?",
+          "displayName": "?",
+          "description": "Consulte a classificação",
+          "color": "#666"
+        }
+      }
+    ]
+  }
+]

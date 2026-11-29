@@ -68,10 +68,11 @@ class GenericSession
         // Additional properties start
         #[ApiSchema('sessionTypeCode')]
         private readonly string $sessionTypeCode = '',
-        #[ApiSchema('theater')]
-        private readonly string $theater = '',
-        #[ApiSchema('event')]
-        private readonly string $event = '',
+        // Objects in /sessions/{id} (real responses, ING-59); absent in a film's showtimes.
+        #[ApiSchema('theater', SimplifiedTheater::class)]
+        private readonly ?SimplifiedTheater $theater = null,
+        #[ApiSchema('event', Event::class)]
+        private readonly ?Event $event = null,
     ) {
     }
 
@@ -243,13 +244,13 @@ class GenericSession
         return $this->sessionTypeCode;
     }
 
-    public function getTheater(): string
+    public function getTheater(): ?SimplifiedTheater
     {
 
         return $this->theater;
     }
 
-    public function getEvent(): string
+    public function getEvent(): ?Event
     {
 
         return $this->event;

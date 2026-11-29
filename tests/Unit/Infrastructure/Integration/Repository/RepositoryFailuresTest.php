@@ -167,7 +167,7 @@ class RepositoryFailuresTest extends RepositoryTestCase
             'now playing' => [TemplatesRepository::class, 'getNowPlayingByCityAndPartnership', [], ApiShape::Object],
             'soon' => [TemplatesRepository::class, 'getSoon', [], ApiShape::Object],
             'highlights' => [TemplatesRepository::class, 'getHighlightsByCityAndPartnership', [], ApiShape::List],
-            'sessions by theater' => [SessionsRepository::class, 'fetchByCityAndTheater', [], ApiShape::Object],
+            'sessions by theater' => [SessionsRepository::class, 'fetchByCityAndTheater', [], ApiShape::List],
             'one event' => [EventsRepository::class, 'fetchOne', ['24521'], null],
             'one session' => [SessionsRepository::class, 'fetchOne', ['1'], null],
             'sessions by event' => [SessionsRepository::class, 'fetchByEventAndPartnership', ['24521'], null],

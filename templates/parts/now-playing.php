@@ -26,8 +26,14 @@ use Yeremi\Ingresso\Infrastructure\WordPress\Routing\PluginUrls;
                 foreach ($items as $now) { ?>
                     <div class="wp-ingresso-rounded-lg wp-ingresso-shadow-md wp-ingresso-shadow-gray-300 wp-ingresso-overflow-hidden">
                         <figure>
-                            <img src="<?php echo esc_url(EventFunctions::getPoster($now, Helper::getPosterPortrait())); ?>"
-                                alt="<?php echo esc_attr($now->getTitle()); ?>"/>
+                            <?php
+                            $posterPortrait = EventFunctions::getPoster($now, Helper::getPosterPortrait());
+                            if ($posterPortrait !== '') { ?>
+                                <img src="<?php echo esc_url($posterPortrait); ?>"
+                                    alt="<?php echo esc_attr($now->getTitle()); ?>"/>
+                            <?php } else { // No poster from the API: the title instead of a broken image. ?>
+                                <span class="wp-ingresso-block wp-ingresso-p-8 wp-ingresso-text-center wp-ingresso-font-bold"><?php echo esc_html($now->getTitle()); ?></span>
+                            <?php } ?>
                         </figure>
                         <?php if ($now->isPlaying()) {
                             $rating = Helper::rating($now->getContentRating());

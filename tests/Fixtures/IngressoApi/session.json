@@ -1,0 +1,257 @@
+{
+  "id": "87797440",
+  "boxOfficeId": "ec20cd99-dcf3-4d72-80a0-0262ff82feac",
+  "eventBoxOfficeId": "14397",
+  "price": 31.92,
+  "room": "Sala 6",
+  "type": [
+    "Normal",
+    "Legendado"
+  ],
+  "types": [
+    {
+      "id": 1,
+      "name": "Normal",
+      "alias": "2D",
+      "display": false,
+      "typeDescriptions": {}
+    },
+    {
+      "id": 0,
+      "name": "Legendado",
+      "alias": "LEG",
+      "display": true,
+      "typeDescriptions": {}
+    }
+  ],
+  "date": {
+    "localDate": "2026-11-30T16:00:00-03:00",
+    "isToday": false,
+    "dayOfWeek": "segunda-feira",
+    "dayAndMonth": "30/11",
+    "hour": "16:00",
+    "year": "2026"
+  },
+  "realDate": {
+    "localDate": "2026-11-30T16:00:00-03:00",
+    "isToday": false,
+    "dayOfWeek": "segunda-feira",
+    "dayAndMonth": "30/11",
+    "hour": "16:00",
+    "year": "2026"
+  },
+  "time": null,
+  "defaultSector": "4583279",
+  "midnightMessage": null,
+  "nationalSiteURL": null,
+  "hasSeatSelection": true,
+  "driveIn": false,
+  "streaming": false,
+  "isNewCheckout": true,
+  "maxTicketsPerCar": 0,
+  "enabled": true,
+  "blockMessage": "",
+  "siteURL": "https://checkout.ingresso.com/?sessionId=87797440&partnership=home",
+  "appCheckoutUrl": "",
+  "sessionTypeCode": "1",
+  "theater": {
+    "id": "131",
+    "boxOfficeId": "2052",
+    "images": [
+      {
+        "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/avatar/avatarcorporation_3.svg",
+        "type": "Logo"
+      },
+      {
+        "url": "https://ingresso-a.akamaihd.net/prd/img/cinema/cover/cover_theater_131.webp",
+        "type": "Banner"
+      }
+    ],
+    "theaterBackgroundColor": "",
+    "urlKey": "uci-analia-franco",
+    "name": "UCI Anália Franco",
+    "siteURL": "https://www.ingresso.com/cinema/uci-analia-franco?city=sao-paulo&partnership=home",
+    "nationalSiteURL": "https://www.ingresso.com/cinema/uci-analia-franco?city=sao-paulo&partnership=home",
+    "cnpj": "01289530000750",
+    "districtAuthorization": "",
+    "address": "Av. Regente Feijó",
+    "addressComplement": "Quadra A",
+    "number": "1759",
+    "cityId": "1",
+    "cityName": "São Paulo",
+    "state": "São Paulo",
+    "uf": "SP",
+    "neighborhood": "Tatuapé",
+    "properties": {
+      "hasBomboniere": true,
+      "hasContactlessWithdrawal": true,
+      "hasSession": true,
+      "hasSeatDistancePolicy": false,
+      "hasSeatDistancePolicyArena": false
+    },
+    "functionalities": {
+      "operationPolicyEnabled": true
+    },
+    "telephones": [],
+    "geolocation": {
+      "lat": -23.56152,
+      "lng": -46.56271
+    },
+    "deliveryType": [
+      "Impressão",
+      "Bilheteria/ATM",
+      "Aplicativo/DataMatrix"
+    ],
+    "corporation": "UCI",
+    "corporationId": "3",
+    "corporationPriority": 0,
+    "corporationAvatarBackground": "#252764",
+    "rooms": [
+      {
+        "id": "408",
+        "name": "Sala 1",
+        "fullName": "UCI Analia Franco 1",
+        "capacity": 0,
+        "documents": []
+      },
+      {
+        "id": "409",
+        "name": "Sala 2",
+        "fullName": "UCI Analia Franco 2",
+        "capacity": 0,
+        "documents": []
+      },
+      {
+        "id": "410",
+        "name": "Sala 3",
+        "fullName": "UCI Analia Franco 3",
+        "capacity": 0,
+        "documents": []
+      },
+      {
+        "id": "411",
+        "name": "Sala 4",
+        "fullName": "UCI Analia Franco 4",
+        "capacity": 0,
+        "documents": []
+      },
+      {
+        "id": "412",
+        "name": "Sala 5",
+        "fullName": "UCI Analia Franco 5",
+        "capacity": 0,
+        "documents": []
+      }
+    ],
+    "totalRooms": 9,
+    "enabled": true,
+    "blockMessage": "",
+    "partnershipType": "",
+    "operationPolicies": []
+  },
+  "event": {
+    "id": "1819",
+    "title": "Spartacus",
+    "originalTitle": "Spartacus",
+    "type": "Filme",
+    "movieIdUrl": "",
+    "ancineId": "",
+    "countryOrigin": "Estados Unidos",
+    "releaseYear": 1960,
+    "priority": 101,
+    "contentRating": "Verifique a Classificação",
+    "duration": "195",
+    "rating": 0.0,
+    "synopsis": "Um escravo chamado Spartacus lidera uma revolta contra uma escola de gladiadores. A rebelião se espalha pela Península Italiana, e o Senador Gracchus planeja que o Comandante Marcus Publius lidere um ataque contra os escravos. Quando Glabrus é derrotado, seu mentor, o general Marcus Licinius Crassus, lidera seu próprio exército contra a revolta. Spartacus e sua tropa têm que ir para o norte e enfrentar o Império Romano. Baseado no romance de Howard Fast. \r\nO gênio de Kubrick brilha no filme, apesar de ter substituído outro diretor e não ter controle completo do filme.  Eu sou Spartacus  é o momento que muitos na plateia jamais vão esquecer.\r\n",
+    "cast": "",
+    "director": "Stanley Kubrick ",
+    "directors": "Stanley Kubrick ",
+    "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/1819-destaque.jpg",
+    "distributor": "Sem Distribuidor",
+    "inPreSale": false,
+    "isReexhibition": false,
+    "isComingSoon": false,
+    "urlKey": "spartacus",
+    "isPlaying": true,
+    "countIsPlaying": 23,
+    "premiereDate": {
+      "localDate": "1960-11-24T00:00:00+00:00",
+      "isToday": false,
+      "dayOfWeek": "quinta-feira",
+      "dayAndMonth": "24/11",
+      "hour": "00:00",
+      "year": "1960"
+    },
+    "creationDate": "2013-09-06T11:59:00Z",
+    "city": "Rio de Janeiro",
+    "siteURL": "https://www.ingresso.com/filme/spartacus?city=rio-de-janeiro&partnership=home",
+    "nationalSiteURL": "https://www.ingresso.com/filme/spartacus?city=rio-de-janeiro&partnership=home",
+    "images": [
+      {
+        "url": "https://ingresso-a.akamaihd.net/prd/img/movie/spartacus/e206efd3-4391-49c5-82af-09cf8c0af957.webp",
+        "type": "PosterPortrait"
+      },
+      {
+        "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/1819-destaque.jpg",
+        "type": "PosterHorizontal"
+      }
+    ],
+    "genres": [
+      "Aventura",
+      "Biografia",
+      "Drama"
+    ],
+    "ratingDescriptors": [],
+    "accessibilityHubs": [],
+    "completeTags": [],
+    "tags": [],
+    "trailers": [],
+    "partnershipType": "",
+    "ratingDetails": {
+      "id": 61,
+      "name": "Verifique a Classificação",
+      "label": "?",
+      "displayName": "?",
+      "description": "Consulte a classificação",
+      "color": "#666"
+    },
+    "b2BEventId": null,
+    "cities": []
+  },
+  "displayAttributes": [
+    {
+      "displayAttributeAssociationId": 0,
+      "attributeId": 1,
+      "type": "SessionType",
+      "code": 1,
+      "boxOfficeId": "1",
+      "boxOfficeName": null,
+      "name": "Normal",
+      "displayName": "2D",
+      "alias": null,
+      "slug": null,
+      "display": false,
+      "priority": 0,
+      "typeDescriptions": null,
+      "group": null,
+      "ultimaImportacao": "0001-01-01T00:00:00"
+    },
+    {
+      "displayAttributeAssociationId": 0,
+      "attributeId": 4,
+      "type": "CopyType",
+      "code": 0,
+      "boxOfficeId": "",
+      "boxOfficeName": null,
+      "name": "Legendado",
+      "displayName": null,
+      "alias": "LEG",
+      "slug": null,
+      "display": true,
+      "priority": 0,
+      "typeDescriptions": null,
+      "group": null,
+      "ultimaImportacao": "0001-01-01T00:00:00"
+    }
+  ]
+}

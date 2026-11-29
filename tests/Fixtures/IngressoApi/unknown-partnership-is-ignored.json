@@ -1,0 +1,363 @@
+{
+  "items": [
+    {
+      "id": "1819",
+      "title": "Spartacus",
+      "originalTitle": "Spartacus",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Estados Unidos",
+      "releaseYear": 1960,
+      "priority": 101,
+      "contentRating": "Verifique a Classificação",
+      "duration": "195",
+      "rating": 0.0,
+      "synopsis": "Um escravo chamado Spartacus lidera uma revolta contra uma escola de gladiadores. A rebelião se espalha pela Península Italiana, e o Senador Gracchus planeja que o Comandante Marcus Publius lidere um ataque contra os escravos. Quando Glabrus é derrotado, seu mentor, o general Marcus Licinius Crassus, lidera seu próprio exército contra a revolta. Spartacus e sua tropa têm que ir para o norte e enfrentar o Império Romano. Baseado no romance de Howard Fast. \r\nO gênio de Kubrick brilha no filme, apesar de ter substituído outro diretor e não ter controle completo do filme.  Eu sou Spartacus  é o momento que muitos na plateia jamais vão esquecer.\r\n",
+      "cast": "",
+      "director": "Stanley Kubrick ",
+      "directors": "Stanley Kubrick ",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/1819-destaque.jpg",
+      "distributor": "Sem Distribuidor",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "spartacus",
+      "isPlaying": true,
+      "countIsPlaying": 23,
+      "premiereDate": {
+        "localDate": "1960-11-24T00:00:00+00:00",
+        "isToday": false,
+        "dayOfWeek": "quinta-feira",
+        "dayAndMonth": "24/11",
+        "hour": "00:00",
+        "year": "1960"
+      },
+      "creationDate": "2013-09-06T11:59:00Z",
+      "city": "São Paulo",
+      "siteURL": "https://www.ingresso.com/filme/spartacus?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=spartacus",
+      "nationalSiteURL": "https://www.ingresso.com/filme/spartacus?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=spartacus",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/movie/spartacus/e206efd3-4391-49c5-82af-09cf8c0af957.webp",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/1819-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Aventura",
+        "Biografia",
+        "Drama"
+      ],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": null,
+      "ratingDetails": {
+        "id": 61,
+        "name": "Verifique a Classificação",
+        "label": "?",
+        "displayName": "?",
+        "description": "Consulte a classificação",
+        "color": "#666"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "30636",
+      "title": "100 Dias",
+      "originalTitle": "100 Dias",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Brasil",
+      "releaseYear": 2026,
+      "priority": 3200,
+      "contentRating": "12 anos",
+      "duration": "116",
+      "rating": 0.0,
+      "synopsis": "Sozinho em um pequeno barco, Amyr Klink desafia o Atlântico Sul a remo e escreve uma história que nunca havia sido tentada. A travessia entre a África e o Brasil se transforma em uma batalha contra o medo, a solidão e os próprios limites. Enquanto o corpo resiste ao mar, a mente enfrenta memórias, conflitos familiares e escolhas que moldaram quem ele é. Mais do que cruzar um oceano, Amyr precisa atravessar a si mesmo. ",
+      "cast": "Filipe Bragança, Philippine Leroy-Beaulieu, Gero Camilo",
+      "director": "Carlos Saldanha",
+      "directors": "Carlos Saldanha",
+      "imageFeatured": "https://festivaldorio.s3.amazonaws.com/2026/site/ingresso_com/ingresso_filme/100dias_f01cor_2026118598.jpg",
+      "distributor": "Disney",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "100-dias",
+      "isPlaying": true,
+      "countIsPlaying": 53,
+      "premiereDate": {
+        "localDate": "2026-10-29T00:00:00+00:00",
+        "isToday": false,
+        "dayOfWeek": "quinta-feira",
+        "dayAndMonth": "29/10",
+        "hour": "00:00",
+        "year": "2026"
+      },
+      "creationDate": "2026-07-16T20:26:05Z",
+      "city": "São Paulo",
+      "siteURL": "https://www.ingresso.com/filme/100-dias?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=100-dias",
+      "nationalSiteURL": "https://www.ingresso.com/filme/100-dias?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=100-dias",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/movie/100-dias/566367c3-5e8b-4330-b1c9-57cf7faca732.webp",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://festivaldorio.s3.amazonaws.com/2026/site/ingresso_com/ingresso_filme/100dias_f01cor_2026118598.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Aventura",
+        "Drama"
+      ],
+      "ratingDescriptors": [
+        "Drogas Lícitas",
+        "Linguagem Imprópria",
+        "Nudez",
+        "Violência"
+      ],
+      "accessibilityHubs": [],
+      "completeTags": [
+        {
+          "name": "Festival do Cinema Brasileiro",
+          "background": "",
+          "color": ""
+        }
+      ],
+      "tags": [
+        "Festival do Cinema Brasileiro"
+      ],
+      "trailers": [
+        {
+          "type": "YouTube",
+          "url": "https://www.youtube.com/watch?v=c6pRE7JfJkY",
+          "embeddedUrl": "//www.youtube.com/embed/c6pRE7JfJkY"
+        }
+      ],
+      "partnershipType": null,
+      "ratingDetails": {
+        "id": 1,
+        "name": "12 anos",
+        "label": "12",
+        "displayName": "12 anos",
+        "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+        "color": "#FBC115"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "34498",
+      "title": "13º Festival De Finos Filmes: No Drama",
+      "originalTitle": "13º Festival De Finos Filmes: No Drama",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Estados Unidos",
+      "releaseYear": 2025,
+      "priority": 3200,
+      "contentRating": "16 anos",
+      "duration": "61",
+      "rating": 0.0,
+      "synopsis": "Na sessão de encerramento do 13º Festival de Finos Filmes, serão exibidos com exclusividade cinco curtas-metragens de terror do NO DRAMA, programa da Monkeypaw Productions, produtora do cineasta Jordan Peele (Corra!, Nós, Não! Não Olhe!). Feitos em parceria com a Universal e lançados no TIFF - Festival Internacional de Cinema de Toronto, os filmes chegam ao Brasil pela primeira vez e exploram o gênero horror em diversas sociedades, culturas e contextos.\n\nImago - Direção: Ariel Zengotita -  Duração: 13 minutos. \nMorty -  Direção: Chandler Crump -  Duração:  12 minutos.  \nSpilled Milk -  Direção: Jared Leaf -  Duração: 11 minutos. \nThick Skin -  Direção: Helena Hawkes - Duração 14 minutos. \nThe Pigs Underneath - Direção: Charlie Dennis - Duração 11 minutos.\n",
+      "cast": "",
+      "director": "",
+      "directors": "",
+      "imageFeatured": "",
+      "distributor": "Sem Distribuidor",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "13-festival-de-finos-filmes-no-drama",
+      "isPlaying": true,
+      "countIsPlaying": 1,
+      "premiereDate": {
+        "localDate": "2026-11-15T00:00:00+00:00",
+        "isToday": false,
+        "dayOfWeek": "domingo",
+        "dayAndMonth": "15/11",
+        "hour": "00:00",
+        "year": "2026"
+      },
+      "creationDate": "2026-11-16T14:00:42Z",
+      "city": "São Paulo",
+      "siteURL": "https://www.ingresso.com/filme/13-festival-de-finos-filmes-no-drama?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=13-festival-de-finos-filmes-no-drama",
+      "nationalSiteURL": "https://www.ingresso.com/filme/13-festival-de-finos-filmes-no-drama?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=13-festival-de-finos-filmes-no-drama",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/movie/13-festival-de-finos-filmes-no-drama/0db933f0-3b9e-4a99-b34c-a3e1e5425bcb.webp",
+          "type": "PosterPortrait"
+        }
+      ],
+      "genres": [
+        "Ficção"
+      ],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": null,
+      "ratingDetails": {
+        "id": 4,
+        "name": "16 anos",
+        "label": "16",
+        "displayName": "16 anos",
+        "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+        "color": "#EC1D25"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "11021",
+      "title": "A Escolha Perfeita 2",
+      "originalTitle": "Pitch Perfect 2",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Estados Unidos",
+      "releaseYear": 2015,
+      "priority": 3200,
+      "contentRating": "12 anos",
+      "duration": "115",
+      "rating": 0.0,
+      "synopsis": "As Barden Bellas estão de volta para conquistar o mundo. O grupo das adoráveis meninas desajustadas está de volta com uma única coisa em comum: a melodia mágica que fazem quando estão juntas como uma só unidade, misturadas e arranjadas como nunca antes. Mais de três anos se passaram desde que as Bellas trouxeram suas vozes marcantes, estilo e atitude para se tornar o primeiro grupo feminino a vencer o título nacional. Mas quando são banidas após um escândalo que ameaça destruir seu último ano em Barden, as campeãs temem que desta vez percam sua harmonia para sempre. Com apenas uma única chance para salvar seu legado, as Bellas devem lutar pelo direito de ganhar o Campeonato Mundial de A Cappella em Copenhagem. E enquanto brigam para equilibrar as pressões da dominação musical com sua angústia, o poder da amizade do grupo é o único guia na busca pela voz e pela força necessária para ganhar o Campeonato.",
+      "cast": "Anna Kendrick, Rebel Wilson, Hailee Steinfeld",
+      "director": "Elizabeth Banks",
+      "directors": "Elizabeth Banks",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/11021-destaque.jpg",
+      "distributor": "Universal Pictures Brasil",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "a-escolha-perfeita-2",
+      "isPlaying": true,
+      "countIsPlaying": 24,
+      "premiereDate": {
+        "localDate": "2015-11-24T00:00:00+00:00",
+        "isToday": false,
+        "dayOfWeek": "terça-feira",
+        "dayAndMonth": "24/11",
+        "hour": "00:00",
+        "year": "2015"
+      },
+      "creationDate": "2015-08-11T08:56:00Z",
+      "city": "São Paulo",
+      "siteURL": "https://www.ingresso.com/filme/a-escolha-perfeita-2?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=a-escolha-perfeita-2",
+      "nationalSiteURL": "https://www.ingresso.com/filme/a-escolha-perfeita-2?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=a-escolha-perfeita-2",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/movie/a-escolha-perfeita-2/747c8749-ef8d-4b95-affd-424a33996176.webp",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/11021-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Comédia",
+        "Musical"
+      ],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": null,
+      "ratingDetails": {
+        "id": 1,
+        "name": "12 anos",
+        "label": "12",
+        "displayName": "12 anos",
+        "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+        "color": "#FBC115"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "33644",
+      "title": "A Paixão De Cristo (Relançamento)",
+      "originalTitle": "The Passion of the Christ",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Estados Unidos",
+      "releaseYear": 2004,
+      "priority": 3200,
+      "contentRating": "18 anos",
+      "duration": "127",
+      "rating": 0.0,
+      "synopsis": "As últimas 12 horas da vida de Jesus de Nazaré (James Caviezel). No meio da noite, Jesus é traído por Judas (Luca Lionello) e é preso por soldados no Monte das Oliveiras, sob o comando de religiosos hebreus, que eram liderados por Caifás (Matti Sbraglia). Após ser severamente espancado pelos seus captores, Jesus é entregue para o governador romano na Judéia, Poncio Pilatos (Hristo Shopov), pois só ele poderia ordenar a pena de morte para Jesus. Pilatos não entende o que aquele homem possa ter feito de tão horrível para pedirem a pena máxima e eram os hebreus que pediam isto. Pilatos tenta passar a decisão para Herodes (Luca de Domenicis), governador da Galiléia, pois Jesus era de lá. Herodes também não encontra nada que incrimine Jesus e o assunto volta para Pilatos, que vai perdendo o controle da situação enquanto boa parte da população pede que Jesus seja crucificado. Tentando acalmar o povo e a província, que detesta, Pilatos vai cedendo sob os olhares incriminadores de Claudia (Claudia Gerini), sua mulher, que considera Jesus um santo.",
+      "cast": "Jim Caviezel, Maia Morgenstern, Monica Bellucci ",
+      "director": "Mel Gibson",
+      "directors": "Mel Gibson",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/prd/img/movie/a-paixao-de-cristo-relancamento/b3acb246-cb87-4ada-bf48-6a4064c9fc68.webp",
+      "distributor": "Heaven Content / Paris Filmes",
+      "inPreSale": true,
+      "isReexhibition": false,
+      "isComingSoon": true,
+      "urlKey": "a-paixao-de-cristo-relancamento",
+      "isPlaying": true,
+      "countIsPlaying": 42,
+      "premiereDate": {
+        "localDate": "2026-12-10T00:00:00+00:00",
+        "isToday": false,
+        "dayOfWeek": "quinta-feira",
+        "dayAndMonth": "10/12",
+        "hour": "00:00",
+        "year": "2026"
+      },
+      "creationDate": "2026-09-10T15:08:52Z",
+      "city": "São Paulo",
+      "siteURL": "https://www.ingresso.com/filme/a-paixao-de-cristo-relancamento?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=a-paixao-de-cristo-relancamento",
+      "nationalSiteURL": "https://www.ingresso.com/filme/a-paixao-de-cristo-relancamento?city=sao-paulo&partnership=no-such-partner-xyz&ing_source=api&ing_medium=link-filme&ing_campaign=no-such-partner-xyz&ing_content=a-paixao-de-cristo-relancamento",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/movie/a-paixao-de-cristo-relancamento/7c1ee04e-a2a6-4c83-aafa-c190a58110ff.webp",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/prd/img/movie/a-paixao-de-cristo-relancamento/b3acb246-cb87-4ada-bf48-6a4064c9fc68.webp",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Drama",
+        "Religião"
+      ],
+      "ratingDescriptors": [
+        "Autoagressão ou Suicídio",
+        "Violência Extrema"
+      ],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": null,
+      "ratingDetails": {
+        "id": 5,
+        "name": "18 anos",
+        "label": "18",
+        "displayName": "18 anos",
+        "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência, Violência contra Vulnerável, Violência Sexual, Autoagressão ou Suicídio.",
+        "color": "#000000"
+      },
+      "b2BEventId": null,
+      "cities": []
+    }
+  ],
+  "count": 10
+}

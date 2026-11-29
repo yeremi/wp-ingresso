@@ -1,0 +1,60 @@
+[
+  {
+    "date": "2026-11-30",
+    "dateFormatted": "30/11",
+    "dayOfWeek": "segunda-feira",
+    "isToday": false,
+    "sessionTypes": [
+      "Normal",
+      "Legendado"
+    ],
+    "filters": [
+      {
+        "byDisplayAttributeGroups": [
+          {
+            "displayName": "Formato de exibição",
+            "description": "Referem-se aos formatos de projeção do filme",
+            "iconUrl": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/icon_b6262d0b-c727-445e-a722-efef6bd9797f.svg",
+            "showGrouped": false,
+            "exclusiveSelection": true,
+            "displayAttributes": [
+              {
+                "id": 1,
+                "name": "Normal",
+                "alias": null,
+                "display": false,
+                "typeDescriptions": {
+                  "detailedDescription": null,
+                  "detailedImage": "",
+                  "summaryDescription": null,
+                  "summaryImage": ""
+                }
+              }
+            ]
+          },
+          {
+            "displayName": "Idioma",
+            "description": "",
+            "iconUrl": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/icon_cd3e7af8-0f8b-43eb-93e0-840ea39fed89.svg",
+            "showGrouped": false,
+            "exclusiveSelection": true,
+            "displayAttributes": [
+              {
+                "id": 4,
+                "name": "Legendado",
+                "alias": "LEG",
+                "display": true,
+                "typeDescriptions": {
+                  "detailedDescription": null,
+                  "detailedImage": "",
+                  "summaryDescription": null,
+                  "summaryImage": ""
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

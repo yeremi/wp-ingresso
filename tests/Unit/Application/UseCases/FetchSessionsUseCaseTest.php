@@ -41,25 +41,13 @@ class FetchSessionsUseCaseTest extends TestCase
         $this->assertEquals(new GenericSession(), $useCase->getOne('missing'));
     }
 
-    public function testGetByCityAndTheaterReturnsRepositoryResult(): void
+    public function testGetByCityAndTheaterReturnsTheDays(): void
     {
-        $showtime = new ShowtimeByTheater();
+        $days = [new ShowtimeByTheater(), new ShowtimeByTheater()];
         $repository = $this->createMock(SessionsRepositoryInterface::class);
-        $repository->method('fetchByCityAndTheater')->willReturn($showtime);
+        $repository->method('fetchByCityAndTheater')->willReturn($days);
 
-        $useCase = new FetchSessionsUseCase($repository);
-
-        $this->assertSame($showtime, $useCase->getByCityAndTheater());
-    }
-
-    public function testGetByCityAndTheaterReturnsEmptyObjectWhenRepositoryReturnsNull(): void
-    {
-        $repository = $this->createMock(SessionsRepositoryInterface::class);
-        $repository->method('fetchByCityAndTheater')->willReturn(null);
-
-        $useCase = new FetchSessionsUseCase($repository);
-
-        $this->assertEquals(new ShowtimeByTheater(), $useCase->getByCityAndTheater());
+        $this->assertSame($days, (new FetchSessionsUseCase($repository))->getByCityAndTheater());
     }
 
     public function testGetByCityAndEventReturnsRepositoryResult(): void
@@ -121,9 +109,9 @@ class FetchSessionsUseCaseTest extends TestCase
         $this->assertSame([], $useCase->getByEventAndPartnership('event-1'));
     }
 
-    public function testGetDatedByEventReturnsRepositoryResult(): void
+    public function testGetDatedByEventReturnsTheDays(): void
     {
-        $dates = new ShowtimeDates();
+        $dates = [new ShowtimeDates()];
         $repository = $this->createMock(SessionsRepositoryInterface::class);
         $repository->expects($this->once())
             ->method('fetchDatedByEvent')
@@ -133,16 +121,6 @@ class FetchSessionsUseCaseTest extends TestCase
         $useCase = new FetchSessionsUseCase($repository);
 
         $this->assertSame($dates, $useCase->getDatedByEvent('event-1'));
-    }
-
-    public function testGetDatedByEventReturnsEmptyObjectWhenRepositoryReturnsNull(): void
-    {
-        $repository = $this->createMock(SessionsRepositoryInterface::class);
-        $repository->method('fetchDatedByEvent')->willReturn(null);
-
-        $useCase = new FetchSessionsUseCase($repository);
-
-        $this->assertEquals(new ShowtimeDates(), $useCase->getDatedByEvent('event-1'));
     }
 
     /**

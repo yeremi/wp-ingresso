@@ -1,0 +1,76 @@
+{
+  "id": "31051",
+  "title": "Uma Em Mil",
+  "originalTitle": "Uma em Mil",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Brasil",
+  "releaseYear": 2025,
+  "priority": 3500,
+  "contentRating": "10 anos",
+  "duration": "70",
+  "rating": 0.0,
+  "synopsis": "É bem normal dizerem que 'uma em mil' são as chances de uma pessoa nascer com Down. Este filme é dirigido por dois irmãos, e o mais jovem tem a síndrome. Juntos, eles tentam entender por que um deles nunca trocou uma lâmpada na vida e descobrem o que a invenção do rádio tem a ver com a invenção da escada. Isso mesmo, este não é um filme normal.",
+  "cast": "Tiago Rubert, Cleber Puntel, Giselda Salete Rubert, Olinda Dal Ri Puntel, Jonatas Rubert",
+  "director": "Jonatas Rubert, Tiago Rubert",
+  "directors": "Jonatas Rubert, Tiago Rubert",
+  "imageFeatured": "https://festivaldorio.s3.amazonaws.com/2025/site/ingresso_com/ingresso_filme/umaemm_f01cor_2025115347.jpg",
+  "distributor": "Alata",
+  "inPreSale": false,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "uma-em-mil",
+  "isPlaying": false,
+  "countIsPlaying": 0,
+  "premiereDate": {
+    "localDate": "2026-12-03T00:00:00+00:00",
+    "isToday": false,
+    "dayOfWeek": "quinta-feira",
+    "dayAndMonth": "03/12",
+    "hour": "00:00",
+    "year": "2026"
+  },
+  "creationDate": "2025-09-24T19:46:28Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/uma-em-mil?city=rio-de-janeiro&partnership=home",
+  "nationalSiteURL": "https://www.ingresso.com/filme/uma-em-mil?city=rio-de-janeiro&partnership=home",
+  "images": [
+    {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/uma-em-mil/356b4d0a-1536-4e3a-a5b8-8d3fb470696f.webp",
+      "type": "PosterPortrait"
+    },
+    {
+      "url": "https://festivaldorio.s3.amazonaws.com/2025/site/ingresso_com/ingresso_filme/umaemm_f01cor_2025115347.jpg",
+      "type": "PosterHorizontal"
+    }
+  ],
+  "genres": [
+    "Documentário",
+    "Musical"
+  ],
+  "ratingDescriptors": [
+    "Temas Sensíveis"
+  ],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [
+    {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=r4nH5or1pmA",
+      "embeddedUrl": "//www.youtube.com/embed/r4nH5or1pmA"
+    }
+  ],
+  "partnershipType": "",
+  "ratingDetails": {
+    "id": 29,
+    "name": "10 anos",
+    "label": "10",
+    "displayName": "10 anos",
+    "description": "Temas Sensíveis, Violência.",
+    "color": "#0095DA"
+  },
+  "b2BEventId": null,
+  "cities": []
+}

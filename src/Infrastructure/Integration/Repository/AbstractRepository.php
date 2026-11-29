@@ -63,8 +63,8 @@ abstract class AbstractRepository
      * @param array<string, string> $parameters
      * @param class-string<T> $targetClass
      * @param bool $settingsOnly True when the endpoint is built from the plugin's settings only:
-     *                           it may be cached, and a 404 points to a wrong setting, so it is
-     *                           logged. False when a parameter comes from the visitor (e.g. an
+     *                           it may be cached, and a 404 is logged. (A wrong city or theater
+     *                           gets a 204, an empty answer that isn't logged: see ING-66.) False when a parameter comes from the visitor (e.g. an
      *                           event id): never cached, and a 404 just means "unknown id".
      * @param ApiFailure|null $failure Set to why the request failed, or null when it returned data
      *                                 (or the route couldn't be built).

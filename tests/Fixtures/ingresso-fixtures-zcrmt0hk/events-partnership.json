@@ -1,0 +1,301 @@
+{
+  "items": [
+    {
+      "id": "22360",
+      "title": "Picuruta - A Lenda do Gato",
+      "originalTitle": "Picuruta - A Lenda do Gato",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Brasil",
+      "releaseYear": 2018,
+      "priority": 116,
+      "contentRating": "Livre",
+      "duration": "107",
+      "rating": 0.0,
+      "synopsis": "Como o filho de um humilde caminhoneiro de Santos provou que era possível viver do surf, rompendo com os paradigmas de um esporte até então dominado por uma elite da Zona Sul carioca, para se tornar o exemplo a ser seguido por gerações de surfistas profissionais - culminando nos atuais títulos mundiais e brasileiros.",
+      "cast": "Picuruta Salazar",
+      "director": "Alex Miranda",
+      "directors": "Alex Miranda",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/22360-destaque.jpg",
+      "distributor": "Trator Filmes",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "picuruta-a-lenda-do-gato",
+      "isPlaying": false,
+      "countIsPlaying": 0,
+      "premiereDate": null,
+      "creationDate": "0001-01-01T00:00:00Z",
+      "city": "Rio de Janeiro",
+      "siteURL": "https://www.ingresso.com/filme/picuruta-a-lenda-do-gato?city=rio-de-janeiro&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/filme/picuruta-a-lenda-do-gato?city=rio-de-janeiro&partnership=home",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/22360-cartaz.jpg",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/22360-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Documentário"
+      ],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": "",
+      "ratingDetails": {
+        "id": 3,
+        "name": "Livre",
+        "label": "L",
+        "displayName": "livre",
+        "description": "Não há inadequações.",
+        "color": "#00A651"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "2145",
+      "title": "Terno",
+      "originalTitle": "",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "",
+      "releaseYear": 0,
+      "priority": 3200,
+      "contentRating": "Livre",
+      "duration": "",
+      "rating": 0.0,
+      "synopsis": "A um dia do casamento de Marcelo, o alfaiate, o noivo e seu pai terão de consertar mais do que as medidas de um terno. Pai e filho precisam ajustar as diferenças que os mantiveram afastados durante toda uma vida.",
+      "cast": "ÊNIO GONÇALVES, \r\nWALTER BREDA, \r\nANDRÉ GUERREIRO LOPES, \r\nHELENA IGNEZ\t",
+      "director": "GABRIELA AMARAL ALMEIDA, \r\nLUANA DEMANGE",
+      "directors": "GABRIELA AMARAL ALMEIDA, \r\nLUANA DEMANGE",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/2145-destaque.jpg",
+      "distributor": "",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "terno",
+      "isPlaying": false,
+      "countIsPlaying": 0,
+      "premiereDate": null,
+      "creationDate": "2013-09-12T11:48:00Z",
+      "city": "Rio de Janeiro",
+      "siteURL": "https://www.ingresso.com/filme/terno?city=rio-de-janeiro&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/filme/terno?city=rio-de-janeiro&partnership=home",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/2145-cartaz.jpg",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/2145-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": "",
+      "ratingDetails": {
+        "id": 3,
+        "name": "Livre",
+        "label": "L",
+        "displayName": "livre",
+        "description": "Não há inadequações.",
+        "color": "#00A651"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "5356",
+      "title": "Filmes Inéditos de Eduardo Coutinho",
+      "originalTitle": "Filmes Inéditos de Eduardo Coutinho",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "",
+      "releaseYear": 0,
+      "priority": 3200,
+      "contentRating": "Verifique a Classificação",
+      "duration": "",
+      "rating": 0.0,
+      "synopsis": "",
+      "cast": "",
+      "director": "",
+      "directors": "",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/5356-destaque.jpg",
+      "distributor": "",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "filmes-ineditos-de-eduardo-coutinho",
+      "isPlaying": false,
+      "countIsPlaying": 0,
+      "premiereDate": null,
+      "creationDate": "2014-05-02T14:56:00Z",
+      "city": "Rio de Janeiro",
+      "siteURL": "https://www.ingresso.com/filme/filmes-ineditos-de-eduardo-coutinho?city=rio-de-janeiro&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/filme/filmes-ineditos-de-eduardo-coutinho?city=rio-de-janeiro&partnership=home",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/5356-cartaz.jpg",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/5356-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": "",
+      "ratingDetails": {
+        "id": 61,
+        "name": "Verifique a Classificação",
+        "label": "?",
+        "displayName": "?",
+        "description": "Consulte a classificação",
+        "color": "#666"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "7697",
+      "title": "Coleção Joly-Normandin",
+      "originalTitle": "Coleção Joly-Normandin",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "Espanha",
+      "releaseYear": 0,
+      "priority": 3200,
+      "contentRating": "Livre",
+      "duration": "50",
+      "rating": 0.0,
+      "synopsis": "",
+      "cast": "",
+      "director": "",
+      "directors": "",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/7697-destaque.jpg",
+      "distributor": "",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "colecao-joly-normandin",
+      "isPlaying": false,
+      "countIsPlaying": 0,
+      "premiereDate": null,
+      "creationDate": "2014-10-08T14:02:00Z",
+      "city": "Rio de Janeiro",
+      "siteURL": "https://www.ingresso.com/filme/colecao-joly-normandin?city=rio-de-janeiro&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/filme/colecao-joly-normandin?city=rio-de-janeiro&partnership=home",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/7697-cartaz.jpg",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/7697-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [
+        "Festival"
+      ],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": "",
+      "ratingDetails": {
+        "id": 3,
+        "name": "Livre",
+        "label": "L",
+        "displayName": "livre",
+        "description": "Não há inadequações.",
+        "color": "#00A651"
+      },
+      "b2BEventId": null,
+      "cities": []
+    },
+    {
+      "id": "2191",
+      "title": "Carioca era um rio",
+      "originalTitle": "",
+      "type": "Filme",
+      "movieIdUrl": "",
+      "ancineId": "",
+      "countryOrigin": "",
+      "releaseYear": 0,
+      "priority": 3200,
+      "contentRating": "Livre",
+      "duration": "",
+      "rating": 0.0,
+      "synopsis": "Documentário sobre o rio que deu nome aos habitantes da cidade do Rio de Janeiro. Principal fonte de abastecimento de água por dois séculos, o Rio Carioca orientou o crescimento dessa capital, mas hoje é um grande canal de esgoto submerso que desagua na Baía da Guanabara. A história desse rio é a história do desenvolvimento urbano no Brasil.",
+      "cast": "",
+      "director": "SIMPLÍCIO NETO",
+      "directors": "SIMPLÍCIO NETO",
+      "imageFeatured": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/2191-destaque.jpg",
+      "distributor": "",
+      "inPreSale": false,
+      "isReexhibition": false,
+      "isComingSoon": false,
+      "urlKey": "carioca-era-um-rio",
+      "isPlaying": false,
+      "countIsPlaying": 0,
+      "premiereDate": null,
+      "creationDate": "2013-09-12T11:48:00Z",
+      "city": "Rio de Janeiro",
+      "siteURL": "https://www.ingresso.com/filme/carioca-era-um-rio?city=rio-de-janeiro&partnership=home",
+      "nationalSiteURL": "https://www.ingresso.com/filme/carioca-era-um-rio?city=rio-de-janeiro&partnership=home",
+      "images": [
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/2191-cartaz.jpg",
+          "type": "PosterPortrait"
+        },
+        {
+          "url": "https://ingresso-a.akamaihd.net/img/cinema/cartaz/2191-destaque.jpg",
+          "type": "PosterHorizontal"
+        }
+      ],
+      "genres": [],
+      "ratingDescriptors": [],
+      "accessibilityHubs": [],
+      "completeTags": [],
+      "tags": [],
+      "trailers": [],
+      "partnershipType": "",
+      "ratingDetails": {
+        "id": 3,
+        "name": "Livre",
+        "label": "L",
+        "displayName": "livre",
+        "description": "Não há inadequações.",
+        "color": "#00A651"
+      },
+      "b2BEventId": null,
+      "cities": []
+    }
+  ],
+  "count": 18965
+}
