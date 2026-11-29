@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ingresso/highlights",
+  "title": "Highlights",
+  "category": "widgets",
+  "icon": "video-alt3",
+  "description": "Highlighted movies of the configured theaters, from Ingresso.com.",
+  "textdomain": "wp-ingresso",
+  "attributes": {
+    "count": {
+      "type": "integer",
+      "default": 3
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "wp-ingresso-styles"
+}

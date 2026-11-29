@@ -5,9 +5,11 @@ module.exports = {
     corePlugins: {
         preflight: false,
     },
+    // Every file that prints plugin markup; a class only used in a file outside these globs is
+    // purged from the build (TailwindContentTest checks the templates are covered).
     content: [
-        './templates/*.php',
-        './wp-ingresso/*.php',
+        './templates/**/*.php',
+        './src/**/*.php',
     ],
     safelist: [
         'wp-ingresso-border-transparent',

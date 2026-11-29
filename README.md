@@ -32,7 +32,7 @@ After that, make sure to activate the plugin from your WordPress dashboard.
 
 ## Requirements
 
-- **WordPress Version**: ^6.5.2.
+- **WordPress Version**: 6.7 or later.
 - **PHP Version**: 8.2 or higher.
 
 ---
@@ -40,15 +40,18 @@ After that, make sure to activate the plugin from your WordPress dashboard.
 ## FAQ
 
 1. **How do I customize the frontend output?**
-   Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php` for `/cinema`, `template-ingresso-event.php` for a film page) into a `wp-ingresso/` folder in your theme, e.g. `my-theme/wp-ingresso/template-ingresso-event.php`, then customize the HTML as needed. A child theme's copy wins over the parent theme's. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter.
+   Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php` for `/cinema`, `template-ingresso-event.php` for a film page) into a `wp-ingresso/` folder in your theme, e.g. `my-theme/wp-ingresso/template-ingresso-event.php`, then customize the HTML as needed. A child theme's copy wins over the parent theme's. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter. The sections of `/cinema` (highlights, now playing, coming soon, and the empty state) are in `templates/parts/`; override one in `wp-ingresso/parts/<name>.php` to change it on the page and in its block.
 
-2. **Can I use this plugin on multisite installations?**  
+2. **Can I show the movie lists on other pages?**  
+   Yes. Add the *Now playing*, *Coming soon* or *Highlights* block (Widgets category) to any post, page or template, and choose how many movies it shows.
+
+3. **Can I use this plugin on multisite installations?**  
    Yes, this plugin is compatible with WordPress multisite.
 
-3. **Does it support caching?**  
+4. **Does it support caching?**  
    Yes. The movie lists (the endpoints built from your settings) are cached for 10 minutes (change it with the `ingresso_cache_ttl` filter, in seconds, up to 12 hours; 0 turns it off), and a cached copy is shown while the Ingresso API is unavailable. Pages for a single movie and its showtimes are always fetched live. Use *Settings → Ingresso → Clear cache* to fetch fresh data right away.
 
-4. **Can I extend the plugin for more external APIs?**  
+5. **Can I extend the plugin for more external APIs?**  
    No, the plugin works only with Ingresso.com API client.
 
 ---

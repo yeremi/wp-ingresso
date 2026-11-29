@@ -40,10 +40,23 @@ class StylesRegistrationTest extends TestCase
         parent::tearDown();
     }
 
-    public function testRegistersButDoesNotEnqueueOnOtherPages(): void
+    public function testRegistersTheStylesheetOnInitForTheBlocks(): void
+    {
+        // block.json "style": "wp-ingresso-styles" needs the handle registered, in the editor too.
+        expect('wp_register_style')->once()->with(
+            'wp-ingresso-styles',
+            'https://example.test/wp-content/plugins/wp-ingresso/assets/css/wp-ingresso-styles.min.css',
+            [],
+            '0.1.0'
+        );
+        expect('wp_enqueue_style')->never();
+
+        (new StylesRegistration())->registerStyles();
+    }
+
+    public function testDoesNotEnqueueOnOtherPages(): void
     {
         expectApplied(StylesRegistration::FILTER_ENQUEUE)->once()->with(false);
-        expect('wp_register_style')->once();
         expect('wp_enqueue_style')->never();
 
         (new StylesRegistration())->loadWPIngressoStyles();
@@ -52,7 +65,6 @@ class StylesRegistrationTest extends TestCase
     public function testEnqueuesWhenAPluginPageOrTheThemeAsksForIt(): void
     {
         expectApplied(StylesRegistration::FILTER_ENQUEUE)->once()->andReturn(true);
-        expect('wp_register_style')->once();
         expect('wp_enqueue_style')->once()->with('wp-ingresso-styles');
 
         (new StylesRegistration())->loadWPIngressoStyles();

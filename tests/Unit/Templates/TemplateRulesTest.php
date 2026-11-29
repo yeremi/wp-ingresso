@@ -27,10 +27,11 @@ class TemplateRulesTest extends TestCase
      */
     public static function provideTemplates(): iterable
     {
-        $files = glob(dirname(__DIR__, 3) . '/templates/*.php') ?: [];
+        // Parts included: their markup used to be in the page templates.
+        $files = glob(dirname(__DIR__, 3) . '/templates/{,parts/}*.php', GLOB_BRACE) ?: [];
         self::assertNotEmpty($files);
         foreach ($files as $file) {
-            yield basename($file) => [$file];
+            yield basename(dirname($file)) . '/' . basename($file) => [$file];
         }
     }
 }

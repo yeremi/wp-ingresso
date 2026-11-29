@@ -20,6 +20,7 @@
 	"scripts": {
 		"dev:scss": "tailwindcss -i ./resources/scss/frontend.scss -o ./assets/css/wp-ingresso-styles.css",
 		"dev:js": "webpack --watch",
+		"build:blocks": "wp-scripts build --config node_modules/@wordpress/scripts/config/webpack.config.js --webpack-src-dir=resources/blocks --output-path=assets/blocks",
 		"build": "bash ./build.sh"
 	},
 	"devDependencies": {

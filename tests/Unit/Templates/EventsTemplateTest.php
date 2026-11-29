@@ -10,6 +10,7 @@ use Yeremi\Ingresso\Domain\ValueObject\EventList;
 use Yeremi\Ingresso\Domain\ValueObject\Highlight;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\FilterResult;
 use Yeremi\Ingresso\Infrastructure\WordPress\Functions\TemplatesFunctions;
+use Yeremi\Ingresso\Presentation\Frontend\Sections;
 
 use function Brain\Monkey\Filters\expectApplied;
 use function Brain\Monkey\Functions\stubEscapeFunctions;
@@ -37,6 +38,14 @@ class EventsTemplateTest extends TestCase
         setUp();
         stubEscapeFunctions();
         stubTranslationFunctions();
+        when('add_action')->justReturn(true);
+        when('register_deactivation_hook')->justReturn(null);
+        when('plugin_dir_path')->justReturn(dirname(__DIR__, 3) . '/');
+        // No theme override: the parts come from the plugin's templates/parts/.
+        when('locate_template')->justReturn('');
+        defined('ABSPATH') || define('ABSPATH', '/');
+        // For getPluginDirPath().
+        require_once dirname(__DIR__, 3) . '/wp-ingresso.php';
         when('get_header')->justReturn(null);
         when('get_footer')->justReturn(null);
         when('home_url')->alias(static fn (string $path = ''): string => 'https://site.example/' . $path);
@@ -44,11 +53,13 @@ class EventsTemplateTest extends TestCase
         // Only the three listing filters are hooked; the poster filter isn't, so posters are ''.
         when('has_filter')->alias(static fn (string $filter): bool => in_array($filter, self::TEMPLATE_FILTERS, true));
         FilterResult::reset();
+        Sections::reset();
     }
 
     protected function tearDown(): void
     {
         FilterResult::reset();
+        Sections::reset();
         tearDown();
         parent::tearDown();
     }
