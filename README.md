@@ -71,6 +71,13 @@ npm run build:blocks     # build the blocks (resources/blocks → assets/blocks,
 npx wp-env start         # local WordPress 6.7 on http://localhost:8890 (admin / password)
 ```
 
+In wp-env the plugin works with real data without a Brazilian connection: a mu-plugin that only
+exists there (`tests/WpEnv/mu-plugins/`) answers the Ingresso API with the recorded fixtures below,
+with their statuses (an unknown film is a 404), and fills in the settings they were recorded with
+(city 1, partnership `home`, theater 413) when none are saved. Open http://localhost:8890/cinema/.
+Only the recorded film (1819, Spartacus) has showtimes; other film pages show "No showtimes are
+available", as the API does for a film without sessions.
+
 ### Real API fixtures
 
 The repository tests also run against real responses of the Ingresso API, stored in
