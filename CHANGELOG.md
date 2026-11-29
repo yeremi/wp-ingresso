@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: template overrides are also found in the parent theme (`wp-ingresso/<template>` is looked up with `locate_template()`, child theme first, like core's own templates), and the README names the real template folder and files (ING-38).
 - Fix: the template functions (`EventFunctions`, `SessionFunctions`, `TemplatesFunctions`) check what the plugin's public filters return. A callback returning a wrong type is reported once with `_doing_it_wrong()` and the page shows its empty state instead of failing with a TypeError. `getAllMovies()` now always returns an `EventList`, and `getSoon()`, `getNowPlayingByCityAndPartnership()` and `getHighlightsByCityAndPartnership()` a list (ING-35).
 - Fix: `EventFunctions::getTrailers()` takes an `Event`; it took a string, which the plugin's own filter callback rejected with a TypeError on any call (ING-19).
 - Fix: API dates (premieres, showtime days) are no longer shown as today when they can't be read, and a date with an offset (`…T22:00:00-03:00`) no longer moves to the next day. Only ISO 8601 dates are read; the calendar date written in the value is shown, in the site's date format, and the API's own label is used when the date can't be read. Dates are formatted with `wp_date()`, so `date_i18n` filters no longer apply to them (ING-25).
