@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: posters on `/cinema` and in the list blocks (highlights, now playing, coming soon) fill their card. They were shown at the image file's own size, so a large poster was cut off by the card and a small one left a gap. Theme overrides of `wp-ingresso/parts/` keep their own markup; add `wp-ingresso-block wp-ingresso-w-full wp-ingresso-h-auto` to the poster `<img>` there.
 - Fix: a film without a poster shows its title instead of an empty image (1 of 131 coming-soon films in real data); the film page leaves the poster out. The "A12" age rating (self-rated) shows its badge. A theater's operation policies were read from a misspelled key (`operationPolices`), now `operationPolicies` / `getOperationPolicies()`.
 - Fix: checked against real Ingresso API responses (captured from Brazil as test fixtures, ING-59). Sessions by theater and session dates return one item per day, so `SessionsRepository::fetchByCityAndTheater()` and `fetchDatedByEvent()` (and their use cases) now return lists; they returned null for every real response. A single session's `theater` and `event` are objects, now mapped to `SimplifiedTheater` and `Event`; `/sessions/{id}` failed to map (ING-60).
 - Fix: accessibility of the templates and blocks (ING-24, ING-48, ING-49, ING-50).
