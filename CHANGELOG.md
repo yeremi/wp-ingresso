@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix: the settings are saved through the WordPress Settings API (`register_setting()` with a sanitize callback). Values are stored as typed (trimmed) instead of HTML-encoded (`a&b` was stored as `a&#38;b`, and the `#` cut the API URL), an empty or invalid ID shows a field error and keeps the stored value instead of saving with "Settings saved", the form has one nonce, and the Theater Code is optional (it is used for the highlights) and may be a comma-separated list. "Clear cache" posts to `admin-post.php` and its notice is shown once. The option name is defined once (`SettingsManagerManager::OPTION`) (ING-27).
 - Fix: template overrides are also found in the parent theme (`wp-ingresso/<template>` is looked up with `locate_template()`, child theme first, like core's own templates), and the README names the real template folder and files (ING-38).
 - Fix: the template functions (`EventFunctions`, `SessionFunctions`, `TemplatesFunctions`) check what the plugin's public filters return. A callback returning a wrong type is reported once with `_doing_it_wrong()` and the page shows its empty state instead of failing with a TypeError. `getAllMovies()` now always returns an `EventList`, and `getSoon()`, `getNowPlayingByCityAndPartnership()` and `getHighlightsByCityAndPartnership()` a list (ING-35).
 - Fix: `EventFunctions::getTrailers()` takes an `Event`; it took a string, which the plugin's own filter callback rejected with a TypeError on any call (ING-19).

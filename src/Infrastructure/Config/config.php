@@ -7,7 +7,6 @@ use Yeremi\Ingresso\Application\UseCases\FetchEventsUseCase;
 use Yeremi\Ingresso\Application\UseCases\FetchPassportPromotionUseCase;
 use Yeremi\Ingresso\Application\UseCases\FetchSessionsUseCase;
 use Yeremi\Ingresso\Application\UseCases\FetchTemplatesUseCase;
-use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
 use Yeremi\Ingresso\Domain\Repositories\EventsRepositoryInterface;
 use Yeremi\Ingresso\Domain\Repositories\PassportPromotionRepositoryInterface;
 use Yeremi\Ingresso\Domain\Repositories\SessionsRepositoryInterface;
@@ -100,10 +99,9 @@ return [
         $renderer = $container->get(TemplateRendererFactory::class);
         /** @var SettingsManagerInterface $settingsManager */
         $settingsManager = $container->get(SettingsManagerInterface::class);
-        $settingsEntity = new SettingsEntity();
         /** @var ApiCache $cache */
         $cache = $container->get(ApiCache::class);
-        $adminPage = new SettingsPage($renderer, $settingsManager, $settingsEntity, $cache);
+        $adminPage = new SettingsPage($renderer, $settingsManager, $cache);
         $adminPage->init();
         return $adminPage;
     }),

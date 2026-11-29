@@ -6,27 +6,142 @@ namespace Yeremi\Ingresso\Presentation\Admin;
 
 use Yeremi\Ingresso\Domain\Entity\SettingsEntity;
 use Yeremi\Ingresso\Infrastructure\API\ApiCache;
-use Yeremi\Ingresso\Exception\InvalidArgumentException;
 
 use function Yeremi\Ingresso\getPluginDirPath;
 
+/**
+ * Settings → Ingresso. The settings are saved by WordPress's Settings API (`options.php`)
+ * through {@see self::sanitize()}; the "Clear cache" button posts to `admin-post.php`.
+ */
 class SettingsPage
 {
+    public const SLUG = 'wp_ingresso_settings';
+
+    public const GROUP = 'wp_ingresso_settings_group';
+
+    public const CLEAR_CACHE_ACTION = 'wp_ingresso_clear_cache';
+
     /** Its own field name, so the page doesn't have two elements with id="_wpnonce". */
     public const CLEAR_CACHE_NONCE = 'wp-ingresso-cache-nonce';
+
+    /**
+     * IDs and codes go into API route segments: letters, digits, hyphens and underscores.
+     */
+    private const VALUE_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
+
+    /** The theaters go to the `theatersIds` query parameter, which may take a comma list. */
+    private const THEATERS_PATTERN = '/\A[A-Za-z0-9_-]+(?:,[A-Za-z0-9_-]+)*\z/';
+
+    /** Field => whether it is required. Only the highlights use the theater. */
+    private const FIELDS = ['cityId' => true, 'theaterId' => false, 'partnership' => true];
 
     public function __construct(
         private readonly TemplateRendererFactory $templateRendererFactory,
         private readonly SettingsManagerInterface $settingsManager,
-        private readonly SettingsEntity $settingsEntity,
         private readonly ApiCache $apiCache,
     ) {
     }
 
     public function init(): void
     {
+        add_action('admin_init', $this->registerSetting(...));
         add_action('admin_menu', $this->addAdminMenu(...));
         add_action('admin_notices', $this->renderInvalidSettingsNotice(...));
+        add_action('admin_post_' . self::CLEAR_CACHE_ACTION, $this->clearCache(...));
+    }
+
+    public function registerSetting(): void
+    {
+        register_setting(self::GROUP, SettingsManagerManager::OPTION, [
+            'type' => 'array',
+            'default' => [],
+            'sanitize_callback' => $this->sanitize(...),
+            'show_in_rest' => false,
+        ]);
+    }
+
+    /**
+     * Validates the submitted settings. A missing or invalid field gets a field error and
+     * keeps its stored value, so a mistake never blanks a working setting. Values are stored
+     * as typed (trimmed), never HTML-encoded.
+     *
+     * WordPress can call this twice for one save (when the option doesn't exist yet,
+     * add_option() sanitizes the first result again), so errors are added once.
+     *
+     * @return array{cityId: string, theaterId: string, partnership: string}
+     */
+    public function sanitize(mixed $input): array
+    {
+        /** @var array{cityId: string, theaterId: string, partnership: string} $settings */
+        $settings = $this->settingsManager->getAll()->toArray();
+        if (!is_array($input)) {
+            $this->addError('form', __('The form data was invalid. Nothing was saved.', 'wp-ingresso'));
+            return $settings;
+        }
+
+        if ($this->hasError('form')) {
+            // The second pass over the stored values the first pass kept: nothing more to report.
+            return $settings;
+        }
+
+        $changed = false;
+        $failed = false;
+        foreach (self::FIELDS as $field => $required) {
+            $value = $this->validField($field, $required, $input[$field] ?? '');
+            if ($value === null) {
+                $failed = true;
+                continue;
+            }
+
+            $changed = $changed || $settings[$field] !== $value;
+            $settings[$field] = $value;
+        }
+
+        if ($failed && $changed) {
+            // options.php only says "Settings saved." when there is no error at all.
+            $this->addError('saved', __('The other settings were saved.', 'wp-ingresso'), 'success');
+        }
+
+        return $settings;
+    }
+
+    /**
+     * The trimmed value to store, or null (with a field error) when it must not be stored.
+     */
+    private function validField(string $field, bool $required, mixed $value): ?string
+    {
+        if (!is_string($value)) {
+            /* translators: %s: field label, e.g. "City ID". */
+            return $this->fieldError($field, __('%s is invalid. It was not changed.', 'wp-ingresso'));
+        }
+
+        $value = trim($value);
+        if ($value === '') {
+            return $required
+                /* translators: %s: field label, e.g. "City ID". */
+                ? $this->fieldError($field, __('%s is required. It was not changed.', 'wp-ingresso'))
+                : '';
+        }
+
+        $pattern = $field === 'theaterId' ? self::THEATERS_PATTERN : self::VALUE_PATTERN;
+        if (preg_match($pattern, $value) !== 1) {
+            return $this->fieldError(
+                $field,
+                /* translators: %s: field label, e.g. "City ID". */
+                __('%s may only contain letters, digits, hyphens and underscores. It was not changed.', 'wp-ingresso')
+            );
+        }
+
+        return $value;
+    }
+
+    /**
+     * @return null So callers can `return $this->fieldError(…)`.
+     */
+    private function fieldError(string $field, string $format): ?string
+    {
+        $this->addError($field, sprintf($format, $this->label($field)));
+        return null;
     }
 
     /**
@@ -36,7 +151,7 @@ class SettingsPage
      */
     public function renderInvalidSettingsNotice(): void
     {
-        if (!current_user_can('manage_options') || $this->isSavingSettings()) {
+        if (!current_user_can('manage_options')) {
             return;
         }
 
@@ -45,84 +160,40 @@ class SettingsPage
             return;
         }
 
-        printf(
-            '<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
-            esc_html(sprintf(
+        $message = in_array(SettingsEntity::WHOLE_OPTION, $invalidOptions, true)
+            ? __('The saved WP Ingresso settings are corrupted.', 'wp-ingresso')
+            : sprintf(
                 /* translators: %s: comma-separated setting names, e.g. "cityId, partnership". */
                 __('WP Ingresso ignored invalid saved settings: %s.', 'wp-ingresso'),
                 implode(', ', $invalidOptions)
-            )),
-            esc_url(admin_url('options-general.php?page=wp_ingresso_settings')),
+            );
+
+        printf(
+            '<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+            esc_html($message),
+            esc_url($this->pageUrl()),
             esc_html__('Review and save the settings again.', 'wp-ingresso')
         );
     }
 
     /**
-     * `admin_notices` runs before the page callback saves, so the notice would still
-     * describe the settings that this request is replacing.
+     * `admin_post_wp_ingresso_clear_cache`. The previous copies stay readable as a fallback
+     * while the API is down (see ApiCache::clear()).
      */
-    private function isSavingSettings(): bool
+    public function clearCache(): void
     {
-        return $this->requestString(INPUT_SERVER, 'REQUEST_METHOD') === 'POST'
-            && $this->requestString(INPUT_GET, 'page') === 'wp_ingresso_settings'
-            && !$this->isClearingCache();
-    }
-
-    private function isClearingCache(): bool
-    {
-        return $this->requestString(INPUT_POST, 'wp-ingresso-action') === 'clear-cache';
-    }
-
-    /**
-     * A request value as a sanitized string. A seam for tests, like {@see self::requestArray()}:
-     * filter_input() ignores changes to the superglobals.
-     *
-     * @param 0|1|5 $type INPUT_POST, INPUT_GET or INPUT_SERVER.
-     */
-    protected function requestString(int $type, string $name): ?string
-    {
-        /** @var string|false|null $value What filter_input() returns for this filter. */
-        $value = filter_input($type, $name, FILTER_SANITIZE_SPECIAL_CHARS);
-
-        return is_string($value) ? $value : null;
-    }
-
-    /**
-     * A request value that must be an array, unfiltered.
-     *
-     * @param 0|1 $type INPUT_POST or INPUT_GET.
-     */
-    protected function requestArray(int $type, string $name): ?array
-    {
-        /** @var array|false|null $value What filter_input() returns with FILTER_REQUIRE_ARRAY. */
-        $value = filter_input($type, $name, FILTER_DEFAULT, FILTER_REQUIRE_ARRAY);
-
-        return is_array($value) ? $value : null;
-    }
-
-    /**
-     * The posted settings fields, or null when the form data is malformed (e.g. a field
-     * posted as an array, `wp-ingresso[cityId][]=1`), so nothing is saved.
-     *
-     * @return array{cityId: string, theaterId: string, partnership: string}|null
-     */
-    private function postedSettings(): ?array
-    {
-        $data = $this->requestArray(INPUT_POST, 'wp-ingresso');
-        if ($data === null) {
-            return null;
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Sorry, you are not allowed to clear the cache.', 'wp-ingresso'), '', ['response' => 403]);
         }
 
-        $fields = [];
-        foreach (['cityId', 'theaterId', 'partnership'] as $key) {
-            if (!isset($data[$key]) || !is_string($data[$key])) {
-                return null;
-            }
+        check_admin_referer(self::CLEAR_CACHE_ACTION, self::CLEAR_CACHE_NONCE);
+        $this->apiCache->clear();
 
-            $fields[$key] = filter_var($data[$key], FILTER_SANITIZE_SPECIAL_CHARS);
-        }
-
-        return $fields;
+        // Shown once by options-head.php, as options.php does for a save: a query arg would
+        // come back with the next save (it stays in _wp_http_referer) or on a reload.
+        add_settings_error(SettingsManagerManager::OPTION, 'cache-cleared', __('The cache was cleared.', 'wp-ingresso'), 'success');
+        set_transient('settings_errors', get_settings_errors(), 30);
+        $this->redirect(add_query_arg('settings-updated', 'true', $this->pageUrl()));
     }
 
     public function addAdminMenu(): void
@@ -131,62 +202,64 @@ class SettingsPage
             _x('Ingresso Settings', 'Settings page title', 'wp-ingresso'),
             _x('Ingresso', 'Menu title', 'wp-ingresso'),
             'manage_options',
-            'wp_ingresso_settings',
+            self::SLUG,
             $this->renderSettingsPage(...)
         );
     }
 
+    /**
+     * Only renders: saving happens in options.php, which redirects back here with the errors
+     * WordPress shows above the page (options-head.php).
+     */
     public function renderSettingsPage(): void
     {
-        $requestMethod = $this->requestString(INPUT_SERVER, 'REQUEST_METHOD');
-
-        $nonce = $this->requestString(INPUT_POST, '_wpnonce');
-
-        $errors = [];
-        $success = false;
-        $cacheCleared = false;
-
-        if ($requestMethod === 'POST' && $this->isClearingCache()) {
-            $cacheNonce = $this->requestString(INPUT_POST, self::CLEAR_CACHE_NONCE);
-            if ($cacheNonce === null || $cacheNonce === '' || !wp_verify_nonce($cacheNonce, 'wp_ingresso_clear_cache')) {
-                wp_die(esc_html__('Security failure. Invalid nonce.', 'wp-ingresso'));
-            }
-
-            $this->apiCache->clear();
-            $cacheCleared = true;
-        } elseif ($requestMethod === 'POST') {
-            if (!is_string($nonce) || empty($nonce) || !wp_verify_nonce($nonce, 'wp_ingresso_nonce')) {
-                wp_die(esc_html__('Security failure. Invalid nonce.', 'wp-ingresso'));
-            }
-
-            $fields = $this->postedSettings();
-            if ($fields === null) {
-                $errors[] = __('The form data was invalid. Nothing was saved.', 'wp-ingresso');
-            }
-
-            if ($fields !== null) {
-                try {
-                    $this->settingsEntity->setCityId($fields['cityId']);
-                    $this->settingsEntity->setTheaterId($fields['theaterId']);
-                    $this->settingsEntity->setPartnership($fields['partnership']);
-
-                    // No cache clear: cached endpoints contain the settings, so new settings use new keys.
-                    $this->settingsManager->save($this->settingsEntity);
-                    $success = true;
-                } catch (InvalidArgumentException $exception) {
-                    $errors[] = $exception->getMessage();
-                }
-            }
+        if (!current_user_can('manage_options')) {
+            return;
         }
 
         $this->templateRendererFactory->getAdminRenderer()->render(
             getPluginDirPath() . 'src/Presentation/Admin/Templates/admin-settings-template.php',
             [
-                'onErrors' => $errors,
-                'onSuccess' => $success,
-                'onCacheCleared' => $cacheCleared,
                 'settings' => $this->settingsManager->getAll(),
+                'optionName' => SettingsManagerManager::OPTION,
             ]
         );
+    }
+
+    /**
+     * Redirects and ends the request. A seam for tests.
+     */
+    protected function redirect(string $url): void
+    {
+        wp_safe_redirect($url);
+        exit;
+    }
+
+    private function pageUrl(): string
+    {
+        return admin_url('options-general.php?page=' . self::SLUG);
+    }
+
+    private function label(string $field): string
+    {
+        return match ($field) {
+            'cityId' => __('City ID', 'wp-ingresso'),
+            'theaterId' => __('Theater Code', 'wp-ingresso'),
+            default => __('Partnership Code', 'wp-ingresso'),
+        };
+    }
+
+    private function addError(string $code, string $message, string $type = 'error'): void
+    {
+        if (!$this->hasError($code)) {
+            add_settings_error(SettingsManagerManager::OPTION, $code, $message, $type);
+        }
+    }
+
+    private function hasError(string $code): bool
+    {
+        /** @var list<array{code: string}> $errors */
+        $errors = get_settings_errors(SettingsManagerManager::OPTION);
+        return in_array($code, array_column($errors, 'code'), true);
     }
 }
