@@ -4,7 +4,7 @@
  * site shows, including the empty state when the Ingresso API has no data.
  */
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, RangeControl } from '@wordpress/components';
+import { PanelBody, RangeControl, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -20,6 +20,17 @@ export function createEdit( blockName, maxCount ) {
 							onChange={ ( count ) => setAttributes( { count } ) }
 							min={ 1 }
 							max={ maxCount }
+						/>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Hide when there are no movies',
+								'wp-ingresso'
+							) }
+							checked={ attributes.hideWhenEmpty }
+							onChange={ ( hideWhenEmpty ) =>
+								setAttributes( { hideWhenEmpty } )
+							}
 						/>
 					</PanelBody>
 				</InspectorControls>

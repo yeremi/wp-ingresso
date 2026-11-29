@@ -46,6 +46,10 @@ Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php
 
 Yes. Add the Now playing, Coming soon or Highlights block (Widgets category) to any post, page or template, and choose how many movies it shows. The Film details and Showtimes blocks show one film: set its Ingresso ID, or leave it empty to show the film of the current /cinema/{id} page.
 
+= Does it work with block themes? =
+
+Yes. On a block theme, /cinema and /cinema/{id} use the plugin's Cinema and Cinema: film templates (Appearance → Editor → Templates), built from its blocks inside your theme's header and footer; edit them there. The PHP templates and their overrides only apply to classic themes; overrides of `templates/parts/` apply to both. The templates use your theme's `header` and `footer` template parts; if your theme names them differently, pick them when editing the template.
+
 = Can I use this plugin on multisite installations? =
 
 Yes, this plugin is compatible with WordPress multisite.

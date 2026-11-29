@@ -88,10 +88,7 @@ class BlocksRegistrationTest extends TestCase
 
         (new BlocksRegistration())->registerBlocks();
 
-        self::assertSame(
-            ['now-playing' => true, 'coming-soon' => true, 'highlights' => true, 'film-details' => true, 'showtimes' => true],
-            $registered
-        );
+        self::assertSame(array_fill_keys(array_keys(BlocksRegistration::BLOCKS), true), $registered);
     }
 
     public function testTheCountAttributeLimitsTheMovies(): void
@@ -128,6 +125,58 @@ class BlocksRegistrationTest extends TestCase
         $html = (new BlocksRegistration())->render('highlights', []);
 
         self::assertSame(1, substr_count($html, 'alt="Film A"'));
+    }
+
+    /**
+     * @dataProvider provideEmptyBlocks
+     */
+    public function testHideWhenEmptyRendersNothingInsteadOfTheNotice(string $block): void
+    {
+        when('get_query_var')->justReturn('');
+        when('apply_filters')->justReturn(null);
+        when('_doing_it_wrong')->justReturn(null);
+
+        self::assertSame('', (new BlocksRegistration())->render($block, ['hideWhenEmpty' => true, 'filmId' => '1']));
+        self::assertStringContainsString('role="status"', (new BlocksRegistration())->render($block, ['filmId' => '1']));
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideEmptyBlocks(): iterable
+    {
+        foreach (array_keys(BlocksRegistration::BLOCKS) as $block) {
+            if ($block !== 'no-movies') {
+                yield $block => [$block];
+            }
+        }
+    }
+
+    public function testTheNoMoviesNoticeOnlyShowsWhenAllListsAreEmpty(): void
+    {
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_HIGHLIGHTS_CITY_PARTNERSHIP)->andReturn([]);
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP)->andReturn(new EventList());
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_SOON)->andReturn(new EventList([new Event(id: '1')]));
+
+        // Now playing is empty but coming soon isn't: no "no movies" notice (ING-21 review).
+        self::assertSame('', (new BlocksRegistration())->render('no-movies', []));
+    }
+
+    public function testTheNoMoviesNoticeWhenEverythingIsEmpty(): void
+    {
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_HIGHLIGHTS_CITY_PARTNERSHIP)->andReturn([]);
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP)->andReturn(new EventList());
+        expectApplied(TemplatesFunctions::FILTER_TEMPLATE_SOON)->andReturn(new EventList());
+
+        self::assertStringContainsString('role="status"', (new BlocksRegistration())->render('no-movies', []));
+    }
+
+    public function testACountOfZeroShowsAllMovies(): void
+    {
+        $events = array_map(static fn (int $i): Event => new Event(id: (string) $i, title: 'Film ' . $i), range(1, 60));
+        $this->listing(TemplatesFunctions::FILTER_TEMPLATE_NOWPLAYING_CITY_PARTNERSHIP, $events);
+
+        self::assertSame(60, substr_count((new BlocksRegistration())->render('now-playing', ['count' => 0]), 'alt="Film '));
     }
 
     public function testRenderingEnqueuesTheStylesheet(): void

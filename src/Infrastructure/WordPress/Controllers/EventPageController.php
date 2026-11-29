@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yeremi\Ingresso\Infrastructure\WordPress\Controllers;
 
+use Yeremi\Ingresso\Presentation\Blocks\BlockTemplates;
 use Yeremi\Ingresso\Application\UseCases\FetchEventsUseCase;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRule;
 use Yeremi\Ingresso\Infrastructure\WordPress\Routing\RewriteRuleHandler;
@@ -25,6 +26,11 @@ class EventPageController extends AbstractController
     protected function defineTemplateName(): string
     {
         return 'template-ingresso-event.php';
+    }
+
+    protected function defineBlockTemplateSlug(): string
+    {
+        return BlockTemplates::FILM;
     }
 
     protected function isValidQueryValue(string $value): bool

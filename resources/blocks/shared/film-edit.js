@@ -3,7 +3,12 @@
  * the block shows the film of the current /cinema/{id} page (used in block templates).
  */
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, Placeholder, TextControl } from '@wordpress/components';
+import {
+	PanelBody,
+	Placeholder,
+	TextControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -23,6 +28,17 @@ export function createFilmEdit( blockName, title ) {
 							value={ attributes.filmId }
 							onChange={ ( filmId ) =>
 								setAttributes( { filmId } )
+							}
+						/>
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Hide when the film is not available',
+								'wp-ingresso'
+							) }
+							checked={ attributes.hideWhenEmpty }
+							onChange={ ( hideWhenEmpty ) =>
+								setAttributes( { hideWhenEmpty } )
 							}
 						/>
 					</PanelBody>

@@ -26,6 +26,7 @@ class BlocksRegistration
         'highlights' => 'highlights',
         'film-details' => 'film-details',
         'showtimes' => 'showtimes',
+        'no-movies' => 'no-movies',
     ];
 
     /** The "count" default of each block, as in its block.json (BlockMetadataTest checks it). */
@@ -64,9 +65,25 @@ class BlocksRegistration
         // ingresso_enqueue_styles filter. Printed in the footer when the head is already out.
         wp_enqueue_style(StylesRegistration::HANDLE);
 
-        $html = in_array($part, ['film-details', 'showtimes'], true)
-            ? $this->renderFilm($part, $attributes)
-            : $this->renderListing($part, $attributes);
+        $html = match (true) {
+            in_array($part, ['film-details', 'showtimes'], true) => $this->renderFilm($part, $attributes),
+            $part === 'no-movies' => $this->renderNoMovies(),
+            default => $this->renderListing($part, $attributes),
+        };
+        if ($html === '') {
+            // The "no movies" notice while there are movies.
+            return '';
+        }
+
+        if ($html === null) {
+            // Nothing to show. "hideWhenEmpty" (e.g. in the block templates) keeps one notice
+            // for the page instead of one per block.
+            if (($attributes['hideWhenEmpty'] ?? false) === true) {
+                return '';
+            }
+
+            $html = TemplateParts::render(in_array($part, ['film-details', 'showtimes'], true) ? 'film-unavailable' : 'empty');
+        }
 
         return sprintf('<div %s>%s</div>', get_block_wrapper_attributes(['class' => 'wp-ingresso']), $html);
     }
@@ -74,20 +91,21 @@ class BlocksRegistration
     /**
      * A film's details or showtimes: the film of the "filmId" attribute, or of the current
      * /cinema/{id} page (block templates). The lookup is shared with the controller's 404 check.
+     * Null when the film can't be shown.
      *
      * @param array<array-key, mixed> $attributes
      */
-    private function renderFilm(string $part, array $attributes): string
+    private function renderFilm(string $part, array $attributes): ?string
     {
         $filmId = isset($attributes['filmId']) && is_string($attributes['filmId']) ? trim($attributes['filmId']) : '';
         if ($filmId === '' && !PluginUrls::isFilmRequest()) {
             // `?film_id=` on another page must not pick the film.
-            return TemplateParts::render('film-unavailable');
+            return null;
         }
 
         $event = EventFunctions::getOne($filmId !== '' ? $filmId : null);
         if ($event->getId() === '') {
-            return TemplateParts::render('film-unavailable');
+            return null;
         }
 
         if ($part === 'film-details') {
@@ -99,13 +117,26 @@ class BlocksRegistration
     }
 
     /**
+     * The "no movies" notice when all three lists are empty, as /cinema shows it; '' otherwise
+     * (render() then prints nothing). It is the notice itself, so "hideWhenEmpty" doesn't hide it.
+     */
+    private function renderNoMovies(): string
+    {
+        $hasMovies = Sections::highlights() !== [] || Sections::nowPlaying() !== [] || Sections::comingSoon() !== [];
+        return $hasMovies ? '' : TemplateParts::render('empty');
+    }
+
+    /**
+     * The listing, or null without movies.
+     *
      * @param array<array-key, mixed> $attributes
      */
-    private function renderListing(string $part, array $attributes): string
+    private function renderListing(string $part, array $attributes): ?string
     {
         // Attributes are only validated on render: "12" (code editor, import) passes as a string.
+        // 0 means all (the block templates; the editor's minimum is 1).
         $count = isset($attributes['count']) && rest_is_integer($attributes['count'])
-            ? max(1, (int) $attributes['count'])
+            ? max(0, (int) $attributes['count'])
             : (self::DEFAULT_COUNTS[$part] ?? 0);
         $items = match ($part) {
             'highlights' => Sections::highlights($count),
@@ -113,8 +144,6 @@ class BlocksRegistration
             default => Sections::nowPlaying($count),
         };
 
-        return $items === []
-            ? TemplateParts::render('empty')
-            : TemplateParts::render($part, ['items' => $items]);
+        return $items === [] ? null : TemplateParts::render($part, ['items' => $items]);
     }
 }

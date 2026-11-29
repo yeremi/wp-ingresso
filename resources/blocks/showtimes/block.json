@@ -8,6 +8,10 @@
 	"description": "A film's showtimes by day and theater, with links to buy tickets on Ingresso.com.",
 	"textdomain": "wp-ingresso",
 	"attributes": {
+		"hideWhenEmpty": {
+			"type": "boolean",
+			"default": false
+		},
 		"filmId": {
 			"type": "string",
 			"default": ""

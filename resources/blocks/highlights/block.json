@@ -8,6 +8,10 @@
 	"description": "Highlighted movies of the configured theaters, from Ingresso.com.",
 	"textdomain": "wp-ingresso",
 	"attributes": {
+		"hideWhenEmpty": {
+			"type": "boolean",
+			"default": false
+		},
 		"count": {
 			"type": "integer",
 			"default": 3

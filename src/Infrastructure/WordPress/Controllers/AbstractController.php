@@ -34,6 +34,25 @@ abstract class AbstractController
         add_action('parse_query', $this->markQuery(...));
         add_filter('posts_pre_query', $this->skipPostsQuery(...), 10, 2);
         add_filter('pre_handle_404', $this->skipDefault404(...));
+        add_filter('index_template_hierarchy', $this->preferBlockTemplate(...));
+    }
+
+    /**
+     * Block themes: the plugin's block template (BlockTemplates) comes first on this route.
+     * The route sets no query flag, so WordPress resolves the "index" hierarchy.
+     *
+     * @param mixed $templates
+     * @return mixed
+     */
+    public function preferBlockTemplate(mixed $templates): mixed
+    {
+        // Same condition as handleTemplate(): a classic theme with block-templates support would
+        // otherwise resolve the block template too and print its viewport meta and title twice.
+        if (!is_array($templates) || !wp_is_block_theme() || !$this->matchesOwnRule()) {
+            return $templates;
+        }
+
+        return array_merge([$this->defineBlockTemplateSlug() . '.php'], $templates);
     }
 
     /**
@@ -96,11 +115,22 @@ abstract class AbstractController
             wp_enqueue_style(StylesRegistration::HANDLE);
         }
 
+        if (wp_is_block_theme()) {
+            // WordPress already picked the block template (preferBlockTemplate()): the blocks
+            // render inside the theme's header and footer, which the PHP templates can't.
+            return $template;
+        }
+
         $locatedTemplate = $this->templateLoader->loadTemplate($this->templateName);
         return $locatedTemplate ?: $template;
     }
 
     abstract protected function defineTemplateName(): string;
+
+    /**
+     * The slug of this route's block template, see BlockTemplates.
+     */
+    abstract protected function defineBlockTemplateSlug(): string;
 
     /**
      * Whether the query var value is acceptable for this route. `$_GET` overrides the
