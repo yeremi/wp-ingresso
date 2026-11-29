@@ -42,6 +42,7 @@ use Yeremi\Ingresso\Presentation\Admin\SettingsPage;
 use Yeremi\Ingresso\Presentation\Admin\TemplateRendererFactory;
 use Yeremi\Ingresso\Presentation\Frontend\ScriptsRegistration;
 use Yeremi\Ingresso\Presentation\Frontend\StylesRegistration;
+use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
 
 use function DI\autowire;
 use function DI\factory;
@@ -50,6 +51,11 @@ return [
     DataFetcher::class => autowire(DataFetcher::class),
     // Requests go through the cache; DataHandler does the HTTP request itself.
     DataHandlerInterface::class => autowire(CachedDataHandler::class),
+    // One invalid item of a nested list (e.g. one event of "now playing") is dropped and logged
+    // by AbstractRepository instead of emptying the whole response.
+    ApiSchemaNormalizer::class => factory(
+        static fn (): ApiSchemaNormalizer => new ApiSchemaNormalizer(skipInvalidListItems: true)
+    ),
     LoggerInterface::class => autowire(ErrorLogLogger::class),
     RewriteRuleHandler::class => autowire(RewriteRuleHandler::class),
     TemplateLoader::class => autowire(),

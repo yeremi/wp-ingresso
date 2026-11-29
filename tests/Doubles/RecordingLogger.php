@@ -20,6 +20,14 @@ final class RecordingLogger implements LoggerInterface
     }
 
     /**
+     * @return list<array{string, array<string, scalar|null>}> Each message with its context.
+     */
+    public function entries(): array
+    {
+        return $this->errors;
+    }
+
+    /**
      * @return list<string>
      */
     public function messages(): array

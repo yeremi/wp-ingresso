@@ -20,17 +20,28 @@ use Yeremi\RouteMapper\Registry\RouteRegistry;
 use Yeremi\RouteMapper\Resolver\RouteResolver;
 use Yeremi\SchemaMapper\Exceptions\InvalidMappingException;
 use Yeremi\SchemaMapper\Normalizer\ApiSchemaNormalizer;
+use Yeremi\SchemaMapper\Normalizer\SkippedItem;
 
 /**
  * Fetches API data and maps it onto value objects. Nothing here throws: a route that
  * can't be built, a failed request or a response that can't be mapped is logged and
  * reported as no data, so templates render their empty state.
+ * An invalid item of a nested list (e.g. one event of an event list) is dropped and logged;
+ * the rest of the response is kept.
  *
  * https://api-content.ingresso.com/swagger/index.html
  */
 abstract class AbstractRepository
 {
     protected SettingsEntity $settingsEntity;
+
+    /**
+     * Nested list items the normalizer dropped while mapping the current response, as
+     * "path: reason" (built with `skipInvalidListItems: true`, see config.php).
+     *
+     * @var list<string>
+     */
+    private array $skippedNestedItems = [];
 
     public function __construct(
         protected ApiSchemaNormalizer $apiSchemaNormalizer,
@@ -76,7 +87,11 @@ abstract class AbstractRepository
             return null;
         }
 
-        return $this->normalize($response, $targetClass, $methodName);
+        $this->skippedNestedItems = [];
+        $object = $this->normalize($response, $targetClass, $methodName);
+        $this->logSkippedNestedItems($methodName);
+
+        return $object;
     }
 
     /**
@@ -108,6 +123,7 @@ abstract class AbstractRepository
         $items = [];
         $skipped = 0;
         $lastError = '';
+        $this->skippedNestedItems = [];
         foreach (array_keys($response) as $index) {
             if (!is_array($response[$index])) {
                 $skipped++;
@@ -115,7 +131,7 @@ abstract class AbstractRepository
             }
 
             try {
-                $items[] = $this->map($response[$index], $targetClass);
+                $items[] = $this->map($response[$index], $targetClass, sprintf('[%d].', $index));
             } catch (InvalidMappingException | ReflectionException | TypeError $error) {
                 $skipped++;
                 $lastError = $error->getMessage();
@@ -129,6 +145,7 @@ abstract class AbstractRepository
                 ['skipped' => $skipped, 'total' => count($response), 'error' => $lastError]
             );
         }
+        $this->logSkippedNestedItems($methodName);
 
         return $items;
     }
@@ -195,6 +212,23 @@ abstract class AbstractRepository
     }
 
     /**
+     * Logs the nested list items dropped while mapping one response: one line per response,
+     * with the first item's path and reason, so one bad event is visible without flooding the log.
+     */
+    private function logSkippedNestedItems(string $methodName): void
+    {
+        if ($this->skippedNestedItems === []) {
+            return;
+        }
+
+        $this->logger->error(
+            sprintf('%s: skipped nested list items that could not be mapped.', $this->name($methodName)),
+            ['skipped' => count($this->skippedNestedItems), 'first' => $this->skippedNestedItems[0]]
+        );
+        $this->skippedNestedItems = [];
+    }
+
+    /**
      * A stable name for log messages, e.g. "SessionsRepository::fetchOne".
      */
     private function name(string $methodName): string
@@ -239,19 +273,36 @@ abstract class AbstractRepository
     }
 
     /**
+     * Nested list items the normalizer drops are recorded for {@see self::logSkippedNestedItems()}.
+     *
      * @template T of object
      * @param array<array-key, mixed> $data
      * @param class-string<T> $targetClass
+     * @param string $pathPrefix Location of `$data` in the response, e.g. "[3]." for an item of a list.
      * @return T
      * @throws InvalidMappingException
      * @throws ReflectionException
      */
-    private function map(array $data, string $targetClass): object
+    private function map(array $data, string $targetClass, string $pathPrefix = ''): object
     {
         /** @var array<string, mixed> $data JSON objects decode to string-keyed arrays. */
         $object = $this->apiSchemaNormalizer->normalize($data, $targetClass);
+        foreach ($this->apiSchemaNormalizer->getSkippedItems() as $skippedItem) {
+            $this->skippedNestedItems[] = $this->describe($skippedItem, $pathPrefix);
+        }
 
         /** @var T $object */
         return $object;
+    }
+
+    /**
+     * "path: reason", cut to 300 bytes: the path holds keys from the API response. A cut
+     * through a multibyte character is handled by the logger's `wp_json_encode()`.
+     */
+    private function describe(SkippedItem $skippedItem, string $pathPrefix): string
+    {
+        $description = sprintf('%s%s: %s', $pathPrefix, $skippedItem->getPath(), $skippedItem->getReason());
+
+        return substr($description, 0, 300);
     }
 }
