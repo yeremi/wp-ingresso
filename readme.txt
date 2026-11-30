@@ -40,11 +40,11 @@ composer require wpackagist-plugin/wp-ingresso
 
 = How do I customize the frontend output? =
 
-Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php` for `/cinema`, `template-ingresso-event.php` for a film page) into a `wp-ingresso/` folder in your theme, e.g. `my-theme/wp-ingresso/template-ingresso-event.php`, then customize the HTML as needed. A child theme's copy wins over the parent theme's. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter. The sections of `/cinema` (highlights, now playing, coming soon, and the empty state) and of a film page (film details, showtimes, film unavailable) are in `templates/parts/`; override one in `wp-ingresso/parts/<name>.php` to change it on the page and in its block.
+Copy a file from the plugin's `templates/` folder (`template-ingresso-events.php` for `/cinema`, `template-ingresso-event.php` for a film page) into a `wp-ingresso/` folder in your theme, e.g. `my-theme/wp-ingresso/template-ingresso-event.php`, then customize the HTML as needed. A child theme's copy wins over the parent theme's. Keep the outer `<div class="wp-ingresso">` wrapper: the plugin's base styles only apply inside it. To use the plugin's styles on other pages, return true from the `ingresso_enqueue_styles` filter. The sections of `/cinema` (highlights, now playing, coming soon, and the empty state) and of a film page (film details, showtimes, film unavailable) are in `templates/parts/`; override one in `wp-ingresso/parts/<name>.php` to change it on the page and in its block. For the plugin's images (such as the trailer's play icon) use `Helper::getAsset('play-icon')` (`Yeremi\Ingresso\Infrastructure\WordPress\Functions\Helper`) instead of a hard-coded URL.
 
 = Can I show the movie lists on other pages? =
 
-Yes. Add the Now playing, Coming soon or Highlights block (Widgets category) to any post, page or template, and choose how many movies it shows. The Film details and Showtimes blocks show one film: set its Ingresso ID, or leave it empty to show the film of the current /cinema/{id} page.
+Yes. Add the Now playing, Coming soon or Highlights block (Widgets category) to any post, page or template, and choose how many movies it shows. The Film details and Showtimes blocks show one film: set its Ingresso ID, or leave it empty to show the film of the current /cinema/{id} page. Each block has a Hide when empty setting; with the No movies notice block, a page built from the list blocks shows one notice when all three lists are empty, as /cinema does.
 
 = Does it work with block themes? =
 
@@ -70,13 +70,13 @@ No, the plugin works only with Ingresso.com API client.
 
 == Changelog ==
 
-= 1.0.0 =
-* Initial release of the WP Ingresso plugin.
+= Unreleased =
+* First release: film listings, film pages with showtimes, and blocks for both, from Ingresso.com.
+* Works with block and classic themes; templates can be edited or overridden.
+* Cached lists, with a fallback while the Ingresso API is unavailable.
+* Requires WordPress 6.7 or later and PHP 8.2 or later.
 
-== Upgrade Notice ==
-
-= 1.0.0 =
-Initial release of the WP Ingresso plugin.
+The full changelog is in CHANGELOG.md, in the plugin's repository: https://github.com/yeremi/wp-ingresso/blob/main/CHANGELOG.md
 
 == Contributors ==
 
