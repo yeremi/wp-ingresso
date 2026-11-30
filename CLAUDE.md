@@ -23,3 +23,9 @@ If a bug comes from route-mapper or schema-mapper, fix it in that library instea
 - Blocks: sources in `resources/blocks`, built into `assets/blocks` with `npm run build:blocks` and committed (`BlockMetadataTest` fails when the build is stale).
 - Accessibility: links that open a new tab contain `Helper::newTabNotice()` and no template goes past h4 (`TemplateRulesTest`); each page has one h1 (parts take a heading level).
 - Repositories: `fetchList` for endpoints that return a JSON array, `fetchObject` for a JSON object. The real shapes are in `tests/Fixtures/IngressoApi/index.json`; a new endpoint gets a real fixture and a case in `RealApiFixturesTest` (re-capture from Brazil with `bin/capture-api-fixtures.py`).
+
+## Changelog
+- CHANGELOG.md follows Keep a Changelog and is written for site owners: what changed for them, one line each; developer detail goes in the README, PRs and Jira.
+- No version tags, releases or version bumps until I say the plugin is ready to publish on WordPress.org; the plugin header's Version and readme.txt's Stable tag stay as they are.
+- Until then, PRs don't add changelog entries: update the "Unreleased" summary only when a user-visible feature appears or goes away, and keep readme.txt's `= Unreleased =` changelog entry its short version.
+- At the first release both "Unreleased" headings get the version. After it, every user-visible change adds one line, with its ticket at the end, under Added / Changed / Deprecated / Removed / Fixed / Security, and readme.txt's `== Changelog ==` gets a short version of each release.
